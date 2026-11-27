@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>SEAOX - Tools</title>
-    <!-- Favicon Update -->
     <link rel="icon" type="image/jpeg" href="favicon.jpg">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     
@@ -38,25 +37,24 @@
             padding: 0 5px;
         }
         
-        /* 🟢 FIXED LOGO ALIGNMENT & SIZING */
         .header-brand { 
             display: flex; 
             align-items: center; 
-            gap: 0px; /* Gap removed */
+            gap: 0px;
             text-decoration: none;
         }
         .header-logo-img { 
-            width: 42px; /* Icon thoda bada kiya */
+            width: 42px; 
             height: 42px; 
             border-radius: 50%; 
             object-fit: cover; 
         }
         .header-logo-text-img {
-            height: 34px; /* Text ko bada kiya (pehle 24 tha) */
+            height: 34px;
             width: auto;
             object-fit: contain;
             margin-top: 2px;
-            margin-left: -6px; /* Text image ke andar ka gap khatam karne ke liye negative margin */
+            margin-left: -6px;
         }
 
         .header-icons { display: flex; gap: 8px; }
@@ -250,6 +248,7 @@
         .card:nth-child(6) { animation-delay: 1.7s, 0s; }
         .card:nth-child(7) { animation-delay: 2.0s, 0s; }
         .card:nth-child(8) { animation-delay: 2.3s, 0s; }
+        .card:nth-child(9) { animation-delay: 2.6s, 0s; }
 
         .icon-box {
             width: 40px; height: 40px; background: #E3F2FD;
@@ -261,6 +260,38 @@
         .card-bottom { display: flex; justify-content: space-between; align-items: flex-end; }
         .card-title { font-size: 14px; font-weight: 700; color: #111; line-height: 1.2; }
         .card-arrow { color: #1877F2; font-size: 16px; font-weight: bold; }
+
+        /* ============================================================
+           🧮 NEW: ALL-IN-ONE CALCULATOR BUTTON (Hero Card)
+           ============================================================ */
+        .hero-card { 
+            grid-column: span 2; 
+            min-height: 95px; 
+            cursor: pointer;
+        }
+        .hero-inner { 
+            background: linear-gradient(135deg, #0B3B5C, #1877F2 55%, #00BFFF) !important; 
+            flex-direction: row !important; 
+            align-items: center; 
+            justify-content: space-between; 
+            padding: 16px 18px; 
+            border-radius: 15px; 
+        }
+        .hero-card:active .hero-inner { 
+            background: linear-gradient(135deg, #0B3B5C, #0f5fc0 55%, #00a8e0) !important; 
+        }
+        .hero-left { display: flex; align-items: center; gap: 12px; }
+        .hero-icon { 
+            font-size: 26px; 
+            background: rgba(255,255,255,0.18); 
+            width: 48px; height: 48px; 
+            border-radius: 14px; 
+            display: flex; align-items: center; justify-content: center; 
+            flex-shrink: 0; 
+        }
+        .hero-title { color: #fff; font-size: 15px; font-weight: 800; }
+        .hero-sub { color: rgba(255,255,255,0.78); font-size: 11px; font-weight: 600; margin-top: 3px; }
+        .hero-arrow { color: #FFD700; font-size: 22px; font-weight: 900; }
 
         /* ===== Modals Common ===== */
         .modal-overlay { 
@@ -301,7 +332,6 @@
             margin-top: 5px;
         }
 
-        /* Form Styles */
         #contactForm { display: flex; flex-direction: column; gap: 10px; text-align: left; margin-top: 15px;}
         #contactForm label { font-size: 12px; font-weight: 700; color: #444; margin-bottom: -4px; margin-left: 2px; }
         #contactForm input, #contactForm select, #contactForm textarea {
@@ -319,7 +349,6 @@
             background-repeat: no-repeat; background-position: right 14px center; padding-right: 34px;
         }
         
-        /* WhatsApp Button */
         .send-msg-btn { 
             display: block; width: 100%; background: linear-gradient(135deg, #25D366, #128C7E); 
             color: white; text-decoration: none; padding: 14px; border-radius: 12px; 
@@ -328,7 +357,6 @@
         }
         .send-msg-btn:active { transform: scale(0.97); box-shadow: 0 2px 6px rgba(37, 211, 102, 0.3); }
 
-        /* Email Button (Red Button) */
         .email-msg-btn {
             display: block; width: 100%; background: linear-gradient(135deg, #FF4B4B, #D50000); 
             color: white; text-decoration: none; padding: 14px; border-radius: 12px; 
@@ -337,8 +365,7 @@
         }
         .email-msg-btn:active { transform: scale(0.97); box-shadow: 0 2px 6px rgba(213, 0, 0, 0.3); }
 
-
-        /* ===== Premium About Modal (SEAOX Intro) ===== */
+        /* ===== Premium About Modal ===== */
         .about-modal-content {
             background: #ffffff;
             width: 100%; max-width: 420px; 
@@ -360,25 +387,24 @@
             flex-shrink: 0;
         }
         
-        /* 🟢 MODAL LOGO ALIGNMENT & SIZING */
         .about-header-brand {
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 0px; /* Gap removed */
+            gap: 0px;
             margin-bottom: 8px;
         }
         .about-logo-img {
-            width: 55px; /* Icon bada kiya */
+            width: 55px;
             height: 55px;
             border-radius: 50%;
             object-fit: cover;
         }
         .about-logo-text-img {
-            height: 44px; /* Text bada kiya */
+            height: 44px;
             width: auto;
             object-fit: contain;
-            margin-left: -8px; /* Gap kam kiya */
+            margin-left: -8px;
         }
         
         .about-header p { 
@@ -435,7 +461,6 @@
     <div class="app-container">
         <!-- Header -->
         <div class="header">
-            <!-- 🟢 FIXED LOGO: Icon + Real Text Image (Bigger & Closer) -->
             <div class="header-brand">
                 <img src="favicon.jpg" alt="SEAOX Icon" class="header-logo-img">
                 <img src="1000060185-removebg-preview.png" alt="SEAOX" class="header-logo-text-img">
@@ -499,6 +524,21 @@
 
         <!-- Tools Grid -->
         <div class="grid">
+
+            <!-- 🧮 NEW: All-in-One Calculator Button -->
+            <div class="card hero-card" onclick="openCalcHub()">
+                <div class="card-inner hero-inner">
+                    <div class="hero-left">
+                        <div class="hero-icon">🧮</div>
+                        <div>
+                            <div class="hero-title">All-in-One Calculator</div>
+                            <div class="hero-sub">Age • Finance • Time • Units • Health</div>
+                        </div>
+                    </div>
+                    <div class="hero-arrow">→</div>
+                </div>
+            </div>
+
             <a href="pdf-tool.html" class="card"><div class="card-inner"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/><path d="M14 2v6h6" fill="none" stroke="#fff" stroke-width="2"/><path d="M8 13h8M8 17h8M8 9h2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div><div class="card-bottom"><div class="card-title">PDF Maker</div><div class="card-arrow">→</div></div></div></a>
             <a href="image-compressor.html" class="card"><div class="card-inner"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg></div><div class="card-bottom"><div class="card-title">Photo<br>Compressor</div><div class="card-arrow">→</div></div></div></a>
             <a href="image-editor.html" class="card"><div class="card-inner"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></div><div class="card-bottom"><div class="card-title">Screenshot<br>Editor</div><div class="card-arrow">→</div></div></div></a>
@@ -538,9 +578,7 @@
                 <label for="cNumber">Contact 📞 Number</label>
                 <input type="tel" id="cNumber" placeholder="e.g. 9876543210" pattern="[0-9+\s-]{7,15}" required>
 
-                <!-- WhatsApp Button -->
                 <button type="submit" class="send-msg-btn">📩 Send on WhatsApp</button>
-                <!-- Email Button (Red) -->
                 <button type="button" class="email-msg-btn" onclick="sendToEmail()">✉️ Send via Email</button>
             </form>
         </div>
@@ -552,7 +590,6 @@
             
             <div class="about-header">
                 <button class="about-exit-btn" onclick="closeAboutModal()">✖</button>
-                <!-- 🟢 FIXED MODAL LOGO -->
                 <div class="about-header-brand">
                     <img src="favicon.jpg" alt="SEAOX Icon" class="about-logo-img">
                     <img src="1000060185-removebg-preview.png" alt="SEAOX" class="about-logo-text-img">
@@ -725,6 +762,14 @@
             
             document.getElementById('contactForm').reset();
             setTimeout(closeModal, 1000);
+        }
+
+        /* ============================================================
+           🧮 All-in-One Calculator Hub — PLACEHOLDER
+           (Agla message mein iska poora code de dunga)
+           ============================================================ */
+        function openCalcHub() {
+            alert('🧮 All-in-One Calculator — Loading... (Agla code attach hote hi open hoga)');
         }
     </script>
 </body>
