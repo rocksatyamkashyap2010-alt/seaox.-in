@@ -1,1 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>All-in-One Calculator — SEAOX</title>
+<link rel="icon" type="image/jpeg" href="favicon.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body { font-family: 'Inter', sans-serif; background: #f4f6f9; min-height: 100vh; padding-bottom: 30px; }
 
+/* HEADER */
+.top-bar { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: linear-gradient(135deg, #0B3B5C, #1877F2); color: #fff; position: sticky; top: 0; z-index: 50; box-shadow: 0 4px 14px rgba(11,59,92,0.25); }
+.top-bar h1 { font-size: 16px; font-weight: 800; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.back-btn { width: 36px; height: 36px; border-radius: 50%; border: none; background: rgba(255,255,255,0.18); color: #fff; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: 0.2s; font-family: 'Inter', sans-serif; }
+.back-btn:active { transform: scale(0.9); background: rgba(255,255,255,0.35); }
+
+.container { max-width: 520px; margin: 0 auto; padding: 16px; }
+
+/* SECTION HEADER */
+.section-head { display: flex; align-items: center; gap: 8px; margin: 20px 0 10px; padding-left: 4px; }
+.section-head:first-child { margin-top: 0; }
+.section-head .sh-emoji { font-size: 22px; }
+.section-head .sh-title { font-size: 15px; font-weight: 900; color: #0B3B5C; text-transform: uppercase; letter-spacing: 0.8px; }
+
+/* CALCULATOR TILES */
+.calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+.calc-tile { border: none; cursor: pointer; text-align: left; border-radius: 16px; padding: 16px 13px; color: #fff; font-family: 'Inter', sans-serif; display: flex; flex-direction: column; gap: 8px; min-height: 105px; box-shadow: 0 6px 14px rgba(0,0,0,0.15); transition: transform 0.15s; position: relative; overflow: hidden; }
+.calc-tile::after { content: ''; position: absolute; top: -30px; right: -30px; width: 100px; height: 100px; background: rgba(255,255,255,0.18); border-radius: 50%; }
+.calc-tile:active { transform: scale(0.93); }
+.tile-icon { font-size: 26px; line-height: 1; }
+.tile-name { font-size: 13px; font-weight: 800; line-height: 1.25; }
+
+/* PANEL (calculator screen) */
+.panel { display: flex; flex-direction: column; gap: 14px; background: #fff; border-radius: 18px; padding: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 12px; font-weight: 700; color: #444; padding-left: 2px; }
+.field input, .field select { width: 100%; padding: 13px 14px; border: 1.5px solid #e3e6ea; border-radius: 12px; font-family: 'Inter', sans-serif; font-size: 15px; background: #f9fafb; outline: none; color: #111; transition: 0.2s; }
+.field input:focus, .field select:focus { border-color: #1877F2; background: #fff; box-shadow: 0 0 0 3px rgba(24,119,242,0.12); }
+.field select { appearance: none; cursor: pointer; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='%23666'><path d='M7 10l5 5 5-5z'/></svg>"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 34px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.result { background: linear-gradient(135deg, #FFF8B0, #FFE97A); border-radius: 14px; padding: 16px; color: #0B3B5C; font-size: 14px; font-weight: 600; border: 1px solid rgba(11,59,92,0.08); }
+.big-result { font-size: 24px; font-weight: 900; margin-bottom: 10px; letter-spacing: -0.4px; }
+.big-result span { font-size: 13px; font-weight: 700; opacity: 0.7; }
+.res-row { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; font-size: 13.5px; font-weight: 600; border-bottom: 1px dashed rgba(11,59,92,0.16); }
+.res-row:last-child { border-bottom: none; }
+.hint { font-size: 11.5px; color: #8895a7; font-weight: 600; text-align: center; padding-top: 4px; }
+
+/* STANDARD CALCULATOR */
+.display { background: #0B3B5C; color: #fff; border-radius: 16px; padding: 18px; text-align: right; font-size: 30px; font-weight: 800; min-height: 92px; display: flex; align-items: flex-end; justify-content: flex-end; word-break: break-all; line-height: 1.15; overflow: hidden; }
+.keypad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+.keypad button { padding: 17px 0; border: none; border-radius: 13px; background: #f4f6f9; color: #0B3B5C; font-size: 18px; font-weight: 800; cursor: pointer; font-family: 'Inter', sans-serif; box-shadow: 0 2px 6px rgba(0,0,0,0.05); transition: transform 0.1s; }
+.keypad button:active { transform: scale(0.93); }
+.keypad .op { background: #E3F2FD; color: #1877F2; }
+.keypad .eq { background: linear-gradient(135deg, #1877F2, #0B3B5C); color: #fff; }
+.keypad .fn { background: #FFF3CD; color: #8a6d00; }
+.keypad .clr { background: #FFE0E0; color: #D50000; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <button class="back-btn" onclick="handleBack()">←</button>
+  <h1 id="pageTitle">All-in-One Calculator</h1>
+</div>
+
+<div class="container" id="app"></div>
+
+<script>
+/* Helpers */
+function fmt(n) {
+  if (!isFinite(n)) return '—';
+  const a = Math.abs(n);
+  if (a !== 0 && (a < 1e-6 || a >= 1e12)) return n.toExponential(4);
+  return parseFloat(n.toFixed(6)).toLocaleString('en-IN', { maximumFractionDigits: 6 });
+}
+function money(n) { return '₹' + parseFloat(n.toFixed(2)).toLocaleString('en-IN', { maximumFractionDigits: 2 }); }
+
+/* Categories for sectioning */
+const SECTIONS = [
+  { id:'date', name:'Date & Time', emoji:'📅' },
+  { id:'finance', name:'Finance', emoji:'💰' },
+  { id:'unit', name:'Unit Converter', emoji:'📏' },
+  { id:'health', name:'Health & Fitness', emoji:'💪' },
+  { id:'math', name:'Math & Percentage', emoji:'🔢' }
+];
+
+/* Unit data */
+const UNITS = {
+  length: [
+    { k:'mm', n:'Millimeter', f:0.001 }, { k:'cm', n:'Centimeter', f:0.01 },
+    { k:'m',  n:'Meter',      f:1 },     { k:'km', n:'Kilometer',  f:1000 },
+    { k:'in', n:'Inch',       f:0.0254 },{ k:'ft', n:'Foot',       f:0.3048 },
+    { k:'yd', n:'Yard',       f:0.9144 },{ k:'mi', n:'Mile',       f:1609.344 }
+  ],
+  weight: [
+    { k:'mg', n:'Milligram', f:0.000001 }, { k:'g', n:'Gram', f:0.001 },
+    { k:'kg', n:'Kilogram',  f:1 },        { k:'qt', n:'Quintal', f:100 },
+    { k:'t',  n:'Tonne',     f:1000 },     { k:'lb', n:'Pound', f:0.45359237 },
+    { k:'oz', n:'Ounce',     f:0.028349523125 }
+  ],
+  area: [
+    { k:'mm2', n:'Sq Millimeter', f:0.000001 }, { k:'cm2', n:'Sq Centimeter', f:0.0001 },
+    { k:'m2',  n:'Sq Meter',      f:1 },        { k:'km2', n:'Sq Kilometer',  f:1000000 },
+    { k:'ha',  n:'Hectare',       f:10000 },    { k:'ac',  n:'Acre',          f:4046.8564224 },
+    { k:'ft2', n:'Sq Foot',       f:0.09290304 },{ k:'yd2', n:'Sq Yard',      f:0.83612736 }
+  ],
+  speed: [
+    { k:'ms',  n:'Meter/sec', f:1 },        { k:'kmh', n:'Km/hour',  f:0.277777778 },
+    { k:'mph', n:'Mile/hour', f:0.44704 },  { k:'kn',  n:'Knot',     f:0.514444444 },
+    { k:'fts', n:'Foot/sec',  f:0.3048 }
+  ],
+  data: [
+    { k:'bit', n:'Bit',      f:0.125 },       { k:'B',  n:'Byte',     f:1 },
+    { k:'KB',  n:'Kilobyte', f:1024 },        { k:'MB', n:'Megabyte', f:1048576 },
+    { k:'GB',  n:'Gigabyte', f:1073741824 },  { k:'TB', n:'Terabyte', f:1099511627776 }
+  ]
+};
+
+/* Converter factory */
+function makeConverter(cfg) {
+  const pid = 'cv_' + cfg.id;
+  return {
+    id: cfg.id, cat: 'unit', name: cfg.name, icon: cfg.icon, grad: cfg.grad,
+    title: cfg.name + ' Converter',
+    html: `<div class="panel">
+      <div class="field"><label>Enter Value</label><input type="number" id="${pid}_v" placeholder="0" step="any"></div>
+      <div class="row2">
+        <div class="field"><label>From</label><select id="${pid}_f"></select></div>
+        <div class="field"><label>To</label><select id="${pid}_t"></select></div>
+      </div>
+      <div class="result" id="${pid}_o">Enter a value to convert.</div>
+    </div>`,
+    init() {
+      const v = document.getElementById(pid+'_v'), f = document.getElementById(pid+'_f');
+      const t = document.getElementById(pid+'_t'), o = document.getElementById(pid+'_o');
+      const opts = cfg.units.map(u => `<option value="${u.k}">${u.n}</option>`).join('');
+      f.innerHTML = opts; t.innerHTML = opts;
+      f.value = cfg.from; t.value = cfg.to;
+      const run = () => {
+        const n = parseFloat(v.value);
+        if (isNaN(n)) { o.textContent = 'Enter a value to convert.'; return; }
+        const fu = cfg.units.find(u => u.k === f.value);
+        const tu = cfg.units.find(u => u.k === t.value);
+        const res = (n * fu.f) / tu.f;
+        o.innerHTML = `<div class="big-result">${fmt(res)}<span> ${tu.n}</span></div>
+          <div class="res-row"><span>${fmt(n)} ${fu.n}</span><b>= ${fmt(res)} ${tu.n}</b></div>`;
+      };
+      [v, f, t].forEach(el => el.addEventListener('input', run));
+      run();
+    }
+  };
+}
+
+/* Standard calculator */
+let stdExpr = '0';
+function stdPress(k) {
+  if (k === 'C') stdExpr = '0';
+  else if (k === '⌫') stdExpr = stdExpr.length > 1 ? stdExpr.slice(0,-1) : '0';
+  else if (k === '=') {
+    try {
+      if (!/^[0-9+\-*/.() ]+$/.test(stdExpr)) throw 'bad';
+      const r = Function('"use strict";return ('+stdExpr+')')();
+      stdExpr = isFinite(r) ? String(parseFloat(r.toFixed(10))) : 'Error';
+    } catch(e) { stdExpr = 'Error'; }
+  }
+  else if (k === '%') {
+    try {
+      if (!/^[0-9+\-*/.() ]+$/.test(stdExpr)) throw 'bad';
+      const r = Function('"use strict";return ('+stdExpr+')')() / 100;
+      stdExpr = String(r);
+    } catch(e) { stdExpr = 'Error'; }
+  }
+  else {
+    if (stdExpr === 'Error') stdExpr = '';
+    if (stdExpr === '0' && /[0-9]/.test(k)) stdExpr = k;
+    else stdExpr += k;
+  }
+  const el = document.getElementById('stdDisp');
+  if (el) el.textContent = stdExpr;
+}
+
+/* ALL CALCULATORS */
+const CALC_LIST = [
+/* DATE */
+{ id:'age', cat:'date', name:'Age Calculator', icon:'🎂', grad:'linear-gradient(135deg,#FF6B6B,#C0392B)', title:'Age Calculator',
+  html:`<div class="panel">
+    <div class="field"><label>Date of Birth</label><input type="date" id="ageDob"></div>
+    <div class="field"><label>Age as on (optional)</label><input type="date" id="ageOn"></div>
+    <div class="result" id="ageOut">Enter your date of birth.</div>
+  </div>`,
+  init() {
+    const dob = document.getElementById('ageDob'), on = document.getElementById('ageOn'), out = document.getElementById('ageOut');
+    const run = () => {
+      if (!dob.value) { out.textContent = 'Enter your date of birth.'; return; }
+      const d = new Date(dob.value + 'T00:00:00');
+      const now = on.value ? new Date(on.value + 'T00:00:00') : new Date();
+      if (d > now) { out.textContent = 'DOB future me nahi ho sakta.'; return; }
+      let y = now.getFullYear()-d.getFullYear(), m = now.getMonth()-d.getMonth(), dd = now.getDate()-d.getDate();
+      if (dd < 0) { m--; dd += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+      if (m < 0) { y--; m += 12; }
+      const days = Math.floor((now - d) / 86400000);
+      out.innerHTML = `<div class="big-result">${y}<span>Y</span> ${m}<span>M</span> ${dd}<span>D</span></div>
+        <div class="res-row"><span>Total Months</span><b>${y*12+m}</b></div>
+        <div class="res-row"><span>Total Weeks</span><b>${Math.floor(days/7).toLocaleString('en-IN')}</b></div>
+        <div class="res-row"><span>Total Days</span><b>${days.toLocaleString('en-IN')}</b></div>
+        <div class="res-row"><span>Total Hours</span><b>${(days*24).toLocaleString('en-IN')}</b></div>`;
+    };
+    dob.addEventListener('input', run); on.addEventListener('input', run); run();
+  }
+},
+{ id:'datediff', cat:'date', name:'Date Difference', icon:'📆', grad:'linear-gradient(135deg,#F7971E,#FFD200)', title:'Date Difference',
+  html:`<div class="panel">
+    <div class="field"><label>Start Date</label><input type="date" id="ddA"></div>
+    <div class="field"><label>End Date</label><input type="date" id="ddB"></div>
+    <div class="result" id="ddOut">Select both dates.</div>
+  </div>`,
+  init() {
+    const a = document.getElementById('ddA'), b = document.getElementById('ddB'), out = document.getElementById('ddOut');
+    const run = () => {
+      if (!a.value || !b.value) { out.textContent = 'Select both dates.'; return; }
+      let s = new Date(a.value+'T00:00:00'), e = new Date(b.value+'T00:00:00');
+      if (s > e) { const t = s; s = e; e = t; }
+      const days = Math.round((e - s) / 86400000);
+      let y = e.getFullYear()-s.getFullYear(), m = e.getMonth()-s.getMonth(), d = e.getDate()-s.getDate();
+      if (d < 0) { m--; d += new Date(e.getFullYear(), e.getMonth(), 0).getDate(); }
+      if (m < 0) { y--; m += 12; }
+      out.innerHTML = `<div class="big-result">${days.toLocaleString('en-IN')}<span> Days</span></div>
+        <div class="res-row"><span>Y / M / D</span><b>${y}y ${m}m ${d}d</b></div>
+        <div class="res-row"><span>Total Weeks</span><b>${Math.floor(days/7).toLocaleString('en-IN')}</b></div>
+        <div class="res-row"><span>Total Hours</span><b>${(days*24).toLocaleString('en-IN')}</b></div>`;
+    };
+    a.addEventListener('input', run); b.addEventListener('input', run); run();
+  }
+},
+{ id:'dayfinder', cat:'date', name:'Day Finder', icon:'🗓️', grad:'linear-gradient(135deg,#8E2DE2,#4A00E0)', title:'Day Finder',
+  html:`<div class="panel">
+    <div class="field"><label>Pick a Date</label><input type="date" id="dfDate"></div>
+    <div class="result" id="dfOut">Select a date.</div>
+  </div>`,
+  init() {
+    const d = document.getElementById('dfDate'), out = document.getElementById('dfOut');
+    const run = () => {
+      if (!d.value) { out.textContent = 'Select a date.'; return; }
+      const dt = new Date(d.value+'T00:00:00');
+      const dayName = dt.toLocaleDateString('en-US', { weekday:'long' });
+      const dayNum = dt.toLocaleDateString('en-US', { day:'numeric' });
+      const monName = dt.toLocaleDateString('en-US', { month:'long' });
+      out.innerHTML = `<div class="big-result">${dayName}</div>
+        <div class="res-row"><span>Date</span><b>${dayNum} ${monName} ${dt.getFullYear()}</b></div>
+        <div class="res-row"><span>Day of Year</span><b>${Math.floor((dt - new Date(dt.getFullYear(),0,0))/86400000)}</b></div>`;
+    };
+    d.addEventListener('input', run); run();
+  }
+},
+{ id:'timedur', cat:'date', name:'Time Duration', icon:'⏱️', grad:'linear-gradient(135deg,#00B4DB,#0083B0)', title:'Time Duration',
+  html:`<div class="panel">
+    <div class="row2">
+      <div class="field"><label>Start</label><input type="time" id="td1"></div>
+      <div class="field"><label>End</label><input type="time" id="td2"></div>
+    </div>
+    <div class="result" id="tdOut">Select both times.</div>
+    <div class="hint">Agar end &lt; start, next day maana jayega.</div>
+  </div>`,
+  init() {
+    const a = document.getElementById('td1'), b = document.getElementById('td2'), out = document.getElementById('tdOut');
+    const toSec = v => { const p = v.split(':'); return (+p[0])*3600 + (+p[1])*60 + (p[2]?+p[2]:0); };
+    const run = () => {
+      if (!a.value || !b.value) { out.textContent = 'Select both times.'; return; }
+      let s = toSec(a.value), e = toSec(b.value), nextDay = false;
+      if (e < s) { e += 86400; nextDay = true; }
+      const diff = e - s;
+      const h = Math.floor(diff/3600), m = Math.floor((diff%3600)/60), sec = diff%60;
+      out.innerHTML = `<div class="big-result">${h}<span>h</span> ${m}<span>m</span> ${sec}<span>s</span></div>
+        <div class="res-row"><span>Total Minutes</span><b>${Math.floor(diff/60).toLocaleString('en-IN')}</b></div>
+        <div class="res-row"><span>Total Seconds</span><b>${diff.toLocaleString('en-IN')}</b></div>
+        ${nextDay ? '<div class="res-row"><span>Note</span><b>+1 Day</b></div>' : ''}`;
+    };
+    a.addEventListener('input', run); b.addEventListener('input', run); run();
+  }
+},
+
+/* FINANCE */
+{ id:'emi', cat:'finance', name:'EMI Calculator', icon:'🏦', grad:'linear-gradient(135deg,#11998E,#38EF7D)', title:'EMI Calculator',
+  html:`<div class="panel">
+    <div class="field"><label>Loan Amount (₹)</label><input type="number" id="emiP" placeholder="500000" step="any"></div>
+    <div class="field"><label>Interest Rate (% per year)</label><input type="number" id="emiR" placeholder="10" step="any"></div>
+    <div class="field"><label>Tenure (Months)</label><input type="number" id="emiN" placeholder="60" step="any"></div>
+    <div class="result" id="emiOut">Enter loan details.</div>
+  </div>`,
+  init() {
+    const P = document.getElementById('emiP'), R = document.getElementById('emiR'), N = document.getElementById('emiN'), out = document.getElementById('emiOut');
+    const run = () => {
+      const p = parseFloat(P.value), r = parseFloat(R.value), n = parseFloat(N.value);
+      if (!(p>0) || !(n>0) || isNaN(r)) { out.textContent = 'Enter loan details.'; return; }
+      const mr = r/12/100;
+      const emi = mr === 0 ? p/n : p * mr * Math.pow(1+mr, n) / (Math.pow(1+mr, n) - 1);
+      const total = emi * n, interest = total - p;
+      out.innerHTML = `<div class="big-result">${money(emi)}<span> / month</span></div>
+        <div class="res-row"><span>Principal</span><b>${money(p)}</b></div>
+        <div class="res-row"><span>Total Interest</span><b>${money(interest)}</b></div>
+        <div class="res-row"><span>Total Payment</span><b>${money(total)}</b></div>`;
+    };
+    [P, R, N].forEach(el => el.addEventListener('input', run)); run();
+  }
+},
+{ id:'si', cat:'finance', name:'Simple Interest', icon:'💵', grad:'linear-gradient(135deg,#F7971E,#FFD200)', title:'Simple Interest',
+  html:`<div class="panel">
+    <div class="field"><label>Principal (₹)</label><input type="number" id="siP" placeholder="10000" step="any"></div>
+    <div class="field"><label>Rate (% per year)</label><input type="number" id="siR" placeholder="8" step="any"></div>
+    <div class="field"><label>Time (Years)</label><input type="number" id="siT" placeholder="2" step="any"></div>
+    <div class="result" id="siOut">Enter details.</div>
+  </div>`,
+  init() {
+    const P = document.getElementById('siP'), R = document.getElementById('siR'), T = document.getElementById('siT'), out = document.getElementById('siOut');
+    const run = () => {
+      const p = parseFloat(P.value), r = parseFloat(R.value), t = parseFloat(T.value);
+      if (isNaN(p) || isNaN(r) || isNaN(t)) { out.textContent = 'Enter details.'; return; }
+      const si = p * r * t / 100;
+      out.innerHTML = `<div class="big-result">${money(si)}<span> Interest</span></div>
+        <div class="res-row"><span>Principal</span><b>${money(p)}</b></div>
+        <div class="res-row"><span>Total</span><b>${money(p+si)}</b></div>`;
+    };
+    [P, R, T].forEach(el => el.addEventListener('input', run)); run();
+  }
+},
+{ id:'ci', cat:'finance', name:'Compound Interest', icon:'📈', grad:'linear-gradient(135deg,#8E2DE2,#4A00E0)', title:'Compound Interest',
+  html:`<div class="panel">
+    <div class="field"><label>Principal (₹)</label><input type="number" id="ciP" placeholder="10000" step="any"></div>
+    <div class="field"><label>Rate (% per year)</label><input type="number" id="ciR" placeholder="8" step="any"></div>
+    <div class="field"><label>Time (Years)</label><input type="number" id="ciT" placeholder="5" step="any"></div>
+    <div class="field"><label>Compounding</label>
+      <select id="ciN"><option value="1">Yearly</option><option value="2">Half-Yearly</option><option value="4" selected>Quarterly</option><option value="12">Monthly</option><option value="365">Daily</option></select></div>
+    <div class="result" id="ciOut">Enter details.</div>
+  </div>`,
+  init() {
+    const P = document.getElementById('ciP'), R = document.getElementById('ciR'), T = document.getElementById('ciT'), N = document.getElementById('ciN'), out = document.getElementById('ciOut');
+    const run = () => {
+      const p = parseFloat(P.value), r = parseFloat(R.value), t = parseFloat(T.value), n = parseFloat(N.value);
+      if (isNaN(p) || isNaN(r) || isNaN(t)) { out.textContent = 'Enter details.'; return; }
+      const amount = p * Math.pow(1 + (r/100)/n, n*t);
+      const ci = amount - p;
+      out.innerHTML = `<div class="big-result">${money(amount)}<span> Total</span></div>
+        <div class="res-row"><span>Principal</span><b>${money(p)}</b></div>
+        <div class="res-row"><span>Interest</span><b>${money(ci)}</b></div>
+        <div class="res-row"><span>Growth</span><b>${p>0?((ci/p)*100).toFixed(1):0}%</b></div>`;
+    };
+    [P, R, T, N].forEach(el => el.addEventListener('input', run)); run();
+  }
+},
+{ id:'gst', cat:'finance', name:'GST Calculator', icon:'🧾', grad:'linear-gradient(135deg,#FF512F,#DD2476)', title:'GST Calculator',
+  html:`<div class="panel">
+    <div class="field"><label>Amount (₹)</label><input type="number" id="gstA" placeholder="1000" step="any"></div>
+    <div class="field"><label>GST Rate (%)</label><input type="number" id="gstR" value="18" step="any"></div>
+    <div class="field"><label>Mode</label>
+      <select id="gstM"><option value="add">Add GST (Exclusive)</option><option value="rem">Remove GST (Inclusive)</option></select></div>
+    <div class="result" id="gstOut">Enter amount.</div>
+  </div>`,
+  init() {
+    const A = document.getElementById('gstA'), R = document.getElementById('gstR'), M = document.getElementById('gstM'), out = document.getElementById('gstOut');
+    const run = () => {
+      const a = parseFloat(A.value), r = parseFloat(R.value);
+      if (isNaN(a) || isNaN(r)) { out.textContent = 'Enter amount.'; return; }
+      let base, gst, total;
+      if (M.value === 'add') { base = a; gst = a*r/100; total = a+gst; }
+      else { total = a; base = a*100/(100+r); gst = a-base; }
+      out.innerHTML = `<div class="big-result">${money(total)}<span> Total</span></div>
+        <div class="res-row"><span>Base</span><b>${money(base)}</b></div>
+        <div class="res-row"><span>GST (${r}%)</span><b>${money(gst)}</b></div>
+        <div class="res-row"><span>CGST</span><b>${money(gst/2)}</b></div>
+        <div class="res-row"><span>SGST</span><b>${money(gst/2)}</b></div>`;
+    };
+    [A, R, M].forEach(el => el.addEventListener('input', run)); run();
+  }
+},
+{ id:'discount', cat:'finance', name:'Discount Calculator', icon:'🏷️', grad:'linear-gradient(135deg,#FF6B6B,#EE5A6F)', title:'Discount Calculator',
+  html:`<div class="panel">
+    <div class="field"><label>MRP / Original Price (₹)</label><input type="number" id="dcP" placeholder="2000" step="any"></div>
+    <div class="field"><label>Discount (%)</label><input type="number" id="dcD" placeholder="25" step="any"></div>
+    <div class="result" id="dcOut">Enter details.</div>
+  </div>`,
+  init() {
+    const P = document.getElementById('dcP'), D = document.getElementById('dcD'), out = document.getElementById('dcOut');
+    const run = () => {
+      const p = parseFloat(P.value), d = parseFloat(D.value);
+      if (isNaN(p) || isNaN(d)) { out.textContent = 'Enter details.'; return; }
+      const disc = p * d / 100, final = p - disc;
+      out.innerHTML = `<div class="big-result">${money(final)}<span> Final</span></div>
+        <div class="res-row"><span>Original</span><b>${money(p)}</b></div>
+        <div class="res-row"><span>You Save</span><b>${money(disc)} (${d}%)</b></div>`;
+    };
+    [P, D].forEach(el => el.addEventListener('input', run)); run();
+  }
+},
+{ id:'tip', cat:'finance', name:'Tip Calculator', icon:'🍽️', grad:'linear-gradient(135deg,#F7971E,#FFD200)', title:'Tip Calculator',
+  html:`<div class="panel">
+    <div class="field"><label>Bill Amount (₹)</label><input type="number" id="tipB" placeholder="1000" step="any"></div>
+    <div class="field"><label>Tip (%)</label><input type="number" id="tipP" value="10" step="any"></div>
+    <div class="field"><label>Split Between (People)</label><input type="number" id="tipN" value="1" step="any"></div>
+    <div class="result" id="tipOut">Enter bill.</div>
+  </div>`,
+  init() {
+    const B = document.getElementById('tipB'), P = document.getElementById('tipP'), N = document.getElementById('tipN'), out = document.getElementById('tipOut');
+    const run = () => {
+      const b = parseFloat(B.value), p = parseFloat(P.value), n = parseFloat(N.value);
+      if (isNaN(b) || isNaN(p) || !(n>0)) { out.textContent = 'Enter bill.'; return; }
+      const tip = b*p/100, total = b+tip, perPerson = total/n;
+      out.innerHTML = `<div class="big-result">${money(total)}<span> Total</span></div>
+        <div class="res-row"><span>Bill</span><b>${money(b)}</b></div>
+        <div class="res-row"><span>Tip (${p}%)</span><b>${money(tip)}</b></div>
+        <div class="res-row"><span>Per Person</span><b>${money(perPerson)}</b></div>`;
+    };
+    [B, P, N].forEach(el => el.addEventListener('input', run)); run();
+  }
+},
+{ id:'sip', cat:'finance', name:'SIP Calculator', icon:'📊', grad:'linear-gradient(135deg,#11998E,#38EF7D)', title:'SIP Calculator',
+  html:`<div class="panel">
+    <div class="field"><label>Monthly Investment (₹)</label><input type="number" id="sipP" placeholder="5000" step="any"></div>
+    <div class="field"><label>Expected Return (% per year)</label><input type="number" id="sipR" placeholder="12" step="any"></div>
+    <div class="field"><label>Time Period (Years)</label><input type="number" id="sipT" placeholder="10" step="any"></div>
+    <div class="result" id="sipOut">Enter SIP details.</div>
+  </div>`,
+  init() {
+    const P = document.getElementById('sipP'), R = document.getElementById('sipR'), T = document.getElementById('sipT'), out = document.getElementById('sipOut');
+    const run = () => {
+      const p = parseFloat(P.value), r = parseFloat(R.value), t = parseFloat(T.value);
+      if (!(p>0) || isNaN(r) || !(t>0)) { out.textContent = 'Enter SIP details.'; return; }
+      const i = r/12/100, n = t*12;
+      const mat = i === 0 ? p*n : p * ((Math.pow(1+i, n) - 1) / i) * (1+i);
+      const inv = p*n, ret = mat - inv;
+      out.innerHTML = `<div class="big-result">${money(mat)}<span> Maturity</span></div>
+        <div class="res-row"><span>Invested</span><b>${money(inv)}</b></div>
+        <div class="res-row"><span>Returns</span><b>${money(ret)}</b></div>
+        <div class="res-row"><span>Gain %</span><b>${((ret/inv)*100).toFixed(1)}%</b></div>`;
+    };
+    [P, R, T].forEach(el => el.addEventListener('input', run)); run();
+  }
+},
+
+/* UNITS */
+makeConverter({ id:'len',  name:'Length', icon:'📏', grad:'linear-gradient(135deg,#4A00E0,#8E2DE2)', units: UNITS.length, from:'m',  to:'ft' }),
+makeConverter({ id:'wt',   name:'Weight', icon:'⚖️', grad:'linear-gradient(135deg,#11998E,#38EF7D)', units: UNITS.weight, from:'kg', to:'lb' }),
+makeConverter({ id:'area', name:'Area',   icon:'📐', grad:'linear-gradient(135deg,#F7971E,#FFD200)', units: UNITS.area,   from:'m2', to:'ft2' }),
+makeConverter({ id:'speed',name:'Speed',  icon:'🏃', grad:'linear-gradient(135deg,#00B4DB,#0083B0)', units: UNITS.speed,  from:'kmh',to:'mph' }),
+makeConverter({ id:'data', name:'Data',   icon:'💾', grad:'linear-gradient(135deg,#FF512F,#DD2476)', units: UNITS.data,   from:'MB', to:'GB' }),
+{ id:'temp', cat:'unit', name:'Temperature', icon:'🌡️', grad:'linear-gradient(135deg,#FF6B6B,#C0392B)', title:'Temperature Converter',
+  html:`<div class="panel">
+    <div class="field"><label>Enter Value</label><input type="number" id="t_v" placeholder="0" step="any"></div>
+    <div class="row2">
+      <div class="field"><label>From</label>
+        <select id="t_f"><option value="C">Celsius</option><option value="F">Fahrenheit</option><option value="K">Kelvin</option></select></div>
+      <div class="field"><label>To</label>
+        <select id="t_t"><option value="C">Celsius</option><option value="F" selected>Fahrenheit</option><option value="K">Kelvin</option></select></div>
+    </div>
+    <div class="result" id="t_out">Enter a value.</div>
+  </div>`,
+  init() {
+    const v = document.getElementById('t_v'), f = document.getElementById('t_f'), t = document.getElementById('t_t'), o = document.getElementById('t_out');
+    const toC = (val, u) => u === 'C' ? val : u === 'F' ? (val-32)*5/9 : val - 273.15;
+    const fromC = (val, u) => u === 'C' ? val : u === 'F' ? val*9/5 + 32 : val + 273.15;
+    const names = { C:'°C', F:'°F', K:'K' };
+    const run = () => {
+      const n = parseFloat(v.value);
+      if (isNaN(n)) { o.textContent = 'Enter a value.'; return; }
+      const c = toC(n, f.value), res = fromC(c, t.value);
+      o.innerHTML = `<div class="big-result">${fmt(res)}<span> ${names[t.value]}</span></div>
+        <div class="res-row"><span>${fmt(n)} ${names[f.value]}</span><b>= ${fmt(res)} ${names[t.value]}</b></div>`;
+    };
+    [v, f, t].forEach(el => el.addEventListener('input', run)); run();
+  }
+},
+
+/* HEALTH */
+{ id:'bmi', cat:'health', name:'BMI Calculator', icon:'⚖️', grad:'linear-gradient(135deg,#FF6B6B,#C0392B)', title:'BMI Calculator',
+  html:`<div class="panel">
+    <div class="field"><label>Height (cm)</label><input type="number" id="bmiH" placeholder="170" step="any"></div>
+    <div class="field"><label>Weight (kg)</label><input type="number" id="bmiW" placeholder="65" step="any"></div>
+    <div class="result" id="bmiOut">Enter height & weight.</div>
+  </div>`,
+  init() {
+    const H = document.getElementById('bmiH'), W = document.getElementById('bmiW'), out = document.getElementById('bmiOut');
+    const run = () => {
+      const h = parseFloat(H.value)/100, w = parseFloat(W.value);
+      if (!(h>0) || !(w>0)) { out.textContent = 'Enter height & weight.'; return; }
+      const bmi = w/(h*h);
+      let cat, color;
+      if (bmi < 18.5) { cat = 'Underweight'; color = '#00B4DB'; }
+      else if (bmi < 25) { cat = 'Normal'; color = '#11998E'; }
+      else if (bmi < 30) { cat = 'Overweight'; color = '#F7971E'; }
+      else { cat = 'Obese'; color = '#DD2476'; }
+      out.innerHTML = `<div class="big-result" style="color:${color}">${bmi.toFixed(1)}<span> BMI</span></div>
+        <div class="res-row"><span>Category</span><b style="color:${color}">${cat}</b></div>
+        <div class="res-row"><span>Healthy Range</span><b>18.5 – 24.9</b></div>`;
+    };
+    [H, W].forEach(el => el.addEventListener('input', run)); run();
+  }
+},
+{ id:'bmr', cat:'health', name:'BMR Calculator', icon:'🔥', grad:'linear-gradient(135deg,#F7971E,#FFD200)', title:'BMR Calculator',
+  html:`<div class="panel">
+    <div class="field"><label>Gender</label>
+      <select id="bmrG"><option value="m">Male</option><option value="f">Female</option></select></div>
+    <div class="field"><label>Age (years)</label><input type="number" id="bmrA" placeholder="25" step="any"></div>
+    <div class="field"><label>Weight (kg)</label><input type="number" id="bmrW" placeholder="70" step="any"></div>
+    <div class="field"><label>Height (cm)</label><input type="number" id="bmrH" placeholder="175" step="any"></div>
+    <div class="result" id="bmrOut">Enter your details.</div>
+  </div>`,
+  init() {
+    const G = document.getElementById('bmrG'), A = document.getElementById('bmrA'), W = document.getElementById('bmrW'), H = document.getElementById('bmrH'), out = document.getElementById('bmrOut');
+    const run = () => {
+      const g = G.value, a = parseFloat(A.value), w = parseFloat(W.value), h = parseFloat(H.value);
+      if (!(a>0) || !(w>0) || !(h>0)) { out.textContent = 'Enter your details.'; return; }
+      const bmr = 10*w + 6.25*h - 5*a + (g === 'm' ? 5 : -161);
+      out.innerHTML = `<div class="big-result">${Math.round(bmr).toLocaleString('en-IN')}<span> kcal/day</span></div>
+        <div class="res-row"><span>Sedentary</span><b>${Math.round(bmr*1.2).toLocaleString('en-IN')} kcal</b></div>
+        <div class="res-row"><span>Light Active</span><b>${Math.round(bmr*1.375).toLocaleString('en-IN')} kcal</b></div>
+        <div class="res-row"><span>Moderate</span><b>${Math.round(bmr*1.55).toLocaleString('en-IN')} kcal</b></div>
+        <div class="res-row"><span>Very Active</span><b>${Math.round(bmr*1.725).toLocaleString('en-IN')} kcal</b></div>`;
+    };
+    [G, A, W, H].forEach(el => el.addEventListener('input', run)); run();
+  }
+},
+{ id:'water', cat:'health', name:'Water Intake', icon:'💧', grad:'linear-gradient(135deg,#00B4DB,#0083B0)', title:'Water Intake',
+  html:`<div class="panel">
+    <div class="field"><label>Weight (kg)</label><input type="number" id="wW" placeholder="70" step="any"></div>
+    <div class="field"><label>Activity Level</label>
+      <select id="wA">
+        <option value="1.0">Sedentary (no exercise)</option>
+        <option value="1.1" selected>Light (1-2 days/week)</option>
+        <option value="1.2">Moderate (3-5 days/week)</option>
+        <option value="1.3">Heavy (daily)</option>
+      </select></div>
+    <div class="result" id="wOut">Enter your weight.</div>
+  </div>`,
+  init() {
+    const W = document.getElementById('wW'), A = document.getElementById('wA'), out = document.getElementById('wOut');
+    const run = () => {
+      const w = parseFloat(W.value), a = parseFloat(A.value);
+      if (!(w>0)) { out.textContent = 'Enter your weight.'; return; }
+      const L = w * 0.033 * a;
+      out.innerHTML = `<div class="big-result">${L.toFixed(2)}<span> liters/day</span></div>
+        <div class="res-row"><span>Glasses (250ml)</span><b>${Math.round(L/0.25)}</b></div>
+        <div class="res-row"><span>Cups (240ml)</span><b>${Math.round(L*4.227)}</b></div>
+        <div class="res-row"><span>Per Hour (awake 16h)</span><b>${(L/16).toFixed(2)} L</b></div>`;
+    };
+    [W, A].forEach(el => el.addEventListener('input', run)); run();
+  }
+},
+{ id:'idealwt', cat:'health', name:'Ideal Weight', icon:'🎯', grad:'linear-gradient(135deg,#8E2DE2,#4A00E0)', title:'Ideal Weight',
+  html:`<div class="panel">
+    <div class="field"><label>Gender</label>
+      <select id="iwG"><option value="m">Male</option><option value="f">Female</option></select></div>
+    <div class="field"><label>Height (cm)</label><input type="number" id="iwH" placeholder="175" step="any"></div>
+    <div class="result" id="iwOut">Enter your height.</div>
+  </div>`,
+  init() {
+    const G = document.getElementById('iwG'), H = document.getElementById('iwH'), out = document.getElementById('iwOut');
+    const run = () => {
+      const h = parseFloat(H.value);
+      if (!(h>0)) { out.textContent = 'Enter your height.'; return; }
+      const inches = h / 2.54;
+      const extra = Math.max(0, inches - 60);
+      const ideal = (G.value === 'm' ? 50 : 45.5) + 2.3 * extra;
+      out.innerHTML = `<div class="big-result">${ideal.toFixed(1)}<span> kg</span></div>
+        <div class="res-row"><span>Healthy Range</span><b>${(ideal*0.9).toFixed(1)} – ${(ideal*1.1).toFixed(1)} kg</b></div>
+        <div class="res-row"><span>Height</span><b>${h.toFixed(0)} cm (${inches.toFixed(1)} in)</b></div>
+        <div class="res-row"><span>Formula</span><b>Devine</b></div>`;
+    };
+    [G, H].forEach(el => el.addEventListener('input', run)); run();
+  }
+},
+
+/* MATH */
+{ id:'std', cat:'math', name:'Standard Calculator', icon:'🔢', grad:'linear-gradient(135deg,#00B4DB,#0083B0)', title:'Standard Calculator',
+  html:`<div class="panel">
+    <div class="display" id="stdDisp">0</div>
+    <div class="keypad">
+      <button class="clr" onclick="stdPress('C')">C</button>
+      <button class="fn" onclick="stdPress('⌫')">⌫</button>
+      <button class="fn" onclick="stdPress('%')">%</button>
+      <button class="op" onclick="stdPress('/')">÷</button>
+      <button onclick="stdPress('7')">7</button>
+      <button onclick="stdPress('8')">8</button>
+      <button onclick="stdPress('9')">9</button>
+      <button class="op" onclick="stdPress('*')">×</button>
+      <button onclick="stdPress('4')">4</button>
+      <button onclick="stdPress('5')">5</button>
+      <button onclick="stdPress('6')">6</button>
+      <button class="op" onclick="stdPress('-')">−</button>
+      <button onclick="stdPress('1')">1</button>
+      <button onclick="stdPress('2')">2</button>
+      <button onclick="stdPress('3')">3</button>
+      <button class="op" onclick="stdPress('+')">+</button>
+      <button onclick="stdPress('0')">0</button>
+      <button onclick="stdPress('.')">.</button>
+      <button class="eq" onclick="stdPress('=')" style="grid-column: span 2">=</button>
+    </div>
+  </div>`,
+  init() { stdExpr = '0'; const el = document.getElementById('stdDisp'); if (el) el.textContent = '0'; }
+},
+{ id:'percent', cat:'math', name:'Percentage', icon:'％', grad:'linear-gradient(135deg,#FF512F,#DD2476)', title:'Percentage Calculator',
+  html:`<div class="panel">
+    <div class="field"><label>Mode</label>
+      <select id="pctMode">
+        <option value="of">What is X% of Y?</option>
+        <option value="is">X is what % of Y?</option>
+        <option value="change">% Change from X to Y</option>
+      </select></div>
+    <div class="row2">
+      <div class="field"><label>X</label><input type="number" id="pctX" placeholder="0" step="any"></div>
+      <div class="field"><label>Y</label><input type="number" id="pctY" placeholder="0" step="any"></div>
+    </div>
+    <div class="result" id="pctOut">Enter values.</div>
+  </div>`,
+  init() {
+    const M = document.getElementById('pctMode'), X = document.getElementById('pctX'), Y = document.getElementById('pctY'), out = document.getElementById('pctOut');
+    const run = () => {
+      const x = parseFloat(X.value), y = parseFloat(Y.value);
+      if (isNaN(x) || isNaN(y)) { out.textContent = 'Enter values.'; return; }
+      let result, label, suffix = '';
+      if (M.value === 'of') { result = x * y / 100; label = `${x}% of ${y}`; }
+      else if (M.value === 'is') { result = y === 0 ? 0 : (x / y) * 100; label = `${x} is what % of ${y}`; suffix = '%'; }
+      else { result = x === 0 ? 0 : ((y - x) / x) * 100; label = `Change ${x} → ${y}`; suffix = '%'; }
+      out.innerHTML = `<div class="big-result">${fmt(result)}${suffix}</div>
+        <div class="res-row"><span>${label}</span><b>${fmt(result)}${suffix}</b></div>`;
+    };
+    [M, X, Y].forEach(el => el.addEventListener('input', run)); run();
+  }
+}
+];
+
+/* STATE */
+let view = 'list';       // 'list' or 'calc'
+let currentCalc = null;
+
+function handleBack() {
+  if (view === 'calc') { view = 'list'; currentCalc = null; render(); }
+  else { window.location.href = 'index.html'; }
+}
+
+function selectCalc(id) {
+  currentCalc = CALC_LIST.find(c => c.id === id);
+  view = 'calc';
+  render();
+}
+
+function render() {
+  const app = document.getElementById('app');
+  const title = document.getElementById('pageTitle');
+
+  if (view === 'list') {
+    title.textContent = 'All-in-One Calculator';
+    let html = '';
+    SECTIONS.forEach(sec => {
+      const items = CALC_LIST.filter(c => c.cat === sec.id);
+      if (!items.length) return;
+      html += `<div class="section-head"><span class="sh-emoji">${sec.emoji}</span><span class="sh-title">${sec.name}</span></div>`;
+      html += `<div class="calc-grid">`;
+      items.forEach(c => {
+        html += `<button class="calc-tile" style="background:${c.grad}" onclick="selectCalc('${c.id}')">
+          <div class="tile-icon">${c.icon}</div>
+          <div class="tile-name">${c.name}</div>
+        </button>`;
+      });
+      html += `</div>`;
+    });
+    app.innerHTML = html;
+  } else {
+    title.textContent = currentCalc.title;
+    app.innerHTML = currentCalc.html;
+    if (currentCalc.init) currentCalc.init();
+  }
+  window.scrollTo(0, 0);
+}
+
+render();
+</script>
+</body>
+</html>
