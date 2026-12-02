@@ -87,11 +87,13 @@ body{font-family:Inter,sans-serif;background:#f8f9fa;padding:15px;display:flex;f
 
 /* SEAOX ASSISTANT — CLEAN WHITE UI WITH SKY-BLUE ANSWERS */
 :root{--seaox-sky:#38bdf8;--seaox-sky-soft:#e0f5ff;--seaox-ink:#111827}
-.ai-float-btn{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:64px;height:64px;border:2px solid var(--seaox-sky);border-radius:50%;padding:2px;background:#061a35;z-index:3001;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 0 14px #38cfff,0 0 30px #168bff88;transition:box-shadow .2s,scale .2s}
-.ai-float-btn:active{scale:.94}.ai-float-btn.hold-ready{box-shadow:0 0 0 8px #38cfff38,0 0 28px #38cfff,0 0 48px #168bff}
+.ai-float-btn{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) scale(1);transform-origin:center center;width:64px;height:64px;border:2px solid var(--seaox-sky);border-radius:50%;padding:2px;background:#061a35;z-index:3001;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 0 14px #38cfff,0 0 30px #168bff88;transition:box-shadow .25s ease,transform 2s cubic-bezier(.22,1,.36,1),opacity .45s ease}
+.ai-float-btn.hold-ready{transform:translateX(-50%) scale(1.12);box-shadow:0 0 0 10px #38cfff38,0 0 28px #38cfff,0 0 48px #168bff}
+.ai-float-btn.expanding-out{transform:translateX(-50%) scale(18);opacity:0;pointer-events:none}
 .ai-float-btn img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;animation:seaoxSpin 7s linear infinite}
 @keyframes seaoxSpin{to{transform:rotate(360deg)}}
-.ai-chat-panel{display:none;position:fixed;inset:0;width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;background:#fff;border-radius:0;z-index:3000;overflow:hidden;box-shadow:none;flex-direction:column;transform:none;left:0;bottom:0}
+.ai-chat-panel{display:none;position:fixed;left:50%;bottom:18px;width:64px;height:64px;max-width:none;max-height:none;background:#fff;border-radius:50%;z-index:3000;overflow:hidden;box-shadow:0 0 24px rgba(56,189,248,.45);flex-direction:column;transform:translateX(-50%) scale(.15);transform-origin:center bottom;opacity:0;transition:left .42s cubic-bezier(.22,1,.36,1),bottom .42s cubic-bezier(.22,1,.36,1),width .42s cubic-bezier(.22,1,.36,1),height .42s cubic-bezier(.22,1,.36,1),border-radius .42s cubic-bezier(.22,1,.36,1),transform .42s cubic-bezier(.22,1,.36,1),opacity .32s ease}
+.ai-chat-panel.panel-expanded{left:0;bottom:0;width:100%;height:100vh;height:100dvh;border-radius:0;transform:translateX(0) scale(1);opacity:1;box-shadow:none}
 .ai-chat-header{background:#fff;color:var(--seaox-ink);padding:14px 16px;display:flex;align-items:center;gap:11px;padding-top:max(14px,env(safe-area-inset-top));border-bottom:1px solid #edf0f2}
 .ai-chat-header img{width:44px;height:44px;border-radius:50%;object-fit:cover;animation:seaoxSpin 7s linear infinite;border:2px solid var(--seaox-sky)}
 .ai-chat-heading{flex:1;font-size:17px;font-weight:800;color:#111}.ai-chat-heading small{display:block;font-size:12px;font-weight:500;color:#68727d;margin-top:3px;opacity:1}
@@ -209,7 +211,7 @@ body.ai-chat-open .ai-float-btn{display:none}
 </div>
 
 <!-- SEAOX AI Assistant -->
-<button class="ai-float-btn" id="seaoxLogoTrigger" aria-label="SEAOX Assistant खोलने के लिए दबाकर रखें" title="SEAOX Assistant — दबाकर रखें">
+<button class="ai-float-btn" id="seaoxLogoTrigger" aria-label="SEAOX Assistant खोलने के लिए 2 सेकंड दबाकर रखें" title="SEAOX Assistant — 2 सेकंड दबाकर रखें">
     <img src="favicon.jpg" alt="SEAOX Assistant Logo">
 </button>
 <div class="ai-chat-panel" id="seaoxAI" role="dialog" aria-label="SEAOX Assistant">
@@ -288,42 +290,62 @@ function sendToEmail(){
 
 /* Local FAQ assistant: no AI API, no login, no server storage */
 const seaoxFAQ=[
- {keys:['seaox kya hai','what is seaox','company','कंपनी','सीऑक्स क्या है'],answer:'SEAOX एक Technology और Digital Solutions brand/company है। इसकी शुरुआत 2026 में हुई। इसका उद्देश्य उपयोगी डिजिटल सेवाएँ और तकनीक उपलब्ध कराना है।'},
- {keys:['founder','ceo','chairman','founder kaun','owner','who owns seaox','who is owner','owner kon hai','owner kaun hai','seaox ka malik','seaox kisne banaya','kisne banaya','किसने बनाया','मालिक कौन','ओनर कौन','फाउंडर','सीईओ','चेयरमैन'],answer:'SEAOX के CEO Satyam Kashyap और Head Chairman Shivam Kashyap हैं।'},
- {keys:['location','office','address','कहां है','लोकेशन','स्थान'],answer:'SEAOX की बताई गई लोकेशन Lucknow और Amethi, Uttar Pradesh, India हैं।'},
- {keys:['free','फ्री','मुफ्त','free tools','tools free','क्या फ्री है'],answer:'SEAOX के उपलब्ध website tools और design services मुफ्त हैं। Custom website, app और software development paid services हैं।'},
- {keys:['website development','website banwana','वेबसाइट बनवाना','website cost'],answer:'SEAOX custom website development सेवा देता है। यह paid service है। अपनी जरूरत बताने के लिए WhatsApp या Email करें।'},
- {keys:['app development','android app','ios app','mobile app','ऐप बनवाना'],answer:'SEAOX Android और iOS दोनों के लिए custom app development सेवाएँ देता है। यह paid service है।'},
- {keys:['software','software development','सॉफ्टवेयर'],answer:'SEAOX custom software development सेवा देता है। इसकी कीमत काम की जरूरत और scope के अनुसार तय होगी। जानकारी के लिए संपर्क करें।'},
- {keys:['logo','graphic design','design','डिजाइन','लोगो'],answer:'SEAOX design और logo-related services/tools उपलब्ध कराता है। उपलब्ध free design services का उपयोग वेबसाइट पर किया जा सकता है।'},
- {keys:['tractor book','tractorbook','ट्रैक्टर बुक'],answer:'Tractor Book ट्रैक्टर मालिकों और ऑपरेटरों के लिए बनाया गया ऐप है। इसमें Tractor Management, Live Calculator, Trolley Records, Expenses Tracking और Reports जैसी सुविधाएँ हैं।'},
+ {keys:['seaox kya hai','what is seaox','company','कंपनी','सीऑक्स क्या है','website','https seaox in','industry','founded','2026','tag line','tagline','slogan'],answer:'SEAOX (https://seaox.in) एक Technology, Software और Digital Services कंपनी है जिसकी शुरुआत 2026 में हुई। इसका उद्देश्य digital tools, software, websites और mobile apps को सरल, किफायती और हर किसी के लिए सुलभ बनाना है ("Innovation That Makes Life Easier")।'},
+ {keys:['founder','ceo','chairman','founder kaun','owner','who owns seaox','who is owner','owner kon hai','owner kaun hai','seaox ka malik','seaox kisne banaya','kisne banaya','किसने बनाया','मालिक कौन','ओनर कौन','फाउंडर','सीईओ','चेयरमैन','leadership','satyam kashyap','shivam kashyap'],answer:'SEAOX के CEO Satyam Kashyap और Head Chairman Shivam Kashyap हैं।'},
+ {keys:['location','office','address','कहां है','लोकेशन','स्थान','lucknow','amethi','uttar pradesh','india','headquarters'],answer:'SEAOX की लोकेशन Lucknow और Amethi, Uttar Pradesh, India हैं।'},
+ {keys:['mission','vision','goal','aim','uddeshya','उद्देश्य','लक्ष्य'],answer:'SEAOX का मिशन तकनीक को सरल, सुलभ और उपयोगी बनाना है ताकि real-world समस्याओं को हल किया जा सके। हमारा विज़न SEAOX को digital tools, software और applications का एक भरोसेमंद ब्रांड बनाना है।'},
+ {keys:['target','who can use','students','farmers','shopkeepers','businesses','startups','professionals','kis ke liye','किसके लिए'],answer:'SEAOX की सेवाएँ Students, Small Businesses, Shopkeepers, Entrepreneurs, Farmers, Professionals, Startups, Organizations और Individual Users के लिए हैं।'},
+ {keys:['free','फ्री','मुफ्त','free tools','tools free','क्या फ्री है','design services'],answer:'SEAOX के उपलब्ध website-based digital tools और free design services बिना usage charge के उपलब्ध हैं। Custom website, app और software development paid services हैं।'},
+ {keys:['website development','website banwana','वेबसाइट बनवाना','website cost','business application'],answer:'SEAOX paid Custom Website Development और Business Application Development सेवाएँ देता है। कीमत project requirements, features और complexity के अनुसार तय होती है।'},
+ {keys:['app development','android app','ios app','mobile app','ऐप बनवाना'],answer:'SEAOX paid custom Android और iOS mobile application development सेवाएँ देता है। Quotation के लिए अपनी requirement seaoxseaox@gmail.com या WhatsApp पर भेजें।'},
+ {keys:['software','software development','सॉफ्टवेयर','customized digital solutions'],answer:'SEAOX paid Custom Software Development और Customized Digital Solutions देता है। कीमत काम की जरूरत, features, complexity और समय के अनुसार तय होती है।'},
+ {keys:['logo','graphic design','design','डिजाइन','लोगो'],answer:'SEAOX उपलब्ध online tools और free design services (service terms के अनुसार) उपलब्ध कराता है। Custom graphic design या development के लिए संपर्क करें।'},
+ {keys:['tractor book','tractorbook','ट्रैक्टर बुक','trolley','expenses','reports','live calculator','apk','download'],answer:'Tractor Book ट्रैक्टर मालिकों और ऑपरेटरों के लिए बनाया गया ऐप है। इसमें Tractor Management, Live Calculator, Trolley Records, Expenses Tracking और Reports जैसी सुविधाएँ हैं। वेबसाइट से इसका APK भी उपलब्ध है।'},
  {keys:['pdf maker','pdf बनाना'],answer:'PDF Maker से PDF से जुड़े काम कर सकते हैं। वेबसाइट पर PDF Maker टूल खोलें।'},
  {keys:['photo compressor','image compressor','फोटो छोटा'],answer:'Photo Compressor से तस्वीरों का file size कम कर सकते हैं। वेबसाइट पर Photo Compressor टूल खोलें।'},
  {keys:['screenshot editor','image editor','स्क्रीनशॉट एडिटर'],answer:'Screenshot Editor से स्क्रीनशॉट और तस्वीरों को edit कर सकते हैं।'},
  {keys:['invoice','invoice generator','बिल बनाना'],answer:'Invoice Generator से बिल और invoices तैयार कर सकते हैं।'},
  {keys:['video editor','वीडियो एडिटर'],answer:'SEAOX वेबसाइट पर Video Editor टूल उपलब्ध है।'},
  {keys:['pdf protect','protect pdf','pdf password'],answer:'PDF Protect टूल PDF की सुरक्षा से जुड़े कामों के लिए उपलब्ध है।'},
- {keys:['calculator','smart calculator','गणना'],answer:'SEAOX पर Smart Calculator और All-in-One Calculator उपलब्ध हैं।'},
+ {keys:['calculator','smart calculator','all in one calculator','गणना'],answer:'SEAOX पर Smart Calculator और All-in-One Calculator (Age, Finance, Time, Units, Health) उपलब्ध हैं।'},
  {keys:['qr code','qr maker','क्यूआर'],answer:'QR Code Maker से QR Code तैयार कर सकते हैं।'},
+ {keys:['ai chatbot','chatbot','चैटबॉट'],answer:'SEAOX पर AI Chatbot सेवा/टूल उपलब्ध है जो SEAOX की सेवाओं और जानकारी में मदद करता है।'},
  {keys:['login','account','लॉगिन'],answer:'SEAOX वेबसाइट के उपलब्ध टूल्स इस्तेमाल करने के लिए Login जरूरी नहीं है।'},
  {keys:['internet','offline','इंटरनेट'],answer:'SEAOX के website tools इस्तेमाल करने के लिए Internet Connection जरूरी है।'},
- {keys:['data','privacy','server','डेटा'],answer:'SEAOX के उपलब्ध tools के बारे में दी गई जानकारी के अनुसार, tool data SEAOX server पर store नहीं किया जाता। किसी विशेष tool की data handling अलग हो सकती है।'},
+ {keys:['data','privacy','server','डेटा','सुरक्षा'],answer:'SEAOX के उपलब्ध tools के बारे में दी गई जानकारी के अनुसार, tool data SEAOX server पर store नहीं किया जाता। किसी विशेष tool की data handling अलग हो सकती है।'},
  {keys:['refund','रिफंड','पैसा वापस'],answer:'SEAOX की Refund Policy में 5 दिन की अवधि बताई गई है। Refund की पात्रता, शर्तें और प्रक्रिया की पुष्टि के लिए Official Support से संपर्क करें।'},
- {keys:['contact','support','संपर्क','फोन नंबर','number'],answer:'SEAOX से WhatsApp: +91 9473991699 या Email: seaoxseaox@gmail.com पर संपर्क करें।'},
- {keys:['email','ईमेल'],answer:'SEAOX Official Email: seaoxseaox@gmail.com'},
- {keys:['whatsapp','व्हाट्सएप'],answer:'SEAOX WhatsApp: +91 9473991699\\nhttps://wa.me/919473991699'},
- {keys:['instagram','इंस्टाग्राम'],answer:'SEAOX Instagram: https://www.instagram.com/seaox.in/'},
- {keys:['slider','banner','slide','तस्वीर','फोटो'],answer:'वेबसाइट के slider/banner की तस्वीरों पर क्लिक करके संबंधित slide को देखा जा सकता है।'},
- {keys:['website tools','tools list','कौन से टूल','सभी टूल','tools'],answer:'वेबसाइट पर PDF Maker, Photo Compressor, Screenshot Editor, Invoice Generator, Video Editor, PDF Protect, QR Code Maker, Smart Calculator और All-in-One Calculator उपलब्ध हैं।'},
- {keys:['payment','price','charges','कीमत','चार्ज','पैसे'],answer:'उपलब्ध website tools और design services मुफ्त हैं। Custom website, app और software development paid हैं। कीमत काम की जरूरत के अनुसार बताई जाती है।'}
+ {keys:['contact','support','संपर्क','फोन नंबर','number','quotation'],answer:'SEAOX से WhatsApp: +91 9473991699 या Email: seaoxseaox@gmail.com पर संपर्क करें। Website: https://seaox.in'},
+ {keys:['email','ईमेल','gmail'],answer:'SEAOX Official Email: seaoxseaox@gmail.com'},
+ {keys:['whatsapp','व्हाट्सएप','call','फोन'],answer:'SEAOX WhatsApp / Contact: +91 9473991699\\nhttps://wa.me/919473991699'},
+ {keys:['instagram','इंस्टाग्राम','x','twitter','सोशल मीडिया'],answer:'SEAOX Social Media:\n• Instagram: @seaoxofficial (https://www.instagram.com/seaox.in/)\n• X (Twitter): @seaoxoffcial (https://x.com/seaoxoffcial)'},
+ {keys:['slider','banner','slide','तस्वीर','फोटो'],answer:'वेबसाइट के slider/banner की तस्वीरों पर क्लिक करके संबंधित slide या download link को देखा जा सकता है।'},
+ {keys:['website tools','tools list','कौन से टूल','सभी टूल','tools'],answer:'वेबसाइट पर PDF Maker, Photo Compressor, Screenshot Editor, Invoice Generator, Video Editor, PDF Protect, QR Code Maker, Smart Calculator, All-in-One Calculator, AI Chatbot और Tractor Book से जुड़ी सेवाएँ उपलब्ध हैं।'},
+ {keys:['payment','price','charges','कीमत','चार्ज','पैसे','quotation'],answer:'उपलब्ध website tools और free design services मुफ्त हैं। Custom website, app और software development paid हैं। कीमत काम की जरूरत, features, complexity और समय के अनुसार तय होती है—quotation के लिए संपर्क करें।'}
 ];
 
 function toggleSeaoxAI(){
     const panel=document.getElementById('seaoxAI');
-    const isOpen=panel.style.display==='flex';
-    panel.style.display=isOpen?'none':'flex';
-    document.body.classList.toggle('ai-chat-open',!isOpen);
-    if(!isOpen)setTimeout(()=>document.getElementById('aiUserInput').focus(),180);
+    const trigger=document.getElementById('seaoxLogoTrigger');
+    const isOpen=panel.classList.contains('panel-expanded');
+    if(!isOpen){
+        panel.style.display='flex';
+        requestAnimationFrame(()=>{
+            requestAnimationFrame(()=>{
+                panel.classList.add('panel-expanded');
+                document.body.classList.add('ai-chat-open');
+            });
+        });
+        setTimeout(()=>document.getElementById('aiUserInput').focus(),430);
+    }else{
+        panel.classList.remove('panel-expanded');
+        document.body.classList.remove('ai-chat-open');
+        trigger.classList.remove('expanding-out');
+        setTimeout(()=>{
+            if(!panel.classList.contains('panel-expanded')){
+                panel.style.display='none';
+            }
+        },430);
+    }
 }
 function addAIMessage(text,type){
     const messages=document.getElementById('aiMessages');
@@ -376,7 +398,7 @@ function sendSeaoxMessage(){
         'जी 😊 मैं SEAOX की वेबसाइट, कंपनी, टीम, फ्री टूल्स, ऐप/वेबसाइट/सॉफ्टवेयर सेवाओं, Tractor Book, कीमत और संपर्क से जुड़े सवालों के जवाब दे सकता हूँ। आप थोड़ा अलग तरीके से पूछकर देखें या नीचे दिए WhatsApp/Email पर टीम से संपर्क करें।';
     setTimeout(()=>addAIMessage(reply,'ai-bot'),250);
 }
-// Logo opens the assistant after a 1-second long press.
+// Logo opens the assistant after a 2-second long press with expand-from-button animation.
 const logoTrigger=document.getElementById('seaoxLogoTrigger');
 let logoHoldTimer=null,logoHoldFired=false;
 function startLogoHold(e){
@@ -387,9 +409,10 @@ function startLogoHold(e){
     logoHoldTimer=setTimeout(()=>{
         logoHoldFired=true;
         logoTrigger.classList.remove('hold-ready');
-        toggleSeaoxAI();
+        logoTrigger.classList.add('expanding-out');
         if(navigator.vibrate)navigator.vibrate(25);
-    },1000);
+        toggleSeaoxAI();
+    },2000);
 }
 function cancelLogoHold(){clearTimeout(logoHoldTimer);logoHoldTimer=null;logoTrigger.classList.remove('hold-ready')}
 logoTrigger.addEventListener('pointerdown',startLogoHold);
