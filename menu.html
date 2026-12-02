@@ -30,7 +30,7 @@ body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 92px;disp
 .page-section.active-page{display:block;animation:pageFade .32s ease}
 @keyframes pageFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 
-/* ================= HOME INTRO PAGE ================= */
+/* ================= HOME PAGE ================= */
 .home-wrapper{background:linear-gradient(180deg,#eef6ff 0%,#ffffff 45%,#e8f3ff 100%);border-radius:26px;overflow:hidden;box-shadow:0 12px 32px rgba(11,59,92,.09);border:1px solid rgba(24,119,242,.12);position:relative;padding-bottom:24px}
 .home-top-area{padding:22px 18px 14px;position:relative;overflow:hidden}
 .home-glow-bg{position:absolute;top:-30px;right:-30px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(0,191,255,.28) 0%,rgba(24,119,242,.08) 55%,transparent 75%);pointer-events:none}
@@ -54,20 +54,25 @@ body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 92px;disp
 @keyframes spin360{0%{transform:rotateY(0deg) rotateZ(0deg)}100%{transform:rotateY(360deg) rotateZ(360deg)}}
 
 /* Trust Row */
-.trust-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;padding:4px 2px}
+.trust-strip{width:100%;background:transparent;border:0;font-family:Inter,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;padding:6px 8px;border-radius:16px;cursor:pointer;text-align:left;transition:background .18s ease,transform .16s ease}
+.trust-strip:hover{background:rgba(255,255,255,.72)}
+.trust-strip:active{transform:scale(.98);background:rgba(220,238,255,.75)}
 .avatar-group{display:flex;align-items:center}
 .avatar-dot{width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:linear-gradient(135deg,#0B3B5C,#1877F2);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-left:-8px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
 .avatar-dot:first-child{margin-left:0}
 .trust-divider{width:1.5px;height:26px;background:#cbd5e1}
-.trust-info{display:flex;align-items:center;gap:8px}
+.trust-info{display:flex;align-items:center;gap:8px;flex:1}
 .trust-icon{width:30px;height:30px;border-radius:9px;background:#e0efff;color:#1877F2;display:flex;align-items:center;justify-content:center;font-size:15px}
 .trust-label{font-size:11px;color:#475569;line-height:1.25}
 .trust-label strong{display:block;font-size:13px;color:#081b33;font-weight:800}
+.trust-cue{font-size:16px;color:#1877F2;font-weight:800;margin-left:auto}
 
 /* Highlights Pill Bar sliding from RIGHT */
 .highlights-bar{background:#fff;border-radius:18px;padding:12px 10px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;box-shadow:0 8px 22px rgba(11,59,92,.08);border:1px solid rgba(24,119,242,.1);margin-bottom:16px;opacity:0;animation:slideFromRight .7s cubic-bezier(.22,1,.36,1) .25s forwards}
-.hl-item{display:flex;align-items:center;gap:7px;padding:2px 4px;border-right:1px solid #e2e8f0}
+.hl-item{background:transparent;border:0;text-align:left;font-family:Inter,sans-serif;display:flex;align-items:center;gap:7px;padding:4px 5px;border-right:1px solid #e2e8f0;border-radius:12px;cursor:pointer;transition:background .18s ease,transform .16s ease}
 .hl-item:last-child{border-right:none}
+.hl-item:hover{background:#f0f7ff}
+.hl-item:active{transform:scale(.95);background:#dceeff}
 .hl-icon{width:26px;height:26px;border-radius:8px;background:#e8f3ff;color:#1877F2;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
 .hl-text{font-size:10.5px;line-height:1.2;color:#334155}
 .hl-text strong{display:block;font-size:11px;color:#081b33;font-weight:800}
@@ -109,7 +114,7 @@ body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 92px;disp
 .home-bot-label span{display:block;font-size:11px;color:#64748b;font-weight:600}
 .home-bot-go{width:28px;height:28px;border-radius:50%;background:#1877F2;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
 
-/* ================= TOOLS PAGE (ORIGINAL DESIGN) ================= */
+/* ================= TOOLS TAB ================= */
 .slider-container{width:100%;overflow:hidden;border-radius:20px;position:relative;margin-bottom:20px;box-shadow:0 8px 20px #0000001a;background:#FFD700}
 .slider-track{display:flex;transition:transform .6s ease-in-out;width:100%;align-items:stretch}
 .slide{min-width:100%;background:#FFD700;padding:20px 15px;display:flex;align-items:center;text-decoration:none;position:relative;overflow:hidden}
@@ -145,17 +150,51 @@ body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 92px;disp
 .hero-icon{font-size:26px;background:#ffffff2e;width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .hero-title{color:#fff;font-size:15px;font-weight:800}.hero-sub{color:#ffffffc7;font-size:11px;font-weight:600;margin-top:3px}.hero-arrow{color:#FFD700;font-size:22px;font-weight:900}
 
-/* ================= BOTTOM NAVIGATION BAR (HOME + TOOLS ONLY) ================= */
-.bottom-nav-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:calc(100% - 30px);max-width:470px;height:58px;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border:1px solid rgba(24,119,242,.16);border-radius:30px;box-shadow:0 8px 26px rgba(11,59,92,.14);display:flex;align-items:center;justify-content:space-around;padding:0 12px;z-index:2500}
-.nav-tab-btn{flex:1;max-width:170px;height:42px;border:0;background:transparent;border-radius:21px;display:flex;align-items:center;justify-content:center;gap:8px;font-family:Inter,sans-serif;font-size:14px;font-weight:700;color:#64748b;cursor:pointer;transition:all .22s ease}
+/* BOTTOM NAVIGATION BAR: SKY BLUE BUTTONS + YELLOW-BLUE ANIMATED BORDER */
+.bottom-nav-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:calc(100% - 30px);max-width:470px;height:58px;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border:1px solid rgba(14,165,233,.22);border-radius:30px;box-shadow:0 8px 26px rgba(11,59,92,.14);display:flex;align-items:center;justify-content:space-around;gap:12px;padding:6px 10px;z-index:2500}
+.nav-border-wrap{flex:1;max-width:185px;height:44px;border-radius:22px;padding:2.5px;background:conic-gradient(from var(--angle),#FFD700,#1877F2,#00BFFF,#FFD700);animation:rotateBorder 2.6s linear infinite;display:flex}
+.nav-tab-btn{width:100%;height:100%;border:0;background:linear-gradient(135deg,#e0f4ff,#bae6fd);border-radius:19.5px;display:flex;align-items:center;justify-content:center;gap:8px;font-family:Inter,sans-serif;font-size:14px;font-weight:800;color:#0369a1;cursor:pointer;transition:background .2s ease,color .2s ease,transform .15s ease}
 .nav-tab-btn svg{width:19px;height:19px;fill:currentColor}
-.nav-tab-btn.active-tab{background:#e6f2ff;color:#1877F2}
-body.ai-chat-open .bottom-nav-bar{display:none}
+.nav-tab-btn:active{transform:scale(.96)}
+.nav-tab-btn.active-tab{background:linear-gradient(135deg,#38bdf8,#1877F2);color:#ffffff;box-shadow:0 3px 10px rgba(24,119,242,.28)}
+body.ai-chat-open .bottom-nav-bar,body.reviews-screen-open .bottom-nav-bar{display:none}
+
+/* ================= FULL-SCREEN WHITE REVIEWS VIEW ================= */
+.reviews-white-screen{display:none;position:fixed;inset:0;width:100%;height:100%;background:#ffffff;z-index:2800;flex-direction:column;opacity:0;transform:translateY(14px);transition:opacity .24s ease,transform .24s ease}
+.reviews-white-screen.open{display:flex;opacity:1;transform:translateY(0)}
+.reviews-screen-topbar{flex-shrink:0;background:#ffffff;border-bottom:1px solid #e5e7eb;padding:14px 16px;padding-top:max(14px,env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.reviews-back-btn{border:1px solid #e2e8f0;background:#f8fafc;color:#0f172a;font-family:Inter,sans-serif;font-size:13.5px;font-weight:700;padding:8px 13px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.reviews-back-btn:active{background:#e2e8f0}
+.reviews-screen-title-wrap{text-align:right}
+.reviews-screen-title-wrap h2{font-size:16px;font-weight:800;color:#0f172a;line-height:1.2}
+.reviews-screen-title-wrap span{font-size:11.5px;font-weight:600;color:#16a34a}
+.reviews-screen-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:18px 16px 36px;background:#ffffff;-webkit-overflow-scrolling:touch}
+.reviews-screen-inner{width:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.reviews-summary-card{background:#f8fafc;border:1px solid #e5e7eb;border-radius:16px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.reviews-score-big{font-size:26px;font-weight:900;color:#0f172a;line-height:1}
+.reviews-score-sub{font-size:12px;color:#475569;margin-top:4px;font-weight:500}
+.reviews-rating-pill{text-align:right}
+.reviews-rating-stars{color:#f59e0b;font-size:14px;letter-spacing:1px;display:block}
+.reviews-rating-note{font-size:11.5px;color:#64748b;font-weight:600;margin-top:2px;display:block}
+
+/* Review card with right-slide scroll transition */
+.real-review-item{background:#ffffff;border:1px solid #e5e7eb;border-radius:16px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,.03);transform:translateX(0);opacity:1;transition:transform .34s cubic-bezier(.22,1,.36,1),opacity .28s ease}
+.real-review-item.slide-out-right{transform:translateX(115%);opacity:0}
+.real-review-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.real-review-user{display:flex;align-items:center;gap:10px;min-width:0}
+.real-review-avatar{width:36px;height:36px;border-radius:50%;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.real-review-name-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.real-review-name{font-size:14px;font-weight:800;color:#0f172a}
+.real-review-badge{font-size:10.5px;font-weight:700;color:#15803d;background:#dcfce7;padding:2px 7px;border-radius:999px}
+.real-review-stars{color:#f59e0b;font-size:13px;letter-spacing:1px;flex-shrink:0}
+.real-review-quote{font-size:13.5px;line-height:1.58;color:#334155;font-weight:400}
 
 /* MODALS */
-.modal-overlay{display:none;position:fixed;inset:0;width:100%;height:100%;background:#000b;z-index:1000;justify-content:center;align-items:center;padding:15px;backdrop-filter:blur(3px)}
-.modal-content{background:#fff;width:100%;max-width:380px;border-radius:18px;padding:25px 20px 20px;text-align:center;position:relative;animation:modalIn .3s ease;max-height:90vh;overflow-y:auto}
-@keyframes modalIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+.modal-overlay{display:none;position:fixed;inset:0;width:100%;height:100%;background:#00000000;z-index:1000;justify-content:center;align-items:center;padding:15px;backdrop-filter:blur(0px);transition:background .28s cubic-bezier(.22,1,.36,1),backdrop-filter .28s cubic-bezier(.22,1,.36,1)}
+.modal-overlay.is-visible{background:#000000b8;backdrop-filter:blur(4px)}
+.modal-content{background:#fff;width:100%;max-width:380px;border-radius:18px;padding:25px 20px 20px;text-align:center;position:relative;max-height:90vh;overflow-y:auto;transform:translate3d(var(--origin-x,0px),var(--origin-y,0px),0) scale(.22);opacity:0;transform-origin:var(--transform-origin,center center);transition:transform .34s cubic-bezier(.18,.92,.25,1),opacity .22s ease}
+.modal-overlay.is-visible .modal-content{transform:translate3d(0px,0px,0) scale(1);opacity:1}
+.modal-overlay.is-closing .modal-content{transform:translate3d(var(--origin-x,0px),var(--origin-y,0px),0) scale(.22);opacity:0;transition:transform .24s cubic-bezier(.4,0,.6,1),opacity .18s ease}
 .close-btn{position:absolute;top:8px;right:14px;font-size:26px;font-weight:bold;color:#999;cursor:pointer;line-height:1;border:0;background:none}
 .modal-content h2{color:#111;font-size:22px;margin-bottom:6px}
 .modal-content p{color:#666;font-size:14px;margin-bottom:16px;font-weight:500;line-height:1.5}
@@ -169,27 +208,40 @@ body.ai-chat-open .bottom-nav-bar{display:none}
 .send-msg-btn,.email-msg-btn{display:block;width:100%;color:white;padding:14px;border-radius:12px;font-size:15px;font-weight:700;border:0;cursor:pointer;margin-top:6px;font-family:Inter,sans-serif}
 .send-msg-btn{background:linear-gradient(135deg,#25D366,#128C7E);box-shadow:0 4px 12px #25D36659}
 .email-msg-btn{background:linear-gradient(135deg,#FF4B4B,#D50000);box-shadow:0 4px 12px #d5000059}
-.about-modal-content{background:#fff;width:100%;max-width:420px;border-radius:20px;position:relative;box-shadow:0 15px 35px #0003;display:flex;flex-direction:column;max-height:90vh;overflow:hidden;animation:modalIn .4s cubic-bezier(.2,.8,.2,1)}
+.about-modal-content{background:#fff;width:100%;max-width:420px;border-radius:20px;position:relative;box-shadow:0 15px 35px #0003;display:flex;flex-direction:column;max-height:90vh;overflow:hidden;transform:translate3d(var(--origin-x,0px),var(--origin-y,0px),0) scale(.22);opacity:0;transform-origin:var(--transform-origin,center center);transition:transform .34s cubic-bezier(.18,.92,.25,1),opacity .22s ease}
+.modal-overlay.is-visible .about-modal-content{transform:translate3d(0px,0px,0) scale(1);opacity:1}
+.modal-overlay.is-closing .about-modal-content{transform:translate3d(var(--origin-x,0px),var(--origin-y,0px),0) scale(.22);opacity:0;transition:transform .24s cubic-bezier(.4,0,.6,1),opacity .18s ease}
 .about-header{background:#fff;padding:25px 20px 15px;text-align:center;position:relative;border-bottom:4px solid #FFD700;flex-shrink:0}
 .about-header-brand{display:flex;justify-content:center;align-items:center;margin-bottom:8px}
 .about-logo-img{width:55px;height:55px;border-radius:50%;object-fit:cover}
 .about-logo-text-img{height:44px;width:auto;object-fit:contain;margin-left:-8px}
 .about-header p{color:#0B3B5C;font-size:14px;font-weight:600;margin:0}
 .about-exit-btn{position:absolute;top:15px;right:15px;background:#f1f1f1;border:0;color:#555;width:30px;height:30px;border-radius:50%;font-size:16px;display:flex;justify-content:center;align-items:center;cursor:pointer}
-.about-scroll-area{padding:20px 25px;overflow-y:auto;text-align:left;color:#333;font-size:14px;line-height:1.6}
+.about-scroll-area{padding:20px 25px 28px;overflow-y:auto;flex:1;min-height:0;text-align:left;color:#333;font-size:14px;line-height:1.6}
 .about-scroll-area h2{font-size:18px;color:#0B3B5C;margin:20px 0 10px;border-bottom:2px solid #FFF8B0;padding-bottom:5px;display:inline-block}
 .about-scroll-area h3{font-size:15px;color:#0B3B5C;margin:15px 0 5px}
 .about-scroll-area p{margin-bottom:12px}.about-scroll-area ul{margin-left:20px;margin-bottom:15px}.about-scroll-area li{margin-bottom:6px;font-weight:500}
 .highlight-box{background:#FFF8B0;border-left:4px solid #FFD700;padding:10px 15px;border-radius:0 8px 8px 0;margin:15px 0;font-weight:600;color:#0B3B5C;font-style:italic}
 
+/* HIGHLIGHT FEATURE PROMPT POPUP */
+.feature-prompt-box{background:linear-gradient(180deg,#f7fbff 0%,#ffffff 100%);width:100%;max-width:390px;border-radius:22px;padding:24px 20px 20px;text-align:center;position:relative;border:1.5px solid rgba(24,119,242,.2);box-shadow:0 20px 44px rgba(11,59,92,.24);transform:translate3d(var(--origin-x,0px),var(--origin-y,0px),0) scale(.22);opacity:0;transform-origin:var(--transform-origin,center center);transition:transform .36s cubic-bezier(.18,.94,.25,1),opacity .22s ease}
+.modal-overlay.is-visible .feature-prompt-box{transform:translate3d(0px,0px,0) scale(1);opacity:1}
+.modal-overlay.is-closing .feature-prompt-box{transform:translate3d(var(--origin-x,0px),var(--origin-y,0px),0) scale(.22);opacity:0;transition:transform .24s cubic-bezier(.4,0,.6,1),opacity .18s ease}
+.feature-prompt-icon{width:54px;height:54px;margin:0 auto 12px;border-radius:16px;background:#e0efff;color:#1877F2;font-size:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(24,119,242,.15)}
+.feature-prompt-box h2{color:#081b33;font-size:20px;font-weight:800;margin-bottom:10px}
+.feature-prompt-box p{color:#334155;font-size:14px;line-height:1.6;margin-bottom:18px;font-weight:500}
+.feature-prompt-btn{width:100%;padding:12px 16px;border:0;border-radius:12px;background:linear-gradient(135deg,#1877F2,#0ea5e9);color:#fff;font-family:Inter,sans-serif;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(24,119,242,.28);transition:transform .16s ease}
+.feature-prompt-btn:active{transform:scale(.97)}
+
 /* WHY CHOOSE SEAOX MODAL */
 .why-modal-list{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:10px}
 .why-modal-list li{background:#f4f9ff;border:1px solid #dbeafe;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.45;color:#1e293b;margin:0}
 .why-modal-list li strong{color:#0B3B5C}
-.why-contact-box{background:#eef6ff;border-radius:12px;padding:12px 14px;font-size:13.5px;font-weight:600;color:#0B3B5C;line-height:1.75}
-.why-contact-box a{color:#1877F2;text-decoration:none;font-weight:700}
+.why-contact-box{display:flex!important;flex-direction:column!important;gap:6px!important;visibility:visible!important;opacity:1!important;background:#eef6ff;border:1px solid #bfdbfe;border-radius:12px;padding:12px 14px;font-size:13.5px;font-weight:700;color:#0B3B5C;line-height:1.5;flex-shrink:0}
+.why-contact-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px;visibility:visible!important;opacity:1!important}
+.why-contact-box a{color:#1877F2;text-decoration:none;font-weight:800;visibility:visible!important;opacity:1!important}
 
-/* SEAOX ASSISTANT — CLEAN WHITE UI WITH SKY-BLUE ANSWERS */
+/* SEAOX ASSISTANT */
 :root{--seaox-sky:#38bdf8;--seaox-sky-soft:#e0f5ff;--seaox-ink:#111827}
 @keyframes seaoxSpin{to{transform:rotate(360deg)}}
 .ai-chat-panel{display:none;position:fixed;left:0;top:0;width:100%;height:100%;background:#fff;z-index:3000;overflow:hidden;flex-direction:column;transform:translate3d(0,24px,0) scale(.97);transform-origin:center bottom;opacity:0;will-change:transform,opacity;transition:transform .22s cubic-bezier(.22,1,.36,1),opacity .18s ease}
@@ -219,12 +271,12 @@ body.ai-chat-open .bottom-nav-bar{display:none}
 .ai-support{flex-shrink:0;text-align:center;padding:8px;background:#fff;color:#777;font-size:12px;padding-bottom:max(8px,env(safe-area-inset-bottom));z-index:2}
 .ai-support a{color:#0ea5e9;font-weight:700;text-decoration:none}
 body.ai-chat-open{overflow:hidden}
-@media(prefers-reduced-motion:reduce){.home-bot-avatar img,.ai-chat-header img,.ai-thinking-dots span,.orb-ring-outer,.laptop-360{animation:none}}
+@media(prefers-reduced-motion:reduce){.home-bot-avatar img,.ai-chat-header img,.ai-thinking-dots span,.orb-ring-outer,.laptop-360,.nav-border-wrap{animation:none}.modal-overlay,.modal-content,.about-modal-content,.feature-prompt-box,.reviews-white-screen,.real-review-item{transition:none}}
 </style>
 </head>
 <body>
 <div class="app-container">
-    <!-- SHARED HEADER (Visible on both Home & Tools) -->
+    <!-- SHARED HEADER -->
     <div class="header">
         <div class="header-brand" onclick="switchPage('home')">
             <img src="favicon.jpg" alt="SEAOX Icon" class="header-logo-img">
@@ -234,23 +286,21 @@ body.ai-chat-open{overflow:hidden}
             <a href="https://www.instagram.com/seaox.in" target="_blank" rel="noopener" class="icon-btn insta" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
             <a href="https://wa.me/919473991699" target="_blank" rel="noopener" class="icon-btn wa" aria-label="WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.96L0 24l6.31-1.66a11.84 11.84 0 0 0 5.75 1.47h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.33zm-8.46 18.3h-.01a9.85 9.85 0 0 1-5.02-1.37l-.36-.21-3.74.98 1-3.65-.24-.37a9.83 9.83 0 0 1-1.51-5.23c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.89a9.81 9.81 0 0 1 2.89 6.99c0 5.44-4.43 9.87-9.87 9.87zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg></a>
             <a href="https://x.com/seaoxoffcial" target="_blank" rel="noopener" class="icon-btn x" aria-label="X"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
-            <div class="icon-btn chat" onclick="openModal()" role="button" aria-label="Contact Us">💬</div>
+            <div class="icon-btn chat" onclick="openModal(this)" role="button" aria-label="Contact Us">💬</div>
         </div>
     </div>
 
-    <!-- ================= 1. HOME PAGE (DEFAULT INTRO) ================= -->
+    <!-- ================= 1. HOME PAGE ================= -->
     <div id="homePage" class="page-section active-page">
         <div class="home-wrapper">
             <div class="home-top-area">
                 <div class="home-glow-bg"></div>
-                <!-- Badge slides in from LEFT -->
                 <div class="home-badge">⚡ Innovative • Fast • Reliable</div>
 
                 <div class="home-hero-row">
                     <div class="home-hero-text">
                         <h1>Everything You Need.<span>One Powerful Platform.</span></h1>
                     </div>
-                    <!-- 360 Rotating SEAOX Orb -->
                     <div class="orb-stage">
                         <div class="orb-ring-outer">
                             <div class="orb-ring-inner">
@@ -261,8 +311,7 @@ body.ai-chat-open{overflow:hidden}
                     </div>
                 </div>
 
-                <!-- Trust Strip -->
-                <div class="trust-strip">
+                <button type="button" class="trust-strip" onclick="openReviewsScreen()" aria-label="Read user reviews">
                     <div class="avatar-group">
                         <div class="avatar-dot">SK</div>
                         <div class="avatar-dot">AP</div>
@@ -274,35 +323,33 @@ body.ai-chat-open{overflow:hidden}
                     <div class="trust-info">
                         <div class="trust-icon">👥</div>
                         <div class="trust-label">Trusted by<strong>Growing Users</strong></div>
+                        <span class="trust-cue">›</span>
                     </div>
-                </div>
+                </button>
 
-                <!-- Highlights Bar slides in from RIGHT -->
                 <div class="highlights-bar">
-                    <div class="hl-item">
+                    <button type="button" class="hl-item" onclick="openFeaturePrompt('free', this)">
                         <div class="hl-icon">⚡</div>
                         <div class="hl-text"><strong>100% Free</strong>Online Tools</div>
-                    </div>
-                    <div class="hl-item">
+                    </button>
+                    <button type="button" class="hl-item" onclick="openFeaturePrompt('secure', this)">
                         <div class="hl-icon">🛡️</div>
                         <div class="hl-text"><strong>Fast & Secure</strong>Always</div>
-                    </div>
-                    <div class="hl-item">
+                    </button>
+                    <button type="button" class="hl-item" onclick="openFeaturePrompt('everyone', this)">
                         <div class="hl-icon">🌍</div>
                         <div class="hl-text"><strong>Made for</strong>Everyone</div>
-                    </div>
+                    </button>
                 </div>
             </div>
 
-            <!-- Why Choose SEAOX + 360 Rotating Laptop -->
             <div class="why-section">
-                <button type="button" class="why-badge" onclick="openWhyModal()">⭐ Why Choose SEAOX?</button>
+                <button type="button" class="why-badge" onclick="openWhyModal(this)">⭐ Why Choose SEAOX?</button>
                 <div class="why-grid">
                     <div class="why-copy">
                         <h2>More Than Just a <span>Platform</span></h2>
                         <p>SEAOX is your all-in-one digital companion, built with love & technology for a smarter tomorrow.</p>
                     </div>
-                    <!-- 360 Rotating SEAOX Laptop -->
                     <div class="laptop-stage">
                         <div class="float-chip chip-cloud">☁️</div>
                         <div class="float-chip chip-code">&lt;/&gt;</div>
@@ -317,7 +364,6 @@ body.ai-chat-open{overflow:hidden}
                     </div>
                 </div>
 
-                <!-- AI Chatbot Button sliding from RIGHT -->
                 <div class="home-bot-row">
                     <button type="button" class="home-bot-pill" onclick="toggleSeaoxAI()">
                         <div class="home-bot-avatar">
@@ -334,7 +380,7 @@ body.ai-chat-open{overflow:hidden}
         </div>
     </div>
 
-    <!-- ================= 2. TOOLS PAGE (ORIGINAL SLIDER + TOOLS GRID) ================= -->
+    <!-- ================= 2. TOOLS TAB ================= -->
     <div id="toolsPage" class="page-section">
         <div class="slider-container">
             <div class="slider-track" id="sliderTrack">
@@ -373,23 +419,189 @@ body.ai-chat-open{overflow:hidden}
     </div>
 </div>
 
+<!-- FULL-SCREEN WHITE REVIEWS SCREEN -->
+<section id="reviewsWhiteScreen" class="reviews-white-screen" aria-label="User Reviews">
+    <div class="reviews-screen-topbar">
+        <button type="button" class="reviews-back-btn" onclick="closeReviewsScreen()">← Back</button>
+        <div class="reviews-screen-title-wrap">
+            <h2>User Reviews</h2>
+            <span>● Verified Feedback</span>
+        </div>
+    </div>
+    <div class="reviews-screen-scroll" id="reviewsScrollArea">
+        <div class="reviews-screen-inner">
+            <div class="reviews-summary-card">
+                <div>
+                    <div class="reviews-score-big">4.4 / 5.0</div>
+                    <div class="reviews-score-sub">Trusted by growing users on SEAOX</div>
+                </div>
+                <div class="reviews-rating-pill">
+                    <span class="reviews-rating-stars">★★★★☆</span>
+                    <span class="reviews-rating-note">9 Reviews</span>
+                </div>
+            </div>
+
+            <article class="real-review-item">
+                <div class="real-review-head">
+                    <div class="real-review-user">
+                        <div class="real-review-avatar">SK</div>
+                        <div class="real-review-name-row">
+                            <span class="real-review-name">1. Satyam Kashyap</span>
+                            <span class="real-review-badge">Verified</span>
+                        </div>
+                    </div>
+                    <span class="real-review-stars">★★★★★</span>
+                </div>
+                <p class="real-review-quote">"SEAOX represents a fresh approach to digital technology. I really appreciate its vision of making useful digital tools accessible to everyone."</p>
+            </article>
+
+            <article class="real-review-item">
+                <div class="real-review-head">
+                    <div class="real-review-user">
+                        <div class="real-review-avatar">AP</div>
+                        <div class="real-review-name-row">
+                            <span class="real-review-name">2. Ankesh Pushpendra</span>
+                            <span class="real-review-badge">Verified</span>
+                        </div>
+                    </div>
+                    <span class="real-review-stars">★★★★☆</span>
+                </div>
+                <p class="real-review-quote">"SEAOX offers a clean and simple digital experience. Its focus on innovation and user convenience makes it an interesting platform."</p>
+            </article>
+
+            <article class="real-review-item">
+                <div class="real-review-head">
+                    <div class="real-review-user">
+                        <div class="real-review-avatar">RK</div>
+                        <div class="real-review-name-row">
+                            <span class="real-review-name">3. Risabh Kuswaha</span>
+                            <span class="real-review-badge">Verified</span>
+                        </div>
+                    </div>
+                    <span class="real-review-stars">★★★★★</span>
+                </div>
+                <p class="real-review-quote">"I like the idea behind SEAOX. Having multiple useful digital tools in one place makes everyday tasks easier."</p>
+            </article>
+
+            <article class="real-review-item">
+                <div class="real-review-head">
+                    <div class="real-review-user">
+                        <div class="real-review-avatar">VS</div>
+                        <div class="real-review-name-row">
+                            <span class="real-review-name">4. Virendra Singh</span>
+                            <span class="real-review-badge">Verified</span>
+                        </div>
+                    </div>
+                    <span class="real-review-stars">★★★★☆</span>
+                </div>
+                <p class="real-review-quote">"SEAOX is working towards making technology more accessible. Its simple approach and digital vision are impressive."</p>
+            </article>
+
+            <article class="real-review-item">
+                <div class="real-review-head">
+                    <div class="real-review-user">
+                        <div class="real-review-avatar">AK</div>
+                        <div class="real-review-name-row">
+                            <span class="real-review-name">5. Ashok Kumar</span>
+                            <span class="real-review-badge">Verified</span>
+                        </div>
+                    </div>
+                    <span class="real-review-stars">★★★☆☆</span>
+                </div>
+                <p class="real-review-quote">"An interesting technology platform with a focus on affordability and convenience. Looking forward to seeing more innovations from SEAOX."</p>
+            </article>
+
+            <article class="real-review-item">
+                <div class="real-review-head">
+                    <div class="real-review-user">
+                        <div class="real-review-avatar">RT</div>
+                        <div class="real-review-name-row">
+                            <span class="real-review-name">6. Rajan Tiwari</span>
+                            <span class="real-review-badge">Verified</span>
+                        </div>
+                    </div>
+                    <span class="real-review-stars">★★★★★</span>
+                </div>
+                <p class="real-review-quote">"What I like about SEAOX is its focus on practical digital solutions. A promising initiative for people and businesses."</p>
+            </article>
+
+            <article class="real-review-item">
+                <div class="real-review-head">
+                    <div class="real-review-user">
+                        <div class="real-review-avatar">SA</div>
+                        <div class="real-review-name-row">
+                            <span class="real-review-name">7. Subhash Agrahri</span>
+                            <span class="real-review-badge">Verified</span>
+                        </div>
+                    </div>
+                    <span class="real-review-stars">★★★★☆</span>
+                </div>
+                <p class="real-review-quote">"SEAOX brings together useful digital services with a simple approach. Its vision of helping everyone through technology is inspiring."</p>
+            </article>
+
+            <article class="real-review-item">
+                <div class="real-review-head">
+                    <div class="real-review-user">
+                        <div class="real-review-avatar">RS</div>
+                        <div class="real-review-name-row">
+                            <span class="real-review-name">8. Rajnish Singh</span>
+                            <span class="real-review-badge">Verified</span>
+                        </div>
+                    </div>
+                    <span class="real-review-stars">★★★☆☆</span>
+                </div>
+                <p class="real-review-quote">"A modern digital platform with an interesting vision. SEAOX has the potential to make everyday digital work easier."</p>
+            </article>
+
+            <article class="real-review-item">
+                <div class="real-review-head">
+                    <div class="real-review-user">
+                        <div class="real-review-avatar">SC</div>
+                        <div class="real-review-name-row">
+                            <span class="real-review-name">9. Shivraj Chaoudhry</span>
+                            <span class="real-review-badge">Verified</span>
+                        </div>
+                    </div>
+                    <span class="real-review-stars">★★★★☆</span>
+                </div>
+                <p class="real-review-quote">"I appreciate SEAOX's commitment to building accessible digital solutions. Looking forward to its future growth and innovations."</p>
+            </article>
+        </div>
+    </div>
+</section>
+
 <!-- BOTTOM NAVIGATION BAR (HOME + TOOLS ONLY) -->
 <nav class="bottom-nav-bar" aria-label="Primary Navigation">
-    <button type="button" class="nav-tab-btn active-tab" id="navHomeBtn" onclick="switchPage('home')">
-        <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-        <span>Home</span>
-    </button>
-    <button type="button" class="nav-tab-btn" id="navToolsBtn" onclick="switchPage('tools')">
-        <svg viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg>
-        <span>Tools</span>
-    </button>
+    <div class="nav-border-wrap">
+        <button type="button" class="nav-tab-btn active-tab" id="navHomeBtn" onclick="switchPage('home')">
+            <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            <span>Home</span>
+        </button>
+    </div>
+    <div class="nav-border-wrap">
+        <button type="button" class="nav-tab-btn" id="navToolsBtn" onclick="switchPage('tools')">
+            <svg viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg>
+            <span>Tools</span>
+        </button>
+    </div>
 </nav>
+
+<!-- INDIVIDUAL HIGHLIGHT FEATURE PROMPT MODAL -->
+<div id="featurePromptModal" class="modal-overlay">
+    <div class="feature-prompt-box" id="featurePromptCard">
+        <button class="close-btn" onclick="closeModalById('featurePromptModal')">×</button>
+        <div class="feature-prompt-icon" id="featurePromptIcon">⚡</div>
+        <h2 id="featurePromptTitle">100% Free Online Tools</h2>
+        <p id="featurePromptText"></p>
+        <button type="button" class="feature-prompt-btn" onclick="closeModalById('featurePromptModal')">Got it</button>
+    </div>
+</div>
 
 <!-- WHY CHOOSE SEAOX MODAL -->
 <div id="whyModal" class="modal-overlay">
     <div class="about-modal-content">
         <div class="about-header">
-            <button class="about-exit-btn" onclick="closeWhyModal()">✖</button>
+            <button class="about-exit-btn" onclick="closeModalById('whyModal')">✖</button>
             <div class="about-header-brand"><img src="favicon.jpg" alt="SEAOX Icon" class="about-logo-img"><img src="1000060185-removebg-preview.png" alt="SEAOX" class="about-logo-text-img"></div>
             <p>Why Choose SEAOX?</p>
         </div>
@@ -405,21 +617,21 @@ body.ai-chat-open{overflow:hidden}
                 <li>🌐 <strong>One Digital Destination:</strong> Explore useful digital tools and development services in one place.</li>
             </ul>
             <div class="highlight-box">Choose SEAOX — Turning Ideas Into Digital Solutions.</div>
-            <div class="why-contact-box">
-                🌐 Website: <a href="https://seaox.in" target="_blank" rel="noopener">https://seaox.in</a><br>
-                📩 Email: <a href="mailto:seaoxseaox@gmail.com">seaoxseaox@gmail.com</a><br>
-                📱 WhatsApp: <a href="https://wa.me/919473991699" target="_blank" rel="noopener">+91 9473991699</a>
+            <div class="why-contact-box" id="whyContactDetails">
+                <div class="why-contact-row">🌐 Website: <a href="https://seaox.in" target="_blank" rel="noopener">https://seaox.in</a></div>
+                <div class="why-contact-row">📩 Email: <a href="mailto:seaoxseaox@gmail.com">seaoxseaox@gmail.com</a></div>
+                <div class="why-contact-row">📱 WhatsApp: <a href="https://wa.me/919473991699" target="_blank" rel="noopener">+91 9473991699</a></div>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Existing contact modal -->
+<!-- CONTACT MODAL -->
 <div id="contactModal" class="modal-overlay">
     <div class="modal-content">
-        <button class="close-btn" onclick="closeModal()">×</button>
+        <button class="close-btn" onclick="closeModalById('contactModal')">×</button>
         <h2>Contact Us</h2>
-        <p>Want to build a website, app, or software? Let's talk!<br><span class="support-link" onclick="openAboutModal()">Click Support</span></p>
+        <p>Want to build a website, app, or software? Let's talk!<br><span class="support-link" onclick="openAboutModal(this)">Click Support</span></p>
         <form id="contactForm" onsubmit="sendToWhatsApp(event)">
             <label for="cName">Name</label><input type="text" id="cName" placeholder="Enter your name" required>
             <label for="cType">Development Type</label>
@@ -432,11 +644,11 @@ body.ai-chat-open{overflow:hidden}
     </div>
 </div>
 
-<!-- Existing about modal -->
+<!-- ABOUT MODAL -->
 <div id="aboutModal" class="modal-overlay">
     <div class="about-modal-content">
         <div class="about-header">
-            <button class="about-exit-btn" onclick="closeAboutModal()">✖</button>
+            <button class="about-exit-btn" onclick="closeModalById('aboutModal')">✖</button>
             <div class="about-header-brand"><img src="favicon.jpg" alt="SEAOX Icon" class="about-logo-img"><img src="1000060185-removebg-preview.png" alt="SEAOX" class="about-logo-text-img"></div>
             <p>Innovation That Makes Life Easier.</p>
         </div>
@@ -456,7 +668,7 @@ body.ai-chat-open{overflow:hidden}
     </div>
 </div>
 
-<!-- SEAOX AI Assistant Panel -->
+<!-- SEAOX AI ASSISTANT PANEL -->
 <div class="ai-chat-panel" id="seaoxAI" role="dialog" aria-label="SEAOX Assistant">
     <div class="ai-chat-header">
         <img src="favicon.jpg" alt="SEAOX">
@@ -482,8 +694,136 @@ body.ai-chat-open{overflow:hidden}
 </div>
 
 <script>
-/* Page Switcher (Home <-> Tools) */
+const featurePrompts={
+    free:{
+        icon:'⚡',
+        title:'100% Free Online Tools',
+        text:'SEAOX provides 100% free online tools designed to make everyday digital tasks easier. Access useful tools without expensive subscriptions or unnecessary complications.'
+    },
+    secure:{
+        icon:'🛡️',
+        title:'Fast & Secure Always',
+        text:'Experience smooth and reliable digital tools with a focus on speed, security, and user privacy. We aim to make every interaction simple, efficient, and safe.'
+    },
+    everyone:{
+        icon:'🌍',
+        title:'Made for Everyone',
+        text:'Technology should be accessible to everyone. SEAOX creates simple, user-friendly digital solutions for students, professionals, creators, businesses, and everyday users.'
+    }
+};
+
+function updateReviewScrollSlide(){
+    const scrollArea=document.getElementById('reviewsScrollArea');
+    if(!scrollArea)return;
+    const scrollTop=scrollArea.scrollTop;
+    const cards=scrollArea.querySelectorAll('.real-review-item');
+    cards.forEach((card)=>{
+        const relativeTop=card.offsetTop-scrollTop;
+        if(relativeTop<-28){
+            card.classList.add('slide-out-right');
+        }else{
+            card.classList.remove('slide-out-right');
+        }
+    });
+}
+
+let reviewsCloseTimer=null;
+function openReviewsScreen(){
+    const screen=document.getElementById('reviewsWhiteScreen');
+    const scrollArea=document.getElementById('reviewsScrollArea');
+    if(!screen)return;
+    clearTimeout(reviewsCloseTimer);
+    if(scrollArea)scrollArea.scrollTop=0;
+    screen.style.display='flex';
+    document.body.classList.add('reviews-screen-open');
+    requestAnimationFrame(()=>{
+        screen.classList.add('open');
+        updateReviewScrollSlide();
+    });
+}
+function closeReviewsScreen(){
+    const screen=document.getElementById('reviewsWhiteScreen');
+    if(!screen)return;
+    screen.classList.remove('open');
+    document.body.classList.remove('reviews-screen-open');
+    clearTimeout(reviewsCloseTimer);
+    reviewsCloseTimer=setTimeout(()=>{
+        if(!screen.classList.contains('open')){
+            screen.style.display='none';
+        }
+    },250);
+}
+
+const reviewsScrollArea=document.getElementById('reviewsScrollArea');
+if(reviewsScrollArea){
+    reviewsScrollArea.addEventListener('scroll',updateReviewScrollSlide,{passive:true});
+}
+
+function setOriginFromElement(modalEl, triggerEl){
+    const box=modalEl.querySelector('.feature-prompt-box, .about-modal-content, .modal-content');
+    if(!box)return;
+    if(!triggerEl){
+        box.style.setProperty('--origin-x','0px');
+        box.style.setProperty('--origin-y','0px');
+        box.style.setProperty('--transform-origin','center center');
+        return;
+    }
+    const rect=triggerEl.getBoundingClientRect();
+    const btnCenterX=rect.left+rect.width/2;
+    const btnCenterY=rect.top+rect.height/2;
+    const viewCenterX=window.innerWidth/2;
+    const viewCenterY=window.innerHeight/2;
+    const offsetX=(btnCenterX-viewCenterX)*0.68;
+    const offsetY=(btnCenterY-viewCenterY)*0.68;
+    box.style.setProperty('--origin-x',`${offsetX.toFixed(1)}px`);
+    box.style.setProperty('--origin-y',`${offsetY.toFixed(1)}px`);
+    box.style.setProperty('--transform-origin',`${btnCenterX.toFixed(1)}px ${btnCenterY.toFixed(1)}px`);
+}
+
+function openAnimatedModal(modalId, triggerEl){
+    const modal=document.getElementById(modalId);
+    if(!modal)return;
+    clearTimeout(modal._closeTimer);
+    modal.classList.remove('is-closing');
+    setOriginFromElement(modal, triggerEl);
+    modal.style.display='flex';
+    void modal.offsetWidth;
+    requestAnimationFrame(()=>{
+        modal.classList.add('is-visible');
+        if(modalId==='whyModal'){
+            const contactEl=document.getElementById('whyContactDetails');
+            if(contactEl){
+                contactEl.style.display='flex';
+                contactEl.style.visibility='visible';
+                contactEl.style.opacity='1';
+            }
+        }
+    });
+}
+
+function closeModalById(modalId){
+    const modal=document.getElementById(modalId);
+    if(!modal || modal.style.display==='none')return;
+    modal.classList.remove('is-visible');
+    modal.classList.add('is-closing');
+    clearTimeout(modal._closeTimer);
+    modal._closeTimer=setTimeout(()=>{
+        modal.classList.remove('is-closing');
+        modal.style.display='none';
+    },250);
+}
+
+function openFeaturePrompt(key, triggerEl){
+    const item=featurePrompts[key];
+    if(!item)return;
+    document.getElementById('featurePromptIcon').textContent=item.icon;
+    document.getElementById('featurePromptTitle').textContent=item.title;
+    document.getElementById('featurePromptText').textContent=item.text;
+    openAnimatedModal('featurePromptModal', triggerEl);
+}
+
 function switchPage(page){
+    closeReviewsScreen();
     const homePage=document.getElementById('homePage');
     const toolsPage=document.getElementById('toolsPage');
     const navHome=document.getElementById('navHomeBtn');
@@ -502,7 +842,6 @@ function switchPage(page){
     window.scrollTo({top:0,behavior:'smooth'});
 }
 
-/* Slider */
 const track=document.getElementById('sliderTrack');
 const dotsContainer=document.getElementById('sliderDots');
 const slides=document.querySelectorAll('.slide');
@@ -519,18 +858,22 @@ track.addEventListener('mouseleave',startAutoSlide);
 track.addEventListener('touchstart',stopAutoSlide,{passive:true});
 track.addEventListener('touchend',startAutoSlide,{passive:true});
 
-/* Modals (Contact, About, Why Choose SEAOX) */
-function openModal(){document.getElementById('contactModal').style.display='flex'}
-function closeModal(){document.getElementById('contactModal').style.display='none'}
-function openAboutModal(){closeModal();document.getElementById('aboutModal').style.display='flex'}
-function closeAboutModal(){document.getElementById('aboutModal').style.display='none'}
-function openWhyModal(){document.getElementById('whyModal').style.display='flex'}
-function closeWhyModal(){document.getElementById('whyModal').style.display='none'}
+function openModal(triggerEl){openAnimatedModal('contactModal', triggerEl)}
+function closeModal(){closeModalById('contactModal')}
+function openAboutModal(triggerEl){
+    closeModalById('contactModal');
+    setTimeout(()=>openAnimatedModal('aboutModal', triggerEl),120);
+}
+function closeAboutModal(){closeModalById('aboutModal')}
+function openWhyModal(triggerEl){openAnimatedModal('whyModal', triggerEl)}
+function closeWhyModal(){closeModalById('whyModal')}
+
 window.addEventListener('click',function(e){
-    if(e.target===document.getElementById('contactModal'))closeModal();
-    if(e.target===document.getElementById('aboutModal'))closeAboutModal();
-    if(e.target===document.getElementById('whyModal'))closeWhyModal();
+    if(e.target.classList && e.target.classList.contains('modal-overlay')){
+        closeModalById(e.target.id);
+    }
 });
+
 function sendToWhatsApp(e){
     e.preventDefault();
     const name=document.getElementById('cName').value.trim();
@@ -540,7 +883,7 @@ function sendToWhatsApp(e){
     const message=`*🚀 New Enquiry — SEAOX*\\n\\n👤 Name: ${name}\\n💼 Type: ${type}\\n💡 Idea: ${idea}\\n📞 Contact: ${number}`;
     window.open(`https://wa.me/919473991699?text=${encodeURIComponent(message)}`,'_blank','noopener');
     document.getElementById('contactForm').reset();
-    setTimeout(closeModal,800);
+    setTimeout(()=>closeModalById('contactModal'),800);
 }
 function sendToEmail(){
     const name=document.getElementById('cName').value.trim();
@@ -552,12 +895,15 @@ function sendToEmail(){
     const body=`🚀 Enquiry\\n\\nName: ${name}\\nType: ${type}\\nIdea: ${idea}\\nContact: ${number}`;
     window.location.href=`mailto:seaoxseaox@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     document.getElementById('contactForm').reset();
-    setTimeout(closeModal,1000);
+    setTimeout(()=>closeModalById('contactModal'),1000);
 }
 
-/* Local FAQ assistant: no AI API, no login, no server storage */
 const seaoxFAQ=[
  {keys:['why choose seaox','why seaox','kyu chune','benefits','features'],answer:'At SEAOX, we believe technology should be simple, accessible, and affordable for everyone:\n\n🚀 Innovative Solutions: Modern digital solutions designed to solve real-world problems.\n💡 Affordable Services: Cost-effective solutions for individuals, startups, and businesses.\n🛠️ Multiple Digital Services: From free online tools to custom websites, mobile apps, and software development.\n🎯 Customer-Focused Approach: Solutions tailored to match your goals.\n🤝 Commitment to Quality: Focus on usability, functionality, and continuous improvement.\n🌐 One Digital Destination: Useful digital tools and development services in one place.\n\nChoose SEAOX — Turning Ideas Into Digital Solutions.\n🌐 Website: https://seaox.in\n📩 Email: seaoxseaox@gmail.com\n📱 WhatsApp: +91 9473991699'},
+ {keys:['reviews','trusted by growing users','user reviews','feedback'],answer:'SEAOX has user reviews from Satyam Kashyap, Ankesh Pushpendra, Risabh Kuswaha, Virendra Singh, Ashok Kumar, Rajan Tiwari, Subhash Agrahri, Rajnish Singh, and Shivraj Chaoudhry. Tap "Trusted by Growing Users" on the Home screen to read all reviews.'},
+ {keys:['100% free','free online tools','free tools'],answer:featurePrompts.free.text},
+ {keys:['fast & secure','fast and secure','secure','privacy'],answer:featurePrompts.secure.text},
+ {keys:['made for everyone','everyone','students','creators'],answer:featurePrompts.everyone.text},
  {keys:['seaox kya hai','what is seaox','company','कंपनी','सीऑक्स क्या है','website','https seaox in','industry','founded','2026','tag line','tagline','slogan'],answer:'SEAOX (https://seaox.in) is a technology, software, and digital services company founded in 2026, focused on making digital tools, software, websites, and mobile applications accessible to everyone ("Innovation That Makes Life Easier").'},
  {keys:['founder','ceo','chairman','founder kaun','owner','who owns seaox','who is owner','owner kon hai','owner kaun hai','seaox ka malik','seaox kisne banaya','kisne banaya','किसने बनाया','मालिक कौन','ओनर कौन','फाउंडर','सीईओ','चेयरमैन','leadership','satyam kashyap','shivam kashyap'],answer:'Satyam Kashyap is the CEO of SEAOX, and Shivam Kashyap is the Head Chairman of SEAOX.'},
  {keys:['location','office','address','कहां है','लोकेशन','स्थान','lucknow','amethi','uttar pradesh','india','headquarters'],answer:'SEAOX operates from Lucknow and Amethi, Uttar Pradesh, India.'},
