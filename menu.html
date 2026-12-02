@@ -9,7 +9,7 @@
 <style>
 @property --angle { syntax:"<angle>"; initial-value:0deg; inherits:false; }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 96px;display:flex;flex-direction:column;align-items:center;min-height:100vh;overflow-x:hidden}
+body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 92px;display:flex;flex-direction:column;align-items:center;min-height:100vh;overflow-x:hidden}
 .app-container{width:100%;max-width:500px}
 
 /* SHARED TOP HEADER */
@@ -30,12 +30,11 @@ body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 96px;disp
 .page-section.active-page{display:block;animation:pageFade .32s ease}
 @keyframes pageFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 
-/* ================= HOME INTRO PAGE (IMAGE 2 STYLE) ================= */
-.home-wrapper{background:linear-gradient(180deg,#eef6ff 0%,#ffffff 42%,#e6f2ff 78%,#d7eaff 100%);border-radius:26px;overflow:hidden;box-shadow:0 12px 32px rgba(11,59,92,.09);border:1px solid rgba(24,119,242,.12);position:relative}
+/* ================= HOME INTRO PAGE ================= */
+.home-wrapper{background:linear-gradient(180deg,#eef6ff 0%,#ffffff 45%,#e8f3ff 100%);border-radius:26px;overflow:hidden;box-shadow:0 12px 32px rgba(11,59,92,.09);border:1px solid rgba(24,119,242,.12);position:relative;padding-bottom:24px}
 .home-top-area{padding:22px 18px 14px;position:relative;overflow:hidden}
 .home-glow-bg{position:absolute;top:-30px;right:-30px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(0,191,255,.28) 0%,rgba(24,119,242,.08) 55%,transparent 75%);pointer-events:none}
 
-/* Badge sliding from LEFT */
 @keyframes slideFromLeft{0%{opacity:0;transform:translateX(-65px)}100%{opacity:1;transform:translateX(0)}}
 @keyframes slideFromRight{0%{opacity:0;transform:translateX(65px)}100%{opacity:1;transform:translateX(0)}}
 
@@ -66,7 +65,7 @@ body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 96px;disp
 .trust-label strong{display:block;font-size:13px;color:#081b33;font-weight:800}
 
 /* Highlights Pill Bar sliding from RIGHT */
-.highlights-bar{background:#fff;border-radius:18px;padding:12px 10px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;box-shadow:0 8px 22px rgba(11,59,92,.08);border:1px solid rgba(24,119,242,.1);margin-bottom:20px;opacity:0;animation:slideFromRight .7s cubic-bezier(.22,1,.36,1) .25s forwards}
+.highlights-bar{background:#fff;border-radius:18px;padding:12px 10px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;box-shadow:0 8px 22px rgba(11,59,92,.08);border:1px solid rgba(24,119,242,.1);margin-bottom:16px;opacity:0;animation:slideFromRight .7s cubic-bezier(.22,1,.36,1) .25s forwards}
 .hl-item{display:flex;align-items:center;gap:7px;padding:2px 4px;border-right:1px solid #e2e8f0}
 .hl-item:last-child{border-right:none}
 .hl-icon{width:26px;height:26px;border-radius:8px;background:#e8f3ff;color:#1877F2;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
@@ -74,8 +73,9 @@ body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 96px;disp
 .hl-text strong{display:block;font-size:11px;color:#081b33;font-weight:800}
 
 /* Why Choose SEAOX + 360 Rotating Laptop Section */
-.why-section{padding:4px 18px 20px;position:relative}
-.why-badge{display:inline-flex;align-items:center;gap:5px;background:#dceeff;color:#1164d8;font-size:11.5px;font-weight:700;padding:5px 12px;border-radius:20px;margin-bottom:10px}
+.why-section{padding:4px 18px 4px;position:relative}
+.why-badge{display:inline-flex;align-items:center;gap:6px;background:#dceeff;color:#1164d8;font-size:12px;font-weight:800;padding:7px 14px;border-radius:20px;margin-bottom:10px;border:1.5px solid rgba(24,119,242,.25);cursor:pointer;box-shadow:0 3px 10px rgba(24,119,242,.12);transition:transform .18s,background .18s}
+.why-badge:active{transform:scale(.95);background:#cbe4ff}
 .why-grid{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .why-copy{flex:1;min-width:0}
 .why-copy h2{font-size:22px;line-height:1.18;font-weight:900;color:#081b33;margin-bottom:8px}
@@ -97,8 +97,8 @@ body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 96px;disp
 .chip-code{top:44px;left:0}
 .chip-shield{bottom:12px;left:8px}
 
-/* AI Chatbot Promo Pill sliding from RIGHT (matching chatbot button look) */
-.home-bot-row{display:flex;justify-content:flex-end;margin-top:14px}
+/* AI Chatbot Button sliding from RIGHT */
+.home-bot-row{display:flex;justify-content:flex-end;margin-top:16px}
 .home-bot-pill{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #bae6fd;border-radius:40px;padding:7px 10px 7px 8px;box-shadow:0 8px 22px rgba(14,165,233,.2);cursor:pointer;text-decoration:none;opacity:0;animation:slideFromRight .75s cubic-bezier(.22,1,.36,1) .4s forwards;transition:transform .2s}
 .home-bot-pill:active{transform:scale(.96)}
 .home-bot-avatar{width:40px;height:40px;border-radius:50%;border:2px solid #38bdf8;padding:1.5px;background:#061a35;position:relative;flex-shrink:0}
@@ -108,19 +108,6 @@ body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 96px;disp
 .home-bot-label strong{display:block;font-size:13px;font-weight:800;color:#081b33}
 .home-bot-label span{display:block;font-size:11px;color:#64748b;font-weight:600}
 .home-bot-go{width:28px;height:28px;border-radius:50%;background:#1877F2;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
-
-/* Dark Navy Curved Footer */
-.home-wave{width:100%;height:34px;background:linear-gradient(180deg,transparent 0%,#061e42 100%);margin-top:6px;border-radius:50% 50% 0 0 / 24px 24px 0 0}
-.home-footer{background:#061e42;color:#fff;text-align:center;padding:14px 16px 22px}
-.home-footer-brand{font-size:24px;font-weight:900;letter-spacing:.5px;margin-bottom:4px}
-.home-footer-brand span{color:#38bdf8}
-.home-footer-tagline{font-size:12px;color:#cbd5e1;font-weight:600;letter-spacing:.4px;margin-bottom:14px}
-.home-footer-tagline b{color:#38bdf8;margin:0 5px}
-.home-footer-socials{display:flex;justify-content:center;gap:12px;margin-bottom:14px}
-.hf-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-size:15px}
-.hf-icon svg{width:17px;height:17px;fill:#fff}
-.hf-yt{background:#334155}.hf-ig{background:linear-gradient(135deg,#f59e0b,#ec4899,#8b5cf6)}.hf-x{background:#000;border:1px solid #334155}.hf-wa{background:#25D366}
-.home-footer-copy{font-size:11px;color:#94a3b8}
 
 /* ================= TOOLS PAGE (ORIGINAL DESIGN) ================= */
 .slider-container{width:100%;overflow:hidden;border-radius:20px;position:relative;margin-bottom:20px;box-shadow:0 8px 20px #0000001a;background:#FFD700}
@@ -158,12 +145,11 @@ body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 96px;disp
 .hero-icon{font-size:26px;background:#ffffff2e;width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .hero-title{color:#fff;font-size:15px;font-weight:800}.hero-sub{color:#ffffffc7;font-size:11px;font-weight:600;margin-top:3px}.hero-arrow{color:#FFD700;font-size:22px;font-weight:900}
 
-/* ================= BOTTOM NAVIGATION BAR (HOME + CENTER AI + TOOLS) ================= */
-.bottom-nav-bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:calc(100% - 30px);max-width:470px;height:62px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border:1px solid rgba(24,119,242,.16);border-radius:32px;box-shadow:0 8px 26px rgba(11,59,92,.14);display:flex;align-items:center;justify-content:space-between;padding:0 18px;z-index:2500}
-.nav-tab-btn{flex:1;max-width:125px;height:44px;border:0;background:transparent;border-radius:22px;display:flex;align-items:center;justify-content:center;gap:7px;font-family:Inter,sans-serif;font-size:13.5px;font-weight:700;color:#64748b;cursor:pointer;transition:all .22s ease}
+/* ================= BOTTOM NAVIGATION BAR (HOME + TOOLS ONLY) ================= */
+.bottom-nav-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:calc(100% - 30px);max-width:470px;height:58px;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border:1px solid rgba(24,119,242,.16);border-radius:30px;box-shadow:0 8px 26px rgba(11,59,92,.14);display:flex;align-items:center;justify-content:space-around;padding:0 12px;z-index:2500}
+.nav-tab-btn{flex:1;max-width:170px;height:42px;border:0;background:transparent;border-radius:21px;display:flex;align-items:center;justify-content:center;gap:8px;font-family:Inter,sans-serif;font-size:14px;font-weight:700;color:#64748b;cursor:pointer;transition:all .22s ease}
 .nav-tab-btn svg{width:19px;height:19px;fill:currentColor}
 .nav-tab-btn.active-tab{background:#e6f2ff;color:#1877F2}
-.nav-center-spacer{width:74px;flex-shrink:0}
 body.ai-chat-open .bottom-nav-bar{display:none}
 
 /* MODALS */
@@ -196,12 +182,15 @@ body.ai-chat-open .bottom-nav-bar{display:none}
 .about-scroll-area p{margin-bottom:12px}.about-scroll-area ul{margin-left:20px;margin-bottom:15px}.about-scroll-area li{margin-bottom:6px;font-weight:500}
 .highlight-box{background:#FFF8B0;border-left:4px solid #FFD700;padding:10px 15px;border-radius:0 8px 8px 0;margin:15px 0;font-weight:600;color:#0B3B5C;font-style:italic}
 
+/* WHY CHOOSE SEAOX MODAL */
+.why-modal-list{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:10px}
+.why-modal-list li{background:#f4f9ff;border:1px solid #dbeafe;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.45;color:#1e293b;margin:0}
+.why-modal-list li strong{color:#0B3B5C}
+.why-contact-box{background:#eef6ff;border-radius:12px;padding:12px 14px;font-size:13.5px;font-weight:600;color:#0B3B5C;line-height:1.7}
+.why-contact-box a{color:#1877F2;text-decoration:none;font-weight:700}
+
 /* SEAOX ASSISTANT — CLEAN WHITE UI WITH SKY-BLUE ANSWERS */
 :root{--seaox-sky:#38bdf8;--seaox-sky-soft:#e0f5ff;--seaox-ink:#111827}
-.ai-float-btn{position:fixed;left:50%;bottom:16px;transform:translate3d(-50%,0,0) scale(1);transform-origin:center center;width:64px;height:64px;border:2px solid var(--seaox-sky);border-radius:50%;padding:2px;background:#061a35;z-index:3001;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;box-shadow:0 0 14px #38cfff,0 0 30px #168bff88;will-change:transform,opacity;transition:transform .2s cubic-bezier(.22,1,.36,1),opacity .18s ease}
-.ai-float-btn:active{transform:translate3d(-50%,0,0) scale(.92)}
-.ai-float-btn.expanding-out{transform:translate3d(-50%,0,0) scale(14);opacity:0;pointer-events:none}
-.ai-float-btn img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;animation:seaoxSpin 7s linear infinite}
 @keyframes seaoxSpin{to{transform:rotate(360deg)}}
 .ai-chat-panel{display:none;position:fixed;left:0;top:0;width:100%;height:100%;background:#fff;z-index:3000;overflow:hidden;flex-direction:column;transform:translate3d(0,24px,0) scale(.97);transform-origin:center bottom;opacity:0;will-change:transform,opacity;transition:transform .22s cubic-bezier(.22,1,.36,1),opacity .18s ease}
 .ai-chat-panel.panel-expanded{transform:translate3d(0,0,0) scale(1);opacity:1}
@@ -230,8 +219,7 @@ body.ai-chat-open .bottom-nav-bar{display:none}
 .ai-support{flex-shrink:0;text-align:center;padding:8px;background:#fff;color:#777;font-size:12px;padding-bottom:max(8px,env(safe-area-inset-bottom));z-index:2}
 .ai-support a{color:#0ea5e9;font-weight:700;text-decoration:none}
 body.ai-chat-open{overflow:hidden}
-body.ai-chat-open .ai-float-btn{display:none}
-@media(prefers-reduced-motion:reduce){.ai-float-btn img,.ai-chat-header img,.ai-thinking-dots span,.orb-ring-outer,.laptop-360{animation:none}}
+@media(prefers-reduced-motion:reduce){.home-bot-avatar img,.ai-chat-header img,.ai-thinking-dots span,.orb-ring-outer,.laptop-360{animation:none}}
 </style>
 </head>
 <body>
@@ -308,7 +296,7 @@ body.ai-chat-open .ai-float-btn{display:none}
 
             <!-- Why Choose SEAOX + 360 Rotating Laptop -->
             <div class="why-section">
-                <div class="why-badge">⭐ Why Choose SEAOX?</div>
+                <button type="button" class="why-badge" onclick="openWhyModal()">⭐ Why Choose SEAOX?</button>
                 <div class="why-grid">
                     <div class="why-copy">
                         <h2>More Than Just a <span>Platform</span></h2>
@@ -329,7 +317,7 @@ body.ai-chat-open .ai-float-btn{display:none}
                     </div>
                 </div>
 
-                <!-- AI Chatbot Button sliding from RIGHT (matching floating chatbot style) -->
+                <!-- AI Chatbot Button sliding from RIGHT -->
                 <div class="home-bot-row">
                     <button type="button" class="home-bot-pill" onclick="toggleSeaoxAI()">
                         <div class="home-bot-avatar">
@@ -342,19 +330,6 @@ body.ai-chat-open .ai-float-btn{display:none}
                         <div class="home-bot-go">›</div>
                     </button>
                 </div>
-            </div>
-
-            <div class="home-wave"></div>
-            <div class="home-footer">
-                <div class="home-footer-brand">SE<span>Λ</span>OX</div>
-                <div class="home-footer-tagline">Dream <b>•</b> Create <b>•</b> Innovate</div>
-                <div class="home-footer-socials">
-                    <a href="https://seaox.in" target="_blank" rel="noopener" class="hf-icon hf-yt" aria-label="Website">🌐</a>
-                    <a href="https://www.instagram.com/seaox.in" target="_blank" rel="noopener" class="hf-icon hf-ig" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
-                    <a href="https://x.com/seaoxoffcial" target="_blank" rel="noopener" class="hf-icon hf-x" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
-                    <a href="https://wa.me/919473991699" target="_blank" rel="noopener" class="hf-icon hf-wa" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.96L0 24l6.31-1.66a11.84 11.84 0 0 0 5.75 1.47h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.33zm-8.46 18.3h-.01a9.85 9.85 0 0 1-5.02-1.37l-.36-.21-3.74.98 1-3.65-.24-.37a9.83 9.83 0 0 1-1.51-5.23c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.89a9.81 9.81 0 0 1 2.89 6.99c0 5.44-4.43 9.87-9.87 9.87zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg></a>
-                </div>
-                <div class="home-footer-copy">© 2026 SEAOX. All Rights Reserved.</div>
             </div>
         </div>
     </div>
@@ -398,18 +373,45 @@ body.ai-chat-open .ai-float-btn{display:none}
     </div>
 </div>
 
-<!-- BOTTOM NAVIGATION BAR (HOME + CENTER AI + TOOLS) -->
+<!-- BOTTOM NAVIGATION BAR (HOME + TOOLS ONLY) -->
 <nav class="bottom-nav-bar" aria-label="Primary Navigation">
     <button type="button" class="nav-tab-btn active-tab" id="navHomeBtn" onclick="switchPage('home')">
         <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
         <span>Home</span>
     </button>
-    <div class="nav-center-spacer"></div>
     <button type="button" class="nav-tab-btn" id="navToolsBtn" onclick="switchPage('tools')">
         <svg viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg>
         <span>Tools</span>
     </button>
 </nav>
+
+<!-- WHY CHOOSE SEAOX MODAL -->
+<div id="whyModal" class="modal-overlay">
+    <div class="about-modal-content">
+        <div class="about-header">
+            <button class="about-exit-btn" onclick="closeWhyModal()">✖</button>
+            <div class="about-header-brand"><img src="favicon.jpg" alt="SEAOX Icon" class="about-logo-img"><img src="1000060185-removebg-preview.png" alt="SEAOX" class="about-logo-text-img"></div>
+            <p>Why Choose SEAOX?</p>
+        </div>
+        <div class="about-scroll-area">
+            <p>At SEAOX, we believe technology should be simple, accessible, and affordable for everyone.</p>
+            <p><strong>Here's why you should choose us:</strong></p>
+            <ul class="why-modal-list">
+                <li>🚀 <strong>Innovative Solutions:</strong> We build modern digital solutions designed to solve real-world problems.</li>
+                <li>💡 <strong>Affordable Services:</strong> We focus on providing cost-effective solutions for individuals, startups, and businesses.</li>
+                <li>🛠️ <strong>Multiple Digital Services:</strong> From free online tools to custom websites, mobile apps, and software development.</li>
+                <li>🎯 <strong>Customer-Focused Approach:</strong> We understand your requirements and work towards delivering solutions that match your goals.</li>
+                <li>🤝 <strong>Commitment to Quality:</strong> We focus on usability, functionality, and continuous improvement.</li>
+                <li>🌐 <strong>One Digital Destination:</strong> Explore useful digital tools and development services in one place.</li>
+            </ul>
+            <div class="highlight-box">Choose SEAOX — Turning Ideas Into Digital Solutions.</div>
+            <div class="why-contact-box">
+                🌐 Website: <a href="https://seaox.in" target="_blank" rel="noopener">https://seaox.in</a><br>
+                📩 Email: <a href="mailto:seaoxseaox@gmail.com">seaoxseaox@gmail.com</a>
+            </div>
+        </div>
+    </div>
+</div>
 
 <!-- Existing contact modal -->
 <div id="contactModal" class="modal-overlay">
@@ -453,10 +455,7 @@ body.ai-chat-open .ai-float-btn{display:none}
     </div>
 </div>
 
-<!-- SEAOX AI Assistant -->
-<button class="ai-float-btn" id="seaoxLogoTrigger" aria-label="Open SEAOX Assistant" title="SEAOX Assistant">
-    <img src="favicon.jpg" alt="SEAOX Assistant Logo">
-</button>
+<!-- SEAOX AI Assistant Panel -->
 <div class="ai-chat-panel" id="seaoxAI" role="dialog" aria-label="SEAOX Assistant">
     <div class="ai-chat-header">
         <img src="favicon.jpg" alt="SEAOX">
@@ -467,6 +466,7 @@ body.ai-chat-open .ai-float-btn{display:none}
         <div class="ai-message ai-bot">Hello! 👋 I am SEAOX Assistant. Ask me anything about SEAOX, our tools, apps, or services.</div>
         <div class="ai-quick-wrap">
             <button class="ai-quick" onclick="askSeaox('What is SEAOX?')">What is SEAOX?</button>
+            <button class="ai-quick" onclick="askSeaox('Why choose SEAOX?')">Why Choose SEAOX?</button>
             <button class="ai-quick" onclick="askSeaox('Which tools are free?')">Free Tools</button>
             <button class="ai-quick" onclick="askSeaox('How to contact SEAOX?')">Contact Support</button>
         </div>
@@ -518,14 +518,17 @@ track.addEventListener('mouseleave',startAutoSlide);
 track.addEventListener('touchstart',stopAutoSlide,{passive:true});
 track.addEventListener('touchend',startAutoSlide,{passive:true});
 
-/* Contact and About modals */
+/* Modals (Contact, About, Why Choose SEAOX) */
 function openModal(){document.getElementById('contactModal').style.display='flex'}
 function closeModal(){document.getElementById('contactModal').style.display='none'}
 function openAboutModal(){closeModal();document.getElementById('aboutModal').style.display='flex'}
 function closeAboutModal(){document.getElementById('aboutModal').style.display='none'}
+function openWhyModal(){document.getElementById('whyModal').style.display='flex'}
+function closeWhyModal(){document.getElementById('whyModal').style.display='none'}
 window.addEventListener('click',function(e){
     if(e.target===document.getElementById('contactModal'))closeModal();
     if(e.target===document.getElementById('aboutModal'))closeAboutModal();
+    if(e.target===document.getElementById('whyModal'))closeWhyModal();
 });
 function sendToWhatsApp(e){
     e.preventDefault();
@@ -553,6 +556,7 @@ function sendToEmail(){
 
 /* Local FAQ assistant: no AI API, no login, no server storage */
 const seaoxFAQ=[
+ {keys:['why choose seaox','why seaox','kyu chune','benefits','features'],answer:'At SEAOX, we believe technology should be simple, accessible, and affordable for everyone:\n\n🚀 Innovative Solutions: Modern digital solutions designed to solve real-world problems.\n💡 Affordable Services: Cost-effective solutions for individuals, startups, and businesses.\n🛠️ Multiple Digital Services: From free online tools to custom websites, mobile apps, and software development.\n🎯 Customer-Focused Approach: Solutions tailored to match your goals.\n🤝 Commitment to Quality: Focus on usability, functionality, and continuous improvement.\n🌐 One Digital Destination: Useful digital tools and development services in one place.\n\nChoose SEAOX — Turning Ideas Into Digital Solutions.\n🌐 Website: https://seaox.in\n📩 Email: seaoxseaox@gmail.com'},
  {keys:['seaox kya hai','what is seaox','company','कंपनी','सीऑक्स क्या है','website','https seaox in','industry','founded','2026','tag line','tagline','slogan'],answer:'SEAOX (https://seaox.in) is a technology, software, and digital services company founded in 2026, focused on making digital tools, software, websites, and mobile applications accessible to everyone ("Innovation That Makes Life Easier").'},
  {keys:['founder','ceo','chairman','founder kaun','owner','who owns seaox','who is owner','owner kon hai','owner kaun hai','seaox ka malik','seaox kisne banaya','kisne banaya','किसने बनाया','मालिक कौन','ओनर कौन','फाउंडर','सीईओ','चेयरमैन','leadership','satyam kashyap','shivam kashyap'],answer:'Satyam Kashyap is the CEO of SEAOX, and Shivam Kashyap is the Head Chairman of SEAOX.'},
  {keys:['location','office','address','कहां है','लोकेशन','स्थान','lucknow','amethi','uttar pradesh','india','headquarters'],answer:'SEAOX operates from Lucknow and Amethi, Uttar Pradesh, India.'},
@@ -563,15 +567,15 @@ const seaoxFAQ=[
  {keys:['app development','android app','ios app','mobile app','ऐप बनवाना'],answer:'Yes, SEAOX offers paid custom Android and iOS mobile application development tailored to your requirements. Contact us for a quotation.'},
  {keys:['software','software development','सॉफ्टवेयर','customized digital solutions'],answer:'SEAOX offers paid Custom Software Development and Customized Digital Solutions. Pricing depends on requirements, features, complexity, and timeline.'},
  {keys:['logo','graphic design','design','डिजाइन','लोगो'],answer:'SEAOX provides free online tools and design services according to service terms. You can also contact us for custom design or development requirements.'},
- {keys:['tractor book','tractorbook','ट्रैक्टर बुक','trolley','expenses','reports','live calculator','apk','download'],answer:'Tractor Book is an app built for tractor owners and operators featuring tractor management, live calculator, trolley records, expense tracking, and reports. Its APK is available on the website.'},
+ {keys:['tractor book','tractorbook','ट्रैक्टर बुक','trolley','expenses','reports','live calculator','apk','download'],answer:'Tractor Book is an app built for tractor owners and operators featuring tractor management, live calculator, trolley records, expense tracking, and reports. Its APK is available on the Tools tab.'},
  {keys:['pdf maker','pdf बनाना'],answer:'PDF Maker helps you create and manage PDFs. Open the PDF Maker tool on the Tools tab.'},
  {keys:['photo compressor','image compressor','फोटो छोटा'],answer:'Photo Compressor reduces image file size easily. Open the Photo Compressor tool on the Tools tab.'},
- {keys:['screenshot editor','image editor','स्क्रीनशॉट एडिटर'],answer:'Screenshot Editor lets you edit screenshots and images directly on the website.'},
- {keys:['invoice','invoice generator','बिल बनाना'],answer:'Invoice Generator helps you create bills and invoices quickly on the website.'},
- {keys:['video editor','वीडियो एडिटर'],answer:'Video Editor is available as a tool on the SEAOX website.'},
- {keys:['pdf protect','protect pdf','pdf password'],answer:'PDF Protect is available on the website for securing PDF files.'},
- {keys:['calculator','smart calculator','all in one calculator','गणना'],answer:'Smart Calculator and All-in-One Calculator (Age, Finance, Time, Units, Health) are available on SEAOX.'},
- {keys:['qr code','qr maker','क्यूआर'],answer:'QR Code Maker allows you to generate QR codes directly on the website.'},
+ {keys:['screenshot editor','image editor','स्क्रीनशॉट एडिटर'],answer:'Screenshot Editor lets you edit screenshots and images directly on the Tools tab.'},
+ {keys:['invoice','invoice generator','बिल बनाना'],answer:'Invoice Generator helps you create bills and invoices quickly on the Tools tab.'},
+ {keys:['video editor','वीडियो एडिटर'],answer:'Video Editor is available as a tool on the Tools tab.'},
+ {keys:['pdf protect','protect pdf','pdf password'],answer:'PDF Protect is available on the Tools tab for securing PDF files.'},
+ {keys:['calculator','smart calculator','all in one calculator','गणना'],answer:'Smart Calculator and All-in-One Calculator (Age, Finance, Time, Units, Health) are available on the Tools tab.'},
+ {keys:['qr code','qr maker','क्यूआर'],answer:'QR Code Maker allows you to generate QR codes directly on the Tools tab.'},
  {keys:['ai chatbot','chatbot','चैटबॉट'],answer:'SEAOX provides an AI Chatbot assistant to help users with information about SEAOX, its tools, and services.'},
  {keys:['login','account','लॉगिन'],answer:'No login or account is required to use the available free tools on the SEAOX website.'},
  {keys:['internet','offline','इंटरनेट'],answer:'An active internet connection is required to access and use the SEAOX website tools.'},
@@ -581,7 +585,7 @@ const seaoxFAQ=[
  {keys:['email','ईमेल','gmail'],answer:'SEAOX Official Email: seaoxseaox@gmail.com'},
  {keys:['whatsapp','व्हाट्सएप','call','फोन'],answer:'SEAOX WhatsApp / Contact: +91 9473991699\nhttps://wa.me/919473991699'},
  {keys:['instagram','इंस्टाग्राम','x','twitter','सोशल मीडिया'],answer:'SEAOX Social Media:\n• Instagram: @seaoxofficial (https://www.instagram.com/seaox.in/)\n• X (Twitter): @seaoxoffcial (https://x.com/seaoxoffcial)'},
- {keys:['slider','banner','slide','तस्वीर','फोटो'],answer:'Tap on the slider or banner images on the Tools page to view the related slide or download link.'},
+ {keys:['slider','banner','slide','तस्वीर','फोटो'],answer:'Tap on the slider or banner images on the Tools tab to view the related slide or download link.'},
  {keys:['website tools','tools list','कौन से टूल','सभी टूल','tools'],answer:'Available tools and services include PDF Maker, Photo Compressor, Screenshot Editor, Invoice Generator, Video Editor, PDF Protect, QR Code Maker, Smart Calculator, All-in-One Calculator, AI Chatbot, and Tractor Book.'},
  {keys:['payment','price','charges','कीमत','चार्ज','पैसे','quotation'],answer:'Available website tools and free design services have no usage charge where specified. Custom website, mobile app, and software development are paid services based on project requirements and scope.'}
 ];
@@ -605,12 +609,10 @@ window.addEventListener('resize',syncViewportHeight);
 
 function toggleSeaoxAI(){
     const panel=document.getElementById('seaoxAI');
-    const trigger=document.getElementById('seaoxLogoTrigger');
     const isOpen=panel.classList.contains('panel-expanded');
     if(!isOpen){
         syncViewportHeight();
         panel.style.display='flex';
-        trigger.classList.add('expanding-out');
         requestAnimationFrame(()=>{
             panel.classList.add('panel-expanded');
             document.body.classList.add('ai-chat-open');
@@ -619,7 +621,6 @@ function toggleSeaoxAI(){
     }else{
         panel.classList.remove('panel-expanded');
         document.body.classList.remove('ai-chat-open');
-        trigger.classList.remove('expanding-out');
         setTimeout(()=>{
             if(!panel.classList.contains('panel-expanded')){
                 panel.style.display='none';
@@ -708,16 +709,6 @@ function sendSeaoxMessage(){
         addAIMessage(reply,'ai-bot');
     },2500);
 }
-
-const logoTrigger=document.getElementById('seaoxLogoTrigger');
-logoTrigger.addEventListener('pointerdown',e=>{
-    if(e.pointerType==='mouse'&&e.button!==0)return;
-    e.preventDefault();
-    if(navigator.vibrate)navigator.vibrate(15);
-    toggleSeaoxAI();
-});
-logoTrigger.addEventListener('click',e=>{e.preventDefault()});
-logoTrigger.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleSeaoxAI()}});
 
 const aiInput=document.getElementById('aiUserInput');
 aiInput.addEventListener('keydown',e=>{
