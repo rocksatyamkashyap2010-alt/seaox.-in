@@ -87,8 +87,10 @@ body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 92px;disp
 .why-copy h2 span{color:#1877F2}
 .why-copy p{font-size:12.5px;line-height:1.5;color:#334155;font-weight:500}
 
-/* 360 Degree Rotating SEAOX Laptop */
-.laptop-stage{width:146px;height:132px;flex-shrink:0;display:flex;align-items:center;justify-content:center;perspective:800px;position:relative}
+/* 360 Degree Rotating SEAOX Laptop (Clickable to open Get in Touch screen) */
+.laptop-stage{width:146px;height:132px;flex-shrink:0;display:flex;align-items:center;justify-content:center;perspective:800px;position:relative;cursor:pointer;border-radius:18px;transition:transform .18s ease,background .18s ease}
+.laptop-stage:hover{background:rgba(24,119,242,.06)}
+.laptop-stage:active{transform:scale(.95)}
 .laptop-360{width:128px;transform-style:preserve-3d;animation:laptopSpin360 9s linear infinite}
 @keyframes laptopSpin360{0%{transform:rotateY(0deg)}100%{transform:rotateY(360deg)}}
 .laptop-screen{width:112px;height:72px;margin:0 auto;background:linear-gradient(145deg,#ffffff,#e6f3ff);border:3px solid #1e293b;border-radius:8px 8px 3px 3px;box-shadow:0 8px 18px rgba(11,59,92,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;overflow:hidden}
@@ -157,7 +159,49 @@ body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 92px;disp
 .nav-tab-btn svg{width:19px;height:19px;fill:currentColor}
 .nav-tab-btn:active{transform:scale(.96)}
 .nav-tab-btn.active-tab{background:linear-gradient(135deg,#38bdf8,#1877F2);color:#ffffff;box-shadow:0 3px 10px rgba(24,119,242,.28)}
-body.ai-chat-open .bottom-nav-bar,body.reviews-screen-open .bottom-nav-bar{display:none}
+body.ai-chat-open .bottom-nav-bar,body.reviews-screen-open .bottom-nav-bar,body.git-screen-open .bottom-nav-bar{display:none}
+
+/* ================= GET IN TOUCH (LAPTOP CLICK) SCREEN ================= */
+.git-screen-overlay{display:none;position:fixed;inset:0;width:100%;height:100%;background:linear-gradient(180deg,#061633 0%,#0b2859 55%,#0f3775 100%);z-index:2900;flex-direction:column;opacity:0;transform:scale(.97);transition:opacity .24s ease,transform .24s ease}
+.git-screen-overlay.open{display:flex;opacity:1;transform:scale(1)}
+.git-topbar{flex-shrink:0;padding:14px 16px;padding-top:max(14px,env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(147,197,253,.18);background:rgba(6,22,51,.75);backdrop-filter:blur(10px)}
+.git-back-btn{border:1px solid rgba(147,197,253,.35);background:rgba(255,255,255,.08);color:#fff;font-family:Inter,sans-serif;font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer}
+.git-back-btn:active{background:rgba(255,255,255,.18)}
+.git-brand-tag{font-size:12px;font-weight:800;letter-spacing:.6px;color:#93c5fd;text-transform:uppercase}
+.git-scroll-body{flex:1;min-height:0;overflow-y:auto;padding:20px 16px 34px;-webkit-overflow-scrolling:touch}
+.git-container{width:100%;max-width:780px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:680px){.git-container{grid-template-columns:1fr 1.15fr;align-items:start}}
+
+.git-left-col{display:flex;flex-direction:column;gap:12px}
+.git-pill{display:inline-flex;align-items:center;gap:6px;width:fit-content;padding:5px 11px;border-radius:999px;background:rgba(59,130,246,.18);border:1px solid rgba(147,197,253,.28);color:#bfdbfe;font-size:11px;font-weight:700;letter-spacing:.5px}
+.git-heading{font-size:28px;font-weight:900;color:#fff;letter-spacing:-.4px;line-height:1.15}
+.git-subtext{font-size:13.5px;line-height:1.55;color:#cbd5e1}
+
+/* Selectable Email & WhatsApp Boxes (Green when selected) */
+.channel-select-card{width:100%;text-align:left;border:1.5px solid rgba(147,197,253,.28);background:rgba(15,42,88,.72);border-radius:14px;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;font-family:Inter,sans-serif;transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .15s ease}
+.channel-select-card:active{transform:scale(.98)}
+.channel-card-left{display:flex;align-items:center;gap:12px;min-width:0}
+.channel-card-icon{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.1);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.channel-card-label{display:block;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#93c5fd}
+.channel-card-value{display:block;font-size:13.5px;font-weight:700;color:#fff;margin-top:2px;overflow-wrap:anywhere}
+.channel-radio-badge{font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.1);color:#cbd5e1;flex-shrink:0}
+
+.channel-select-card.selected-green{background:linear-gradient(135deg,#15803d,#16a34a);border-color:#4ade80;box-shadow:0 8px 22px rgba(22,163,74,.38)}
+.channel-select-card.selected-green .channel-card-icon{background:rgba(255,255,255,.22)}
+.channel-select-card.selected-green .channel-card-label{color:#dcfce7}
+.channel-select-card.selected-green .channel-card-value{color:#ffffff}
+.channel-select-card.selected-green .channel-radio-badge{background:#ffffff;color:#15803d}
+
+/* Right / Form Card */
+.git-form-card{background:rgba(15,42,88,.72);border:1.5px solid rgba(147,197,253,.28);border-radius:18px;padding:18px 16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.git-field{display:flex;flex-direction:column;gap:5px}
+.git-field label{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#bfdbfe}
+.git-field input,.git-field textarea{width:100%;padding:11px 13px;border-radius:11px;border:1.5px solid rgba(147,197,253,.28);background:rgba(9,28,62,.85);color:#fff;font-family:Inter,sans-serif;font-size:14px;outline:none}
+.git-field input::placeholder,.git-field textarea::placeholder{color:#94a3b8}
+.git-field input:focus,.git-field textarea:focus{border-color:#38bdf8;background:rgba(12,36,78,.98)}
+.git-field textarea{min-height:84px;resize:none}
+.git-send-btn{width:100%;border:0;border-radius:12px;padding:13px 16px;background:#ffffff;color:#081b33;font-family:Inter,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 18px rgba(0,0,0,.22);transition:transform .15s ease,background .15s ease}
+.git-send-btn:active{transform:scale(.98);background:#e2e8f0}
 
 /* ================= FULL-SCREEN WHITE REVIEWS VIEW ================= */
 .reviews-white-screen{display:none;position:fixed;inset:0;width:100%;height:100%;background:#ffffff;z-index:2800;flex-direction:column;opacity:0;transform:translateY(14px);transition:opacity .24s ease,transform .24s ease}
@@ -271,7 +315,7 @@ body.ai-chat-open .bottom-nav-bar,body.reviews-screen-open .bottom-nav-bar{displ
 .ai-support{flex-shrink:0;text-align:center;padding:8px;background:#fff;color:#777;font-size:12px;padding-bottom:max(8px,env(safe-area-inset-bottom));z-index:2}
 .ai-support a{color:#0ea5e9;font-weight:700;text-decoration:none}
 body.ai-chat-open{overflow:hidden}
-@media(prefers-reduced-motion:reduce){.home-bot-avatar img,.ai-chat-header img,.ai-thinking-dots span,.orb-ring-outer,.laptop-360,.nav-border-wrap{animation:none}.modal-overlay,.modal-content,.about-modal-content,.feature-prompt-box,.reviews-white-screen,.real-review-item{transition:none}}
+@media(prefers-reduced-motion:reduce){.home-bot-avatar img,.ai-chat-header img,.ai-thinking-dots span,.orb-ring-outer,.laptop-360,.nav-border-wrap{animation:none}.modal-overlay,.modal-content,.about-modal-content,.feature-prompt-box,.reviews-white-screen,.real-review-item,.git-screen-overlay{transition:none}}
 </style>
 </head>
 <body>
@@ -350,7 +394,7 @@ body.ai-chat-open{overflow:hidden}
                         <h2>More Than Just a <span>Platform</span></h2>
                         <p>SEAOX is your all-in-one digital companion, built with love & technology for a smarter tomorrow.</p>
                     </div>
-                    <div class="laptop-stage">
+                    <div class="laptop-stage" onclick="openGetInTouchScreen()" role="button" tabindex="0" aria-label="Open Get in Touch screen">
                         <div class="float-chip chip-cloud">☁️</div>
                         <div class="float-chip chip-code">&lt;/&gt;</div>
                         <div class="float-chip chip-shield">🛡️</div>
@@ -418,6 +462,61 @@ body.ai-chat-open{overflow:hidden}
         </div>
     </div>
 </div>
+
+<!-- GET IN TOUCH SCREEN (OPENS ON LAPTOP CLICK) -->
+<section id="getInTouchScreen" class="git-screen-overlay" aria-label="Get in Touch">
+    <div class="git-topbar">
+        <button type="button" class="git-back-btn" onclick="closeGetInTouchScreen()">← Back</button>
+        <span class="git-brand-tag">SEAOX</span>
+    </div>
+    <div class="git-scroll-body">
+        <div class="git-container">
+            <div class="git-left-col">
+                <div class="git-pill">✉️ SUPPORT & INQUIRIES</div>
+                <h2 class="git-heading">Get in Touch</h2>
+                <p class="git-subtext">Select Email or WhatsApp below, enter your details, and send your message directly.</p>
+
+                <button type="button" id="selectEmailBox" class="channel-select-card selected-green" onclick="selectSendChannel('email')">
+                    <div class="channel-card-left">
+                        <div class="channel-card-icon">✉️</div>
+                        <div>
+                            <span class="channel-card-label">EMAIL US</span>
+                            <span class="channel-card-value">seaoxseaox@gmail.com</span>
+                        </div>
+                    </div>
+                    <span class="channel-radio-badge" id="emailBadge">Selected</span>
+                </button>
+
+                <button type="button" id="selectWhatsappBox" class="channel-select-card" onclick="selectSendChannel('whatsapp')">
+                    <div class="channel-card-left">
+                        <div class="channel-card-icon">💬</div>
+                        <div>
+                            <span class="channel-card-label">WHATSAPP NUMBER</span>
+                            <span class="channel-card-value">+91 9473991699</span>
+                        </div>
+                    </div>
+                    <span class="channel-radio-badge" id="whatsappBadge">Select</span>
+                </button>
+            </div>
+
+            <form class="git-form-card" id="gitMessageForm" onsubmit="submitGetInTouchMessage(event)">
+                <div class="git-field">
+                    <label for="gitName">YOUR NAME</label>
+                    <input type="text" id="gitName" placeholder="Enter your name" required>
+                </div>
+                <div class="git-field">
+                    <label for="gitEmail">EMAIL ADDRESS</label>
+                    <input type="email" id="gitEmail" placeholder="name@example.com" required>
+                </div>
+                <div class="git-field">
+                    <label for="gitMessage">YOUR MESSAGE</label>
+                    <textarea id="gitMessage" placeholder="Write your message..." required></textarea>
+                </div>
+                <button type="submit" class="git-send-btn" id="gitSubmitBtn">Send Message ✈️ (Email)</button>
+            </form>
+        </div>
+    </div>
+</section>
 
 <!-- FULL-SCREEN WHITE REVIEWS SCREEN -->
 <section id="reviewsWhiteScreen" class="reviews-white-screen" aria-label="User Reviews">
@@ -712,6 +811,75 @@ const featurePrompts={
     }
 };
 
+/* GET IN TOUCH (LAPTOP CLICK) LOGIC */
+let selectedSendChannel = 'email';
+let gitCloseTimer = null;
+
+function selectSendChannel(channel) {
+    selectedSendChannel = channel === 'whatsapp' ? 'whatsapp' : 'email';
+    const emailBox = document.getElementById('selectEmailBox');
+    const waBox = document.getElementById('selectWhatsappBox');
+    const emailBadge = document.getElementById('emailBadge');
+    const waBadge = document.getElementById('whatsappBadge');
+    const submitBtn = document.getElementById('gitSubmitBtn');
+
+    if (selectedSendChannel === 'email') {
+        emailBox.classList.add('selected-green');
+        waBox.classList.remove('selected-green');
+        emailBadge.textContent = 'Selected';
+        waBadge.textContent = 'Select';
+        submitBtn.textContent = 'Send Message ✈️ (Email)';
+    } else {
+        waBox.classList.add('selected-green');
+        emailBox.classList.remove('selected-green');
+        waBadge.textContent = 'Selected';
+        emailBadge.textContent = 'Select';
+        submitBtn.textContent = 'Send Message ✈️ (WhatsApp)';
+    }
+}
+
+function openGetInTouchScreen() {
+    const screen = document.getElementById('getInTouchScreen');
+    if (!screen) return;
+    clearTimeout(gitCloseTimer);
+    selectSendChannel('email');
+    screen.style.display = 'flex';
+    document.body.classList.add('git-screen-open');
+    requestAnimationFrame(() => {
+        screen.classList.add('open');
+    });
+}
+
+function closeGetInTouchScreen() {
+    const screen = document.getElementById('getInTouchScreen');
+    if (!screen) return;
+    screen.classList.remove('open');
+    document.body.classList.remove('git-screen-open');
+    clearTimeout(gitCloseTimer);
+    gitCloseTimer = setTimeout(() => {
+        if (!screen.classList.contains('open')) {
+            screen.style.display = 'none';
+        }
+    }, 240);
+}
+
+function submitGetInTouchMessage(e) {
+    e.preventDefault();
+    const name = document.getElementById('gitName').value.trim();
+    const email = document.getElementById('gitEmail').value.trim();
+    const messageText = document.getElementById('gitMessage').value.trim();
+    if (!name || !email || !messageText) return;
+
+    if (selectedSendChannel === 'whatsapp') {
+        const waText = `*New Message — SEAOX*\n\nName: ${name}\nEmail: ${email}\nMessage: ${messageText}`;
+        window.open(`https://wa.me/919473991699?text=${encodeURIComponent(waText)}`, '_blank', 'noopener');
+    } else {
+        const subject = `Message from ${name} via SEAOX`;
+        const body = `Name: ${name}\nEmail: ${email}\n\nMessage:\n${messageText}`;
+        window.location.href = `mailto:seaoxseaox@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+}
+
 function updateReviewScrollSlide(){
     const scrollArea=document.getElementById('reviewsScrollArea');
     if(!scrollArea)return;
@@ -824,6 +992,7 @@ function openFeaturePrompt(key, triggerEl){
 
 function switchPage(page){
     closeReviewsScreen();
+    closeGetInTouchScreen();
     const homePage=document.getElementById('homePage');
     const toolsPage=document.getElementById('toolsPage');
     const navHome=document.getElementById('navHomeBtn');
@@ -1068,4 +1237,3 @@ aiInput.addEventListener('input',()=>{
 </script>
 </body>
 </html>
-
