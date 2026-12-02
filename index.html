@@ -150,11 +150,13 @@ body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 92px;disp
 .hero-icon{font-size:26px;background:#ffffff2e;width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .hero-title{color:#fff;font-size:15px;font-weight:800}.hero-sub{color:#ffffffc7;font-size:11px;font-weight:600;margin-top:3px}.hero-arrow{color:#FFD700;font-size:22px;font-weight:900}
 
-/* BOTTOM NAVIGATION BAR (HOME + TOOLS ONLY) */
-.bottom-nav-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:calc(100% - 30px);max-width:470px;height:58px;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border:1px solid rgba(24,119,242,.16);border-radius:30px;box-shadow:0 8px 26px rgba(11,59,92,.14);display:flex;align-items:center;justify-content:space-around;padding:0 12px;z-index:2500}
-.nav-tab-btn{flex:1;max-width:170px;height:42px;border:0;background:transparent;border-radius:21px;display:flex;align-items:center;justify-content:center;gap:8px;font-family:Inter,sans-serif;font-size:14px;font-weight:700;color:#64748b;cursor:pointer;transition:all .22s ease}
+/* BOTTOM NAVIGATION BAR: SKY BLUE BUTTONS + YELLOW-BLUE ANIMATED BORDER */
+.bottom-nav-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:calc(100% - 30px);max-width:470px;height:58px;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border:1px solid rgba(14,165,233,.22);border-radius:30px;box-shadow:0 8px 26px rgba(11,59,92,.14);display:flex;align-items:center;justify-content:space-around;gap:12px;padding:6px 10px;z-index:2500}
+.nav-border-wrap{flex:1;max-width:185px;height:44px;border-radius:22px;padding:2.5px;background:conic-gradient(from var(--angle),#FFD700,#1877F2,#00BFFF,#FFD700);animation:rotateBorder 2.6s linear infinite;display:flex}
+.nav-tab-btn{width:100%;height:100%;border:0;background:linear-gradient(135deg,#e0f4ff,#bae6fd);border-radius:19.5px;display:flex;align-items:center;justify-content:center;gap:8px;font-family:Inter,sans-serif;font-size:14px;font-weight:800;color:#0369a1;cursor:pointer;transition:background .2s ease,color .2s ease,transform .15s ease}
 .nav-tab-btn svg{width:19px;height:19px;fill:currentColor}
-.nav-tab-btn.active-tab{background:#e6f2ff;color:#1877F2}
+.nav-tab-btn:active{transform:scale(.96)}
+.nav-tab-btn.active-tab{background:linear-gradient(135deg,#38bdf8,#1877F2);color:#ffffff;box-shadow:0 3px 10px rgba(24,119,242,.28)}
 body.ai-chat-open .bottom-nav-bar,body.reviews-screen-open .bottom-nav-bar{display:none}
 
 /* ================= FULL-SCREEN WHITE REVIEWS VIEW ================= */
@@ -166,7 +168,7 @@ body.ai-chat-open .bottom-nav-bar,body.reviews-screen-open .bottom-nav-bar{displ
 .reviews-screen-title-wrap{text-align:right}
 .reviews-screen-title-wrap h2{font-size:16px;font-weight:800;color:#0f172a;line-height:1.2}
 .reviews-screen-title-wrap span{font-size:11.5px;font-weight:600;color:#16a34a}
-.reviews-screen-scroll{flex:1;min-height:0;overflow-y:auto;padding:18px 16px 32px;background:#ffffff;-webkit-overflow-scrolling:touch}
+.reviews-screen-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:18px 16px 36px;background:#ffffff;-webkit-overflow-scrolling:touch}
 .reviews-screen-inner{width:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 .reviews-summary-card{background:#f8fafc;border:1px solid #e5e7eb;border-radius:16px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .reviews-score-big{font-size:26px;font-weight:900;color:#0f172a;line-height:1}
@@ -174,7 +176,10 @@ body.ai-chat-open .bottom-nav-bar,body.reviews-screen-open .bottom-nav-bar{displ
 .reviews-rating-pill{text-align:right}
 .reviews-rating-stars{color:#f59e0b;font-size:14px;letter-spacing:1px;display:block}
 .reviews-rating-note{font-size:11.5px;color:#64748b;font-weight:600;margin-top:2px;display:block}
-.real-review-item{background:#ffffff;border:1px solid #e5e7eb;border-radius:16px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,.03)}
+
+/* Review card with right-slide scroll transition */
+.real-review-item{background:#ffffff;border:1px solid #e5e7eb;border-radius:16px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,.03);transform:translateX(0);opacity:1;transition:transform .34s cubic-bezier(.22,1,.36,1),opacity .28s ease}
+.real-review-item.slide-out-right{transform:translateX(115%);opacity:0}
 .real-review-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
 .real-review-user{display:flex;align-items:center;gap:10px;min-width:0}
 .real-review-avatar{width:36px;height:36px;border-radius:50%;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -212,7 +217,7 @@ body.ai-chat-open .bottom-nav-bar,body.reviews-screen-open .bottom-nav-bar{displ
 .about-logo-text-img{height:44px;width:auto;object-fit:contain;margin-left:-8px}
 .about-header p{color:#0B3B5C;font-size:14px;font-weight:600;margin:0}
 .about-exit-btn{position:absolute;top:15px;right:15px;background:#f1f1f1;border:0;color:#555;width:30px;height:30px;border-radius:50%;font-size:16px;display:flex;justify-content:center;align-items:center;cursor:pointer}
-.about-scroll-area{padding:20px 25px;overflow-y:auto;text-align:left;color:#333;font-size:14px;line-height:1.6}
+.about-scroll-area{padding:20px 25px 28px;overflow-y:auto;flex:1;min-height:0;text-align:left;color:#333;font-size:14px;line-height:1.6}
 .about-scroll-area h2{font-size:18px;color:#0B3B5C;margin:20px 0 10px;border-bottom:2px solid #FFF8B0;padding-bottom:5px;display:inline-block}
 .about-scroll-area h3{font-size:15px;color:#0B3B5C;margin:15px 0 5px}
 .about-scroll-area p{margin-bottom:12px}.about-scroll-area ul{margin-left:20px;margin-bottom:15px}.about-scroll-area li{margin-bottom:6px;font-weight:500}
@@ -232,8 +237,9 @@ body.ai-chat-open .bottom-nav-bar,body.reviews-screen-open .bottom-nav-bar{displ
 .why-modal-list{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:10px}
 .why-modal-list li{background:#f4f9ff;border:1px solid #dbeafe;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.45;color:#1e293b;margin:0}
 .why-modal-list li strong{color:#0B3B5C}
-.why-contact-box{background:#eef6ff;border:1px solid #bfdbfe;border-radius:12px;padding:12px 14px;font-size:13.5px;font-weight:700;color:#0B3B5C;line-height:1.85}
-.why-contact-box a{color:#1877F2;text-decoration:none;font-weight:800}
+.why-contact-box{display:flex!important;flex-direction:column!important;gap:6px!important;visibility:visible!important;opacity:1!important;background:#eef6ff;border:1px solid #bfdbfe;border-radius:12px;padding:12px 14px;font-size:13.5px;font-weight:700;color:#0B3B5C;line-height:1.5;flex-shrink:0}
+.why-contact-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px;visibility:visible!important;opacity:1!important}
+.why-contact-box a{color:#1877F2;text-decoration:none;font-weight:800;visibility:visible!important;opacity:1!important}
 
 /* SEAOX ASSISTANT */
 :root{--seaox-sky:#38bdf8;--seaox-sky-soft:#e0f5ff;--seaox-ink:#111827}
@@ -265,7 +271,7 @@ body.ai-chat-open .bottom-nav-bar,body.reviews-screen-open .bottom-nav-bar{displ
 .ai-support{flex-shrink:0;text-align:center;padding:8px;background:#fff;color:#777;font-size:12px;padding-bottom:max(8px,env(safe-area-inset-bottom));z-index:2}
 .ai-support a{color:#0ea5e9;font-weight:700;text-decoration:none}
 body.ai-chat-open{overflow:hidden}
-@media(prefers-reduced-motion:reduce){.home-bot-avatar img,.ai-chat-header img,.ai-thinking-dots span,.orb-ring-outer,.laptop-360{animation:none}.modal-overlay,.modal-content,.about-modal-content,.feature-prompt-box,.reviews-white-screen{transition:none}}
+@media(prefers-reduced-motion:reduce){.home-bot-avatar img,.ai-chat-header img,.ai-thinking-dots span,.orb-ring-outer,.laptop-360,.nav-border-wrap{animation:none}.modal-overlay,.modal-content,.about-modal-content,.feature-prompt-box,.reviews-white-screen,.real-review-item{transition:none}}
 </style>
 </head>
 <body>
@@ -422,15 +428,15 @@ body.ai-chat-open{overflow:hidden}
             <span>● Verified Feedback</span>
         </div>
     </div>
-    <div class="reviews-screen-scroll">
+    <div class="reviews-screen-scroll" id="reviewsScrollArea">
         <div class="reviews-screen-inner">
             <div class="reviews-summary-card">
                 <div>
-                    <div class="reviews-score-big">4.9 / 5.0</div>
+                    <div class="reviews-score-big">4.4 / 5.0</div>
                     <div class="reviews-score-sub">Trusted by growing users on SEAOX</div>
                 </div>
                 <div class="reviews-rating-pill">
-                    <span class="reviews-rating-stars">★★★★★</span>
+                    <span class="reviews-rating-stars">★★★★☆</span>
                     <span class="reviews-rating-note">9 Reviews</span>
                 </div>
             </div>
@@ -458,7 +464,7 @@ body.ai-chat-open{overflow:hidden}
                             <span class="real-review-badge">Verified</span>
                         </div>
                     </div>
-                    <span class="real-review-stars">★★★★★</span>
+                    <span class="real-review-stars">★★★★☆</span>
                 </div>
                 <p class="real-review-quote">"SEAOX offers a clean and simple digital experience. Its focus on innovation and user convenience makes it an interesting platform."</p>
             </article>
@@ -486,7 +492,7 @@ body.ai-chat-open{overflow:hidden}
                             <span class="real-review-badge">Verified</span>
                         </div>
                     </div>
-                    <span class="real-review-stars">★★★★★</span>
+                    <span class="real-review-stars">★★★★☆</span>
                 </div>
                 <p class="real-review-quote">"SEAOX is working towards making technology more accessible. Its simple approach and digital vision are impressive."</p>
             </article>
@@ -500,7 +506,7 @@ body.ai-chat-open{overflow:hidden}
                             <span class="real-review-badge">Verified</span>
                         </div>
                     </div>
-                    <span class="real-review-stars">★★★★★</span>
+                    <span class="real-review-stars">★★★☆☆</span>
                 </div>
                 <p class="real-review-quote">"An interesting technology platform with a focus on affordability and convenience. Looking forward to seeing more innovations from SEAOX."</p>
             </article>
@@ -528,7 +534,7 @@ body.ai-chat-open{overflow:hidden}
                             <span class="real-review-badge">Verified</span>
                         </div>
                     </div>
-                    <span class="real-review-stars">★★★★★</span>
+                    <span class="real-review-stars">★★★★☆</span>
                 </div>
                 <p class="real-review-quote">"SEAOX brings together useful digital services with a simple approach. Its vision of helping everyone through technology is inspiring."</p>
             </article>
@@ -542,7 +548,7 @@ body.ai-chat-open{overflow:hidden}
                             <span class="real-review-badge">Verified</span>
                         </div>
                     </div>
-                    <span class="real-review-stars">★★★★★</span>
+                    <span class="real-review-stars">★★★☆☆</span>
                 </div>
                 <p class="real-review-quote">"A modern digital platform with an interesting vision. SEAOX has the potential to make everyday digital work easier."</p>
             </article>
@@ -556,7 +562,7 @@ body.ai-chat-open{overflow:hidden}
                             <span class="real-review-badge">Verified</span>
                         </div>
                     </div>
-                    <span class="real-review-stars">★★★★★</span>
+                    <span class="real-review-stars">★★★★☆</span>
                 </div>
                 <p class="real-review-quote">"I appreciate SEAOX's commitment to building accessible digital solutions. Looking forward to its future growth and innovations."</p>
             </article>
@@ -566,14 +572,18 @@ body.ai-chat-open{overflow:hidden}
 
 <!-- BOTTOM NAVIGATION BAR (HOME + TOOLS ONLY) -->
 <nav class="bottom-nav-bar" aria-label="Primary Navigation">
-    <button type="button" class="nav-tab-btn active-tab" id="navHomeBtn" onclick="switchPage('home')">
-        <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-        <span>Home</span>
-    </button>
-    <button type="button" class="nav-tab-btn" id="navToolsBtn" onclick="switchPage('tools')">
-        <svg viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg>
-        <span>Tools</span>
-    </button>
+    <div class="nav-border-wrap">
+        <button type="button" class="nav-tab-btn active-tab" id="navHomeBtn" onclick="switchPage('home')">
+            <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            <span>Home</span>
+        </button>
+    </div>
+    <div class="nav-border-wrap">
+        <button type="button" class="nav-tab-btn" id="navToolsBtn" onclick="switchPage('tools')">
+            <svg viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg>
+            <span>Tools</span>
+        </button>
+    </div>
 </nav>
 
 <!-- INDIVIDUAL HIGHLIGHT FEATURE PROMPT MODAL -->
@@ -607,10 +617,10 @@ body.ai-chat-open{overflow:hidden}
                 <li>🌐 <strong>One Digital Destination:</strong> Explore useful digital tools and development services in one place.</li>
             </ul>
             <div class="highlight-box">Choose SEAOX — Turning Ideas Into Digital Solutions.</div>
-            <div class="why-contact-box">
-                🌐 Website: <a href="https://seaox.in" target="_blank" rel="noopener">https://seaox.in</a><br>
-                📩 Email: <a href="mailto:seaoxseaox@gmail.com">seaoxseaox@gmail.com</a><br>
-                📱 WhatsApp: <a href="https://wa.me/919473991699" target="_blank" rel="noopener">+91 9473991699</a>
+            <div class="why-contact-box" id="whyContactDetails">
+                <div class="why-contact-row">🌐 Website: <a href="https://seaox.in" target="_blank" rel="noopener">https://seaox.in</a></div>
+                <div class="why-contact-row">📩 Email: <a href="mailto:seaoxseaox@gmail.com">seaoxseaox@gmail.com</a></div>
+                <div class="why-contact-row">📱 WhatsApp: <a href="https://wa.me/919473991699" target="_blank" rel="noopener">+91 9473991699</a></div>
             </div>
         </div>
     </div>
@@ -702,15 +712,33 @@ const featurePrompts={
     }
 };
 
+function updateReviewScrollSlide(){
+    const scrollArea=document.getElementById('reviewsScrollArea');
+    if(!scrollArea)return;
+    const scrollTop=scrollArea.scrollTop;
+    const cards=scrollArea.querySelectorAll('.real-review-item');
+    cards.forEach((card)=>{
+        const relativeTop=card.offsetTop-scrollTop;
+        if(relativeTop<-28){
+            card.classList.add('slide-out-right');
+        }else{
+            card.classList.remove('slide-out-right');
+        }
+    });
+}
+
 let reviewsCloseTimer=null;
 function openReviewsScreen(){
     const screen=document.getElementById('reviewsWhiteScreen');
+    const scrollArea=document.getElementById('reviewsScrollArea');
     if(!screen)return;
     clearTimeout(reviewsCloseTimer);
+    if(scrollArea)scrollArea.scrollTop=0;
     screen.style.display='flex';
     document.body.classList.add('reviews-screen-open');
     requestAnimationFrame(()=>{
         screen.classList.add('open');
+        updateReviewScrollSlide();
     });
 }
 function closeReviewsScreen(){
@@ -724,6 +752,11 @@ function closeReviewsScreen(){
             screen.style.display='none';
         }
     },250);
+}
+
+const reviewsScrollArea=document.getElementById('reviewsScrollArea');
+if(reviewsScrollArea){
+    reviewsScrollArea.addEventListener('scroll',updateReviewScrollSlide,{passive:true});
 }
 
 function setOriginFromElement(modalEl, triggerEl){
@@ -757,6 +790,14 @@ function openAnimatedModal(modalId, triggerEl){
     void modal.offsetWidth;
     requestAnimationFrame(()=>{
         modal.classList.add('is-visible');
+        if(modalId==='whyModal'){
+            const contactEl=document.getElementById('whyContactDetails');
+            if(contactEl){
+                contactEl.style.display='flex';
+                contactEl.style.visibility='visible';
+                contactEl.style.opacity='1';
+            }
+        }
     });
 }
 
