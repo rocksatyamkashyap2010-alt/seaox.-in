@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>360° 3D Visiting Card Studio (100 Stylish Fonts + 100% Photo Creative)</title>
+  <title>360° 3D Visiting Card Studio (150 Stylish Fonts + Creative Pan & 360°)</title>
   <style>
     :root {
       --bg: #e9eef5;
@@ -106,7 +106,7 @@
       color: #334155;
       margin-bottom: 4px;
     }
-    input[type="text"], input[type="email"], input[type="tel"], select {
+    input[type="text"], input[type="email"], input[type="tel"], select, input[type="range"] {
       width: 100%;
       padding: 9px 12px;
       border: 1px solid #cbd5e1;
@@ -115,6 +115,12 @@
       color: var(--text);
       background: #fff;
       outline: none;
+    }
+    input[type="range"] {
+      padding: 4px 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
     }
     input[type="file"] {
       width: 100%;
@@ -139,6 +145,27 @@
       padding: 10px 12px;
       font-size: 12px;
       margin-bottom: 12px;
+    }
+
+    .tool-toggle-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .tool-pill {
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 8px;
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .tool-pill.active {
+      background: #db2777;
+      color: #ffffff;
     }
 
     button {
@@ -200,7 +227,6 @@
     }
     .scene:active { cursor: grabbing; }
 
-    /* Thick 3D Card Body with Layered Thickness */
     .card-3d {
       width: 100%;
       height: 100%;
@@ -256,7 +282,6 @@
       pointer-events: none;
     }
 
-    /* 3D Extruded Text Effect */
     .text-3d {
       text-shadow:
         0 1px 0 rgba(0, 0, 0, 0.22),
@@ -265,12 +290,11 @@
         0 5px 10px rgba(0, 0, 0, 0.28);
     }
 
-    /* Creative Exact 100% Photo Dimension 3D Card */
+    /* Creative Balanced Real-Look Card + Touch Pan/Adjust */
     .creative-scene {
-      width: 420px;
-      height: 244px;
-      max-width: none;
-      flex-shrink: 0;
+      width: 100%;
+      max-width: 440px;
+      height: 256px;
       border-radius: 16px;
     }
     .creative-scene .card-face,
@@ -279,12 +303,19 @@
     }
     .photo-face {
       background: #0f172a;
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
     }
     .photo-face img {
-      width: 100%;
-      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
       display: none;
+      transform-origin: center center;
+      pointer-events: none;
     }
     .photo-face img.has-photo { display: block; }
     .photo-placeholder {
@@ -355,7 +386,6 @@
       pointer-events: none;
     }
 
-    /* Standard Front Card Layout */
     .c-inner { position: relative; z-index: 1; width: 100%; height: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .logo-img {
@@ -405,13 +435,11 @@
     .qr-pill.visible { display: inline-flex; }
     .qr-pill img { width: 26px; height: 26px; object-fit: contain; }
 
-    /* Back Card Layout */
     .contact-list { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; }
     .c-row { display: flex; align-items: center; gap: 7px; word-break: break-word; }
     .c-row.hidden-field { display: none; }
     .back-title { font-size: 14px; font-weight: 800; opacity: 0.95; align-self: flex-start; text-align: right; }
 
-    /* Social / IG / QR / Studio Layouts (t27 - t30) */
     .social-front-ui { position: relative; z-index: 1; display: none; width: 100%; }
     .social-back-ui { position: relative; z-index: 1; display: none; width: 100%; height: 100%; }
 
@@ -583,7 +611,7 @@
         </div>
 
         <div class="field">
-          <label for="inp-font">100 Stylish Text Fonts</label>
+          <label for="inp-font">150 Stylish Text Fonts</label>
           <select id="inp-font"></select>
         </div>
 
@@ -645,7 +673,12 @@
 
       <div class="creative-controls">
         <div class="hint-box">
-          <strong>Creativity 100% Photo Size:</strong> Jo photo upload karoge, 360° card uske exact pixel size/ratio mein banega aur ghumega. Upar-neeche scroll smoothly chalega.
+          <strong>Touch Adjust Mode:</strong> Neeche <em>Adjust Photo (Up/Down)</em> chuno aur 360° card par touch karke photo ko upar-neeche set karo, ya <em>Rotate 360°</em> se card ghumao.
+        </div>
+
+        <div class="tool-toggle-row">
+          <button type="button" class="tool-pill active" id="tool-adjust-img">Adjust Photo (Up/Down)</button>
+          <button type="button" class="tool-pill" id="tool-rotate-360">Rotate Card (360°)</button>
         </div>
 
         <div class="field">
@@ -656,6 +689,20 @@
         <div class="field">
           <label for="inp-photo-back">Back Photo Upload</label>
           <input type="file" id="inp-photo-back" accept="image/*" />
+        </div>
+
+        <div class="field">
+          <label for="inp-img-y">Photo Up / Down Position (<span id="val-img-y">0</span>px)</label>
+          <input type="range" id="inp-img-y" min="-140" max="140" value="0" />
+        </div>
+
+        <div class="field">
+          <label for="inp-img-scale">Photo Size (<span id="val-img-scale">100</span>%)</label>
+          <input type="range" id="inp-img-scale" min="60" max="180" value="100" />
+        </div>
+
+        <div class="btn-row" style="margin-top:4px; margin-bottom:10px;">
+          <button type="button" class="btn-light" id="btn-reset-img">Reset Photo Position</button>
         </div>
       </div>
 
@@ -800,7 +847,7 @@
         </div>
       </div>
 
-      <!-- Mode 3: Creativity — Exact 100% Photo Dimension 360° Card -->
+      <!-- Mode 3: Creativity — 360° Card with Touch Image Pan & Size -->
       <div class="stage-creative">
         <div class="scene creative-scene" id="scene-creative">
           <div class="card-3d" id="card-3d-creative">
@@ -913,18 +960,21 @@
       ["Monaco Code", "'Monaco', 'Consolas', 'Courier New', monospace"]
     ];
 
+    // 6 Stylish Text Finishes per Font Family × 25 Families = 150 Unique Stylish Fonts
     const STYLISH_FINISHES = [
       ["italic", "700", "0.03em", "none", "Royal Italic"],
       ["normal", "900", "0.09em", "uppercase", "Bold Caps"],
       ["italic", "600", "0.05em", "capitalize", "Script Flair"],
-      ["normal", "800", "0.14em", "uppercase", "Wide Luxury"]
+      ["normal", "800", "0.14em", "uppercase", "Wide Luxury"],
+      ["italic", "900", "0.06em", "uppercase", "Heavy Script"],
+      ["normal", "500", "0.11em", "capitalize", "Light Crest"]
     ];
 
-    const FONTS_100 = [];
-    for (let i = 1; i <= 100; i++) {
+    const FONTS_150 = [];
+    for (let i = 1; i <= 150; i++) {
       const famObj = STYLISH_FAMILIES[(i - 1) % STYLISH_FAMILIES.length];
       const finObj = STYLISH_FINISHES[Math.floor((i - 1) / STYLISH_FAMILIES.length) % STYLISH_FINISHES.length];
-      FONTS_100.push({
+      FONTS_150.push({
         id: "f" + String(i).padStart(3, "0"),
         name: `${i}. ${famObj[0]} — ${finObj[4]}`,
         family: famObj[1],
@@ -995,11 +1045,13 @@
       phone: "", email: "", website: "", location: "",
       logoDataUrl: "", qrDataUrl: "",
       creativeFrontUrl: "", creativeBackUrl: "",
-      creativeWidth: 420, creativeHeight: 244
+      imgOffsetY: 0,
+      imgScale: 100,
+      creativeTouchMode: "adjust" // "adjust" | "rotate"
     };
 
     function getActiveFont() {
-      return FONTS_100.find((f) => f.id === state.fontId) || FONTS_100[0];
+      return FONTS_150.find((f) => f.id === state.fontId) || FONTS_150[0];
     }
 
     const tab360 = document.getElementById("tab-360");
@@ -1021,6 +1073,16 @@
     tab360.addEventListener("click", () => setMode("360"));
     tabNormal.addEventListener("click", () => setMode("normal"));
     tabCreative.addEventListener("click", () => setMode("creative"));
+
+    const toolAdjustBtn = document.getElementById("tool-adjust-img");
+    const toolRotateBtn = document.getElementById("tool-rotate-360");
+    function setCreativeTouchMode(m) {
+      state.creativeTouchMode = m;
+      toolAdjustBtn.classList.toggle("active", m === "adjust");
+      toolRotateBtn.classList.toggle("active", m === "rotate");
+    }
+    toolAdjustBtn.addEventListener("click", () => setCreativeTouchMode("adjust"));
+    toolRotateBtn.addEventListener("click", () => setCreativeTouchMode("rotate"));
 
     const themeSel = document.getElementById("inp-theme");
     const fontSel = document.getElementById("inp-font");
@@ -1046,13 +1108,22 @@
       gridEl.appendChild(b);
     });
 
-    FONTS_100.forEach((f) => {
+    function formatSamplePreview(fontObj) {
+      const base = "SEAOX";
+      if (fontObj.transform === "uppercase") return base.toUpperCase();
+      if (fontObj.transform === "capitalize") return "Seaox";
+      return base;
+    }
+
+    FONTS_150.forEach((f) => {
       const opt = document.createElement("option");
       opt.value = f.id;
-      opt.textContent = f.name;
+      opt.textContent = `${f.name}  —  ${formatSamplePreview(f)}`;
       opt.style.fontFamily = f.family;
       opt.style.fontStyle = f.style;
       opt.style.fontWeight = f.weight;
+      opt.style.letterSpacing = f.spacing;
+      opt.style.textTransform = f.transform;
       fontSel.appendChild(opt);
     });
     fontSel.value = state.fontId;
@@ -1129,57 +1200,69 @@
       document.querySelectorAll(rowCls).forEach((rw) => { rw.classList.toggle("hidden-field", !val); });
     }
 
-    function applyExactPhotoDimensions(img) {
-      if (!img || !img.naturalWidth || !img.naturalHeight) return;
-      const w = img.naturalWidth;
-      const h = img.naturalHeight;
-      state.creativeWidth = w;
-      state.creativeHeight = h;
-      const sceneC = document.getElementById("scene-creative");
-      if (sceneC) {
-        sceneC.style.width = w + "px";
-        sceneC.style.height = h + "px";
-      }
-      img.style.width = w + "px";
-      img.style.height = h + "px";
+    const imgYRange = document.getElementById("inp-img-y");
+    const imgScaleRange = document.getElementById("inp-img-scale");
+    const valImgY = document.getElementById("val-img-y");
+    const valImgScale = document.getElementById("val-img-scale");
+
+    function applyCreativePhotoTransform() {
+      const scFactor = (state.imgScale || 100) / 100;
+      const yPos = state.imgOffsetY || 0;
+      const tr = `translateY(${yPos}px) scale(${scFactor})`;
+      const fImg = document.getElementById("img-creative-front");
+      const bImg = document.getElementById("img-creative-back");
+      if (fImg) fImg.style.transform = tr;
+      if (bImg) bImg.style.transform = tr;
+      if (valImgY) valImgY.textContent = String(yPos);
+      if (valImgScale) valImgScale.textContent = String(state.imgScale);
+      if (imgYRange) imgYRange.value = String(yPos);
+      if (imgScaleRange) imgScaleRange.value = String(state.imgScale);
     }
+
+    imgYRange.addEventListener("input", () => {
+      state.imgOffsetY = Number(imgYRange.value) || 0;
+      applyCreativePhotoTransform();
+    });
+    imgScaleRange.addEventListener("input", () => {
+      state.imgScale = Number(imgScaleRange.value) || 100;
+      applyCreativePhotoTransform();
+    });
+
+    document.getElementById("btn-reset-img").addEventListener("click", () => {
+      state.imgOffsetY = 0;
+      state.imgScale = 100;
+      applyCreativePhotoTransform();
+    });
 
     function renderCreativePhotos() {
       const fImg = document.getElementById("img-creative-front");
       const bImg = document.getElementById("img-creative-back");
 
       if (state.creativeFrontUrl) {
-        fImg.onload = () => applyExactPhotoDimensions(fImg);
         fImg.src = state.creativeFrontUrl;
         fImg.classList.add("has-photo");
       } else {
         fImg.removeAttribute("src");
         fImg.classList.remove("has-photo");
-        fImg.style.width = "";
-        fImg.style.height = "";
       }
 
       if (state.creativeBackUrl) {
-        bImg.onload = () => {
-          if (!state.creativeFrontUrl) applyExactPhotoDimensions(bImg);
-          else {
-            bImg.style.width = (state.creativeWidth || bImg.naturalWidth) + "px";
-            bImg.style.height = (state.creativeHeight || bImg.naturalHeight) + "px";
-          }
-        };
         bImg.src = state.creativeBackUrl;
         bImg.classList.add("has-photo");
       } else {
         bImg.removeAttribute("src");
         bImg.classList.remove("has-photo");
-        bImg.style.width = "";
-        bImg.style.height = "";
       }
+
+      applyCreativePhotoTransform();
     }
 
     function applyFontToCards() {
       const f = getActiveFont();
       document.documentElement.style.setProperty("--card-font", f.family);
+      fontSel.style.fontFamily = f.family;
+      fontSel.style.fontStyle = f.style;
+      fontSel.style.fontWeight = f.weight;
       document.querySelectorAll(".styled-face, .normal-front-only").forEach((el) => {
         el.style.fontFamily = f.family;
         el.style.fontStyle = f.style;
@@ -1267,14 +1350,12 @@
       state.qrDataUrl = "";
       state.creativeFrontUrl = "";
       state.creativeBackUrl = "";
-      state.creativeWidth = 420;
-      state.creativeHeight = 244;
-      const sc = document.getElementById("scene-creative");
-      if (sc) { sc.style.width = "420px"; sc.style.height = "244px"; }
+      state.imgOffsetY = 0;
+      state.imgScale = 100;
       syncInputs();
     });
 
-    // Shared 3D Rotation Controller (Horizontal 360° drag allowed; vertical touch scrolls page naturally)
+    // Shared 3D Rotation Controller
     let ry = 0, rx = 0, drag = false, sx = 0, sy = 0, lockAxis = null, spin = false, raf = null;
     const cards3d = [
       document.getElementById("card-3d-maker"),
@@ -1320,48 +1401,58 @@
       btn.addEventListener("click", () => { stopSpin(); ry = 0; rx = 0; applyRotAll(true); });
     });
 
-    ["scene-maker", "scene-creative"].forEach((sceneId) => {
-      const sc = document.getElementById(sceneId);
-      sc.addEventListener("pointerdown", (e) => {
-        if (e.pointerType === "mouse") {
-          stopSpin();
-          drag = true;
-          lockAxis = "3d";
-          sx = e.clientX;
-          sy = e.clientY;
-        } else {
-          sx = e.clientX;
-          sy = e.clientY;
-          lockAxis = null;
-          drag = false;
-        }
-      });
-      sc.addEventListener("pointermove", (e) => {
-        const dx = e.clientX - sx;
-        const dy = e.clientY - sy;
+    // Maker 360 Scene: horizontal drag rotates 3D card; vertical touch scrolls page
+    const scMaker = document.getElementById("scene-maker");
+    scMaker.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse") {
+        stopSpin(); drag = true; lockAxis = "3d"; sx = e.clientX; sy = e.clientY;
+      } else {
+        sx = e.clientX; sy = e.clientY; lockAxis = null; drag = false;
+      }
+    });
+    scMaker.addEventListener("pointermove", (e) => {
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (e.pointerType !== "mouse" && !lockAxis) {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        if (Math.abs(dx) > Math.abs(dy) * 1.15) { lockAxis = "3d"; drag = true; stopSpin(); }
+        else { lockAxis = "scroll"; return; }
+      }
+      if (!drag || lockAxis !== "3d") return;
+      ry += dx * 0.65;
+      rx = Math.max(-24, Math.min(24, rx - dy * 0.35));
+      sx = e.clientX; sy = e.clientY;
+      applyRotAll(false);
+    });
+    scMaker.addEventListener("pointerup", () => { drag = false; lockAxis = null; });
+    scMaker.addEventListener("pointercancel", () => { drag = false; lockAxis = null; });
 
-        if (e.pointerType !== "mouse" && !lockAxis) {
-          if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-          if (Math.abs(dx) > Math.abs(dy) * 1.15) {
-            lockAxis = "3d";
-            drag = true;
-            stopSpin();
-          } else {
-            lockAxis = "scroll";
-            return;
-          }
-        }
+    // Creative 360 Scene: Touch up/down adjusts photo position OR rotates 360° card based on selected tool
+    const scCreative = document.getElementById("scene-creative");
+    let cDrag = false, cSx = 0, cSy = 0;
+    scCreative.addEventListener("pointerdown", (e) => {
+      stopSpin();
+      cDrag = true;
+      cSx = e.clientX;
+      cSy = e.clientY;
+    });
+    scCreative.addEventListener("pointermove", (e) => {
+      if (!cDrag) return;
+      const dx = e.clientX - cSx;
+      const dy = e.clientY - cSy;
+      cSx = e.clientX;
+      cSy = e.clientY;
 
-        if (!drag || lockAxis !== "3d") return;
+      if (state.creativeTouchMode === "adjust") {
+        state.imgOffsetY = Math.max(-140, Math.min(140, (state.imgOffsetY || 0) + dy));
+        applyCreativePhotoTransform();
+      } else {
         ry += dx * 0.65;
         rx = Math.max(-24, Math.min(24, rx - dy * 0.35));
-        sx = e.clientX;
-        sy = e.clientY;
         applyRotAll(false);
-      });
-      sc.addEventListener("pointerup", () => { drag = false; lockAxis = null; });
-      sc.addEventListener("pointercancel", () => { drag = false; lockAxis = null; });
+      }
     });
+    scCreative.addEventListener("pointerup", () => { cDrag = false; });
+    scCreative.addEventListener("pointercancel", () => { cDrag = false; });
 
     function roundRect(ctx, x, y, w, h, r) {
       ctx.beginPath();
@@ -1402,10 +1493,7 @@
     }
 
     document.getElementById("btn-dl-photo").addEventListener("click", async () => {
-      const frontPhoto = state.mode === "creative" && state.creativeFrontUrl ? await loadImg(state.creativeFrontUrl) : null;
-      const cw = frontPhoto ? (frontPhoto.naturalWidth || 640) : 640;
-      const ch = frontPhoto ? (frontPhoto.naturalHeight || 360) : 360;
-
+      const cw = 640, ch = 360;
       const canvas = document.createElement("canvas");
       canvas.width = cw;
       canvas.height = ch;
@@ -1416,8 +1504,18 @@
       roundRect(ctx, 0, 0, cw, ch, 28);
       ctx.clip();
 
-      if (frontPhoto) {
-        ctx.drawImage(frontPhoto, 0, 0, cw, ch);
+      if (state.mode === "creative" && state.creativeFrontUrl) {
+        const frontPhoto = await loadImg(state.creativeFrontUrl);
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(0, 0, cw, ch);
+        if (frontPhoto) {
+          const scFactor = (state.imgScale || 100) / 100;
+          const drawW = cw * scFactor;
+          const drawH = ch * scFactor;
+          const drawX = (cw - drawW) / 2;
+          const drawY = (ch - drawH) / 2 + (state.imgOffsetY || 0) * 1.4;
+          drawCoverImage(ctx, frontPhoto, drawX, drawY, drawW, drawH);
+        }
       } else {
         const [c1, c2, fg, subFg] = THEME_COLORS[state.theme] || ["#ffffff", "#fce7f3", "#0f172a", "#475569"];
         const logoImg = await loadImg(state.logoDataUrl);
@@ -1514,14 +1612,14 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{touch-action:pan-y}
-body{font-family:${f.family};background:radial-gradient(circle at top,#1e293b,#090d16);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;user-select:none;overflow-x:auto}
-.scene{width:${state.creativeWidth || 420}px;height:${state.creativeHeight || 248}px;perspective:1400px;cursor:grab;flex-shrink:0;touch-action:pan-y}
+body{font-family:${f.family};background:radial-gradient(circle at top,#1e293b,#090d16);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;user-select:none}
+.scene{width:min(440px,100%);height:256px;perspective:1400px;cursor:grab;touch-action:pan-y}
 .card{width:100%;height:100%;position:relative;transform-style:preserve-3d}
 .slab{position:absolute;inset:0;border-radius:16px;background:linear-gradient(135deg,#cbd5e1,#64748b,#334155);pointer-events:none}
 .face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 24px 48px rgba(0,0,0,.55)}
 .face.styled{padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;text-shadow:0 2px 6px rgba(0,0,0,.28);font-style:${f.style};font-weight:${f.weight};letter-spacing:${f.spacing};text-transform:${f.transform}}
-.face.photo{background:#0f172a;display:block}
-.face.photo img{width:100%;height:100%;display:none}
+.face.photo{background:#0f172a;display:flex;align-items:center;justify-content:center}
+.face.photo img{max-width:100%;max-height:100%;width:auto;height:auto;display:none;transform-origin:center center}
 .face.photo img.show{display:block}
 .front{transform:translateZ(7px)}
 .back{transform:rotateY(180deg) translateZ(7px)}
@@ -1576,15 +1674,17 @@ button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255
 <script>
 const D=${payload};
 const f1=document.getElementById("f1"),f2=document.getElementById("f2");
+const pf=document.getElementById("pf"),pb=document.getElementById("pb");
 if(D.mode==="creative"){
   f1.className="face front photo";
   f2.className="face back photo";
   document.querySelectorAll("#f1 .inner,#f2 .inner").forEach(e=>e.style.display="none");
-  if(D.creativeFrontUrl){const i=document.getElementById("pf");i.src=D.creativeFrontUrl;i.classList.add("show");}
-  if(D.creativeBackUrl){const i=document.getElementById("pb");i.src=D.creativeBackUrl;i.classList.add("show");}
+  const tr="translateY("+(D.imgOffsetY||0)+"px) scale("+((D.imgScale||100)/100)+")";
+  if(D.creativeFrontUrl){pf.src=D.creativeFrontUrl;pf.style.transform=tr;pf.classList.add("show");}
+  if(D.creativeBackUrl){pb.src=D.creativeBackUrl;pb.style.transform=tr;pb.classList.add("show");}
 }else{
-  document.getElementById("pf").style.display="none";
-  document.getElementById("pb").style.display="none";
+  pf.style.display="none";
+  pb.style.display="none";
   const th=D.theme||"t31";
   f1.className="face front styled "+th;
   f2.className="face back styled "+th;
