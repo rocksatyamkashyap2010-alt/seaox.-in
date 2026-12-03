@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>360° 3D Visiting Card Studio</title>
+  <title>360° 3D Visiting Card Studio (100 Fonts + 100% Photo Creative)</title>
   <style>
     :root {
       --bg: #e9eef5;
@@ -76,11 +76,11 @@
       gap: 18px;
     }
     @media (min-width: 920px) {
-      .layout { grid-template-columns: 385px 1fr; align-items: start; }
+      .layout { grid-template-columns: 390px 1fr; align-items: start; }
     }
     body.viewer-only .editor-only,
     body.viewer-only .top-bar { display: none; }
-    body.viewer-only .layout { max-width: 720px; grid-template-columns: 1fr; }
+    body.viewer-only .layout { max-width: 760px; grid-template-columns: 1fr; }
 
     .panel {
       background: var(--panel);
@@ -175,6 +175,7 @@
       gap: 14px;
       user-select: none;
       touch-action: none;
+      overflow: auto;
     }
 
     .scene {
@@ -224,10 +225,10 @@
         0 -4px 14px rgba(0, 0, 0, 0.32) inset;
     }
     .card-front {
-      transform: translateZ(6px);
+      transform: translateZ(7px);
     }
     .card-back {
-      transform: rotateY(180deg) translateZ(6px);
+      transform: rotateY(180deg) translateZ(7px);
     }
 
     .card-face.styled-face {
@@ -254,29 +255,34 @@
         0 5px 10px rgba(0, 0, 0, 0.28);
     }
 
-    /* Creative Dynamic Size 3D Card */
+    /* Creative Exact 100% Photo Dimension 3D Card */
     .creative-scene {
-      width: auto;
-      max-width: 100%;
-      height: auto;
-      min-width: 240px;
-      min-height: 150px;
+      width: 420px;
+      height: 244px;
+      max-width: none;
+      flex-shrink: 0;
+      border-radius: 16px;
+    }
+    .creative-scene .card-face,
+    .creative-scene .card-slab {
+      border-radius: 16px;
     }
     .photo-face {
       background: #0f172a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: block;
     }
     .photo-face img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center;
       display: none;
     }
     .photo-face img.has-photo { display: block; }
     .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       color: #cbd5e1;
       font-size: 13px;
       font-weight: 700;
@@ -456,7 +462,7 @@
     .sb-qr-box img.visible { display: block; }
     .sb-qr-label { font-size: 9px; font-weight: 900; letter-spacing: 0.05em; }
 
-    /* Existing 30 Designs + New Reference Visiting Card Designs (t31 - t40) */
+    /* Card Themes (t01 - t40) */
     .t01 { background: linear-gradient(135deg, #4a0e2e 0%, #7c1d52 55%, #32061e 100%); color: #fff; border: 1px solid rgba(255,255,255,0.18); }
     .t02 { background: linear-gradient(135deg, #072615 0%, #134e2e 55%, #04170d 100%); color: #fff; border: 1px solid rgba(255,255,255,0.18); }
     .t03 { background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 60%, #0b1120 100%); color: #fff; border: 1px solid rgba(255,255,255,0.18); }
@@ -491,7 +497,6 @@
     .t29 .ig-tile { background: #ffffff; border-color: #cbd5e1; color: #0f172a; }
     .t30 { background: linear-gradient(145deg, #111827 0%, #064e3b 58%, #022c22 100%); color: #ecfdf5; border: 1px solid rgba(52,211,153,0.4); }
 
-    /* New Reference Card Styles (31 - 40) */
     .t31 { background: linear-gradient(135deg, #04142c 0%, #092550 58%, #020b18 100%); color: #ffffff; border: 1px solid #38bdf8; }
     .t31 .person-role { color: #38bdf8; }
     .t32 { background: linear-gradient(90deg, #ffffff 0%, #ffffff 55%, #111827 55%, #020617 100%); color: #0f172a; border: 1px solid #cbd5e1; }
@@ -568,15 +573,8 @@
         </div>
 
         <div class="field">
-          <label for="inp-font">Card Font Style</label>
-          <select id="inp-font">
-            <option value="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Modern Sans</option>
-            <option value="'Trebuchet MS', 'Segoe UI', sans-serif">Bold Geometric</option>
-            <option value="Georgia, 'Times New Roman', serif">Classic Editorial Serif</option>
-            <option value="'Courier New', monospace">Tech Mono</option>
-            <option value="Impact, 'Arial Black', sans-serif">Heavy Display</option>
-            <option value="'Lucida Sans Unicode', 'Lucida Grande', sans-serif">Clean Studio</option>
-          </select>
+          <label for="inp-font">100 Card Font Styles</label>
+          <select id="inp-font"></select>
         </div>
 
         <div class="field">
@@ -637,7 +635,7 @@
 
       <div class="creative-controls">
         <div class="hint-box">
-          <strong>Creativity 360°:</strong> Front aur Back photo upload karein. Jis size ki photo hogi, 360° card usi size/ratio mein banega aur ghumega.
+          <strong>Creativity 100% Photo Size:</strong> Jo photo upload karoge, 360° card uske exact pixel size/ratio mein banega aur ghumega.
         </div>
 
         <div class="field">
@@ -661,9 +659,10 @@
       <div class="stage-360">
         <div class="scene" id="scene-maker">
           <div class="card-3d" id="card-3d-maker">
-            <div class="card-slab" style="transform: translateZ(3px);"></div>
-            <div class="card-slab" style="transform: translateZ(0px);"></div>
-            <div class="card-slab" style="transform: translateZ(-3px);"></div>
+            <div class="card-slab" style="transform: translateZ(4px);"></div>
+            <div class="card-slab" style="transform: translateZ(1px);"></div>
+            <div class="card-slab" style="transform: translateZ(-2px);"></div>
+            <div class="card-slab" style="transform: translateZ(-5px);"></div>
 
             <div class="card-face card-front styled-face theme-slot t29">
               <div class="c-inner std-front-ui">
@@ -791,13 +790,14 @@
         </div>
       </div>
 
-      <!-- Mode 3: Creativity — Photo Size Matching 360° Card -->
+      <!-- Mode 3: Creativity — Exact 100% Photo Dimension 360° Card -->
       <div class="stage-creative">
         <div class="scene creative-scene" id="scene-creative">
           <div class="card-3d" id="card-3d-creative">
-            <div class="card-slab" style="transform: translateZ(3px);"></div>
-            <div class="card-slab" style="transform: translateZ(0px);"></div>
-            <div class="card-slab" style="transform: translateZ(-3px);"></div>
+            <div class="card-slab" style="transform: translateZ(4px);"></div>
+            <div class="card-slab" style="transform: translateZ(1px);"></div>
+            <div class="card-slab" style="transform: translateZ(-2px);"></div>
+            <div class="card-slab" style="transform: translateZ(-5px);"></div>
 
             <div class="card-face card-front photo-face">
               <img id="img-creative-front" alt="Front Card" />
@@ -875,6 +875,57 @@
       ["t26", "26. Royal Gold"]
     ];
 
+    const FONT_FAMILIES = [
+      "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+      "Georgia, 'Times New Roman', serif",
+      "'Trebuchet MS', 'Segoe UI', sans-serif",
+      "'Courier New', Courier, monospace",
+      "Impact, 'Arial Black', sans-serif",
+      "'Lucida Sans Unicode', 'Lucida Grande', sans-serif",
+      "Palatino, 'Palatino Linotype', 'Book Antiqua', serif",
+      "Garamond, 'Times New Roman', serif",
+      "Verdana, Geneva, sans-serif",
+      "Tahoma, Geneva, sans-serif",
+      "'Arial Narrow', Arial, sans-serif",
+      "'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif",
+      "Cambria, Cochin, Georgia, Times, 'Times New Roman', serif",
+      "Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace",
+      "'Comic Sans MS', 'Chalkboard SE', cursive"
+    ];
+
+    const FONT_STYLES_MAP = [
+      ["normal", "400", "0em", "none"],
+      ["normal", "700", "0em", "none"],
+      ["normal", "800", "0em", "none"],
+      ["normal", "900", "0.02em", "none"],
+      ["italic", "400", "0em", "none"],
+      ["italic", "700", "0em", "none"],
+      ["italic", "800", "0.02em", "none"],
+      ["normal", "600", "0.06em", "none"],
+      ["normal", "800", "0.08em", "uppercase"],
+      ["normal", "700", "0.12em", "uppercase"],
+      ["normal", "500", "-0.02em", "none"],
+      ["normal", "800", "-0.02em", "none"],
+      ["italic", "600", "0.05em", "capitalize"],
+      ["normal", "700", "0.04em", "capitalize"],
+      ["normal", "900", "0.06em", "none"]
+    ];
+
+    const FONTS_100 = [];
+    for (let i = 1; i <= 100; i++) {
+      const fam = FONT_FAMILIES[(i - 1) % FONT_FAMILIES.length];
+      const st = FONT_STYLES_MAP[(i - 1) % FONT_STYLES_MAP.length];
+      FONTS_100.push({
+        id: "f" + String(i).padStart(3, "0"),
+        name: `${i}. ${fam.split(",")[0].replace(/['"]/g, "")} (${st[1] === "900" ? "Black" : st[1] === "800" ? "ExtraBold" : st[1] === "700" ? "Bold" : st[1] === "600" ? "SemiBold" : "Regular"}${st[0] === "italic" ? " Italic" : ""})`,
+        family: fam,
+        style: st[0],
+        weight: st[1],
+        spacing: st[2],
+        transform: st[3]
+      });
+    }
+
     const SOCIAL_THEMES = new Set(["t27", "t28", "t29", "t30"]);
 
     const THEME_COLORS = {
@@ -930,13 +981,17 @@
     const state = {
       mode: "360",
       theme: "t31",
-      font: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+      fontId: "f003",
       name: "", role: "", company: "", subtitle: "", tagline: "",
       phone: "", email: "", website: "", location: "",
       logoDataUrl: "", qrDataUrl: "",
       creativeFrontUrl: "", creativeBackUrl: "",
       creativeWidth: 420, creativeHeight: 244
     };
+
+    function getActiveFont() {
+      return FONTS_100.find((f) => f.id === state.fontId) || FONTS_100[0];
+    }
 
     const tab360 = document.getElementById("tab-360");
     const tabNormal = document.getElementById("tab-normal");
@@ -982,6 +1037,15 @@
       gridEl.appendChild(b);
     });
 
+    FONTS_100.forEach((f) => {
+      const opt = document.createElement("option");
+      opt.value = f.id;
+      opt.textContent = f.name;
+      opt.style.fontFamily = f.family;
+      fontSel.appendChild(opt);
+    });
+    fontSel.value = state.fontId;
+
     function syncChips() {
       document.querySelectorAll(".design-chip").forEach((b) => {
         b.classList.toggle("active", b.dataset.theme === state.theme);
@@ -989,8 +1053,8 @@
     }
 
     fontSel.addEventListener("change", () => {
-      state.font = fontSel.value;
-      document.documentElement.style.setProperty("--card-font", state.font);
+      state.fontId = fontSel.value || "f001";
+      render();
     });
 
     const inputs = {
@@ -1054,17 +1118,10 @@
       document.querySelectorAll(rowCls).forEach((rw) => { rw.classList.toggle("hidden-field", !val); });
     }
 
-    function updateCreativeCardSize(img) {
+    function applyExactPhotoDimensions(img) {
       if (!img || !img.naturalWidth || !img.naturalHeight) return;
-      const maxW = Math.min(480, Math.max(240, (document.querySelector(".stage-creative").clientWidth || 520) - 48));
-      const maxH = 380;
-      const ratio = img.naturalWidth / img.naturalHeight;
-      let w = maxW;
-      let h = Math.round(w / ratio);
-      if (h > maxH) {
-        h = maxH;
-        w = Math.round(h * ratio);
-      }
+      const w = img.naturalWidth;
+      const h = img.naturalHeight;
       state.creativeWidth = w;
       state.creativeHeight = h;
       const sceneC = document.getElementById("scene-creative");
@@ -1072,6 +1129,8 @@
         sceneC.style.width = w + "px";
         sceneC.style.height = h + "px";
       }
+      img.style.width = w + "px";
+      img.style.height = h + "px";
     }
 
     function renderCreativePhotos() {
@@ -1079,28 +1138,48 @@
       const bImg = document.getElementById("img-creative-back");
 
       if (state.creativeFrontUrl) {
-        fImg.onload = () => updateCreativeCardSize(fImg);
+        fImg.onload = () => applyExactPhotoDimensions(fImg);
         fImg.src = state.creativeFrontUrl;
         fImg.classList.add("has-photo");
       } else {
         fImg.removeAttribute("src");
         fImg.classList.remove("has-photo");
+        fImg.style.width = "";
+        fImg.style.height = "";
       }
 
       if (state.creativeBackUrl) {
         bImg.onload = () => {
-          if (!state.creativeFrontUrl) updateCreativeCardSize(bImg);
+          if (!state.creativeFrontUrl) applyExactPhotoDimensions(bImg);
+          else {
+            bImg.style.width = (state.creativeWidth || bImg.naturalWidth) + "px";
+            bImg.style.height = (state.creativeHeight || bImg.naturalHeight) + "px";
+          }
         };
         bImg.src = state.creativeBackUrl;
         bImg.classList.add("has-photo");
       } else {
         bImg.removeAttribute("src");
         bImg.classList.remove("has-photo");
+        bImg.style.width = "";
+        bImg.style.height = "";
       }
     }
 
+    function applyFontToCards() {
+      const f = getActiveFont();
+      document.documentElement.style.setProperty("--card-font", f.family);
+      document.querySelectorAll(".styled-face, .normal-front-only").forEach((el) => {
+        el.style.fontFamily = f.family;
+        el.style.fontStyle = f.style;
+        el.style.fontWeight = f.weight;
+        el.style.letterSpacing = f.spacing;
+        el.style.textTransform = f.transform;
+      });
+    }
+
     function render() {
-      document.documentElement.style.setProperty("--card-font", state.font);
+      applyFontToCards();
       document.body.classList.toggle("is-social-layout", SOCIAL_THEMES.has(state.theme));
 
       const allCls = DESIGNS.map((d) => d[0]);
@@ -1177,6 +1256,10 @@
       state.qrDataUrl = "";
       state.creativeFrontUrl = "";
       state.creativeBackUrl = "";
+      state.creativeWidth = 420;
+      state.creativeHeight = 244;
+      const sc = document.getElementById("scene-creative");
+      if (sc) { sc.style.width = "420px"; sc.style.height = "244px"; }
       syncInputs();
     });
 
@@ -1282,8 +1365,8 @@
 
     document.getElementById("btn-dl-photo").addEventListener("click", async () => {
       const frontPhoto = state.mode === "creative" && state.creativeFrontUrl ? await loadImg(state.creativeFrontUrl) : null;
-      const cw = frontPhoto ? Math.min(1200, frontPhoto.naturalWidth || 640) : 640;
-      const ch = frontPhoto ? Math.min(1200, Math.round(cw * (frontPhoto.naturalHeight / frontPhoto.naturalWidth))) : 360;
+      const cw = frontPhoto ? (frontPhoto.naturalWidth || 640) : 640;
+      const ch = frontPhoto ? (frontPhoto.naturalHeight || 360) : 360;
 
       const canvas = document.createElement("canvas");
       canvas.width = cw;
@@ -1301,6 +1384,7 @@
         const [c1, c2, fg, subFg] = THEME_COLORS[state.theme] || ["#ffffff", "#fce7f3", "#0f172a", "#475569"];
         const logoImg = await loadImg(state.logoDataUrl);
         const qrImg = await loadImg(state.qrDataUrl);
+        const f = getActiveFont();
 
         const g = ctx.createLinearGradient(0, 0, cw, ch);
         g.addColorStop(0, c1);
@@ -1322,19 +1406,19 @@
         let ty = 66;
         if (state.company) {
           ctx.fillStyle = fg;
-          ctx.font = "800 30px system-ui, sans-serif";
+          ctx.font = `${f.style} ${f.weight} 30px ${f.family}`;
           ctx.fillText(state.company, lx, ty);
           ty += 34;
         }
         if (state.subtitle) {
           ctx.fillStyle = subFg;
-          ctx.font = "700 16px system-ui, sans-serif";
+          ctx.font = `${f.style} 700 16px ${f.family}`;
           ctx.fillText(state.subtitle.toUpperCase(), lx, ty);
           ty += 28;
         }
         if (state.tagline) {
           ctx.fillStyle = subFg;
-          ctx.font = "italic 18px system-ui, sans-serif";
+          ctx.font = `italic 18px ${f.family}`;
           ctx.fillText(state.tagline, lx, ty);
         }
 
@@ -1342,13 +1426,13 @@
         let ryText = 66;
         if (state.name) {
           ctx.fillStyle = fg;
-          ctx.font = "700 25px system-ui, sans-serif";
+          ctx.font = `${f.style} 700 25px ${f.family}`;
           ctx.fillText(state.name, cw - 34, ryText);
           ryText += 30;
         }
         if (state.role) {
           ctx.fillStyle = subFg;
-          ctx.font = "600 18px system-ui, sans-serif";
+          ctx.font = `${f.style} 600 18px ${f.family}`;
           ctx.fillText(state.role, cw - 34, ryText);
         }
         if (qrImg) {
@@ -1374,6 +1458,7 @@
     });
 
     document.getElementById("btn-dl-360").addEventListener("click", () => {
+      const f = getActiveFont();
       const exportState = {
         ...state,
         mode: state.mode === "creative" ? "creative" : "360"
@@ -1390,17 +1475,17 @@
 <title>${(state.company || state.name || "360 Card").replace(/</g, "&lt;")}</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:${state.font};background:radial-gradient(circle at top,#1e293b,#090d16);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;user-select:none;touch-action:none}
-.scene{width:${state.creativeWidth || 420}px;max-width:95vw;height:${state.creativeHeight || 248}px;perspective:1400px;cursor:grab}
+body{font-family:${f.family};background:radial-gradient(circle at top,#1e293b,#090d16);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;user-select:none;touch-action:none;overflow:auto}
+.scene{width:${state.creativeWidth || 420}px;height:${state.creativeHeight || 248}px;perspective:1400px;cursor:grab;flex-shrink:0}
 .card{width:100%;height:100%;position:relative;transform-style:preserve-3d}
 .slab{position:absolute;inset:0;border-radius:16px;background:linear-gradient(135deg,#cbd5e1,#64748b,#334155);pointer-events:none}
 .face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 24px 48px rgba(0,0,0,.55)}
-.face.styled{padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;text-shadow:0 2px 6px rgba(0,0,0,.28)}
-.face.photo{background:#0f172a;display:flex;align-items:center;justify-content:center}
-.face.photo img{width:100%;height:100%;object-fit:cover;display:none}
+.face.styled{padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;text-shadow:0 2px 6px rgba(0,0,0,.28);font-style:${f.style};font-weight:${f.weight};letter-spacing:${f.spacing};text-transform:${f.transform}}
+.face.photo{background:#0f172a;display:block}
+.face.photo img{width:100%;height:100%;display:none}
 .face.photo img.show{display:block}
-.front{transform:translateZ(6px)}
-.back{transform:rotateY(180deg) translateZ(6px)}
+.front{transform:translateZ(7px)}
+.back{transform:rotateY(180deg) translateZ(7px)}
 .inner{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .left{display:flex;align-items:center;gap:12px}
 .logo{width:46px;height:46px;border-radius:11px;object-fit:cover;display:none}
@@ -1435,9 +1520,10 @@ button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255
 </head>
 <body>
 <div class="scene" id="sc"><div class="card" id="cd">
-  <div class="slab" style="transform:translateZ(3px)"></div>
-  <div class="slab" style="transform:translateZ(0px)"></div>
-  <div class="slab" style="transform:translateZ(-3px)"></div>
+  <div class="slab" style="transform:translateZ(4px)"></div>
+  <div class="slab" style="transform:translateZ(1px)"></div>
+  <div class="slab" style="transform:translateZ(-2px)"></div>
+  <div class="slab" style="transform:translateZ(-5px)"></div>
   <div class="face front" id="f1">
     <div class="inner"><div class="left"><img class="logo" id="lg" alt="" /><div><div class="bname" id="co"></div><div class="bsub" id="su"></div><div class="btag" id="tg"></div></div></div><div class="right"><div class="pname" id="nm"></div><div class="prole" id="rl"></div><div class="qr" id="qrb"><img id="qri" alt="" /><span>SCAN</span></div></div></div>
     <img id="pf" alt="" />
@@ -1497,7 +1583,7 @@ sc.addEventListener("pointerup",()=>drag=false);
     document.getElementById("btn-copy-url").addEventListener("click", async () => {
       const shareObj = {
         mode: state.mode === "creative" ? "creative" : "360",
-        theme: state.theme, font: state.font, name: state.name, role: state.role, company: state.company,
+        theme: state.theme, fontId: state.fontId, name: state.name, role: state.role, company: state.company,
         subtitle: state.subtitle, tagline: state.tagline, phone: state.phone,
         email: state.email, website: state.website, location: state.location
       };
@@ -1517,7 +1603,7 @@ sc.addEventListener("pointerup",()=>drag=false);
         const parsed = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(6)))));
         Object.assign(state, parsed);
         themeSel.value = state.theme || "t31";
-        if (state.font) fontSel.value = state.font;
+        if (state.fontId) fontSel.value = state.fontId;
         syncChips();
         document.body.classList.add("viewer-only");
         setMode(state.mode === "creative" ? "creative" : "360");
