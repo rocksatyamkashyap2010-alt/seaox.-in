@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Visiting Card Studio (Front + Back)</title>
+  <title>360° Visiting Card Studio (Front + Back)</title>
   <style>
     :root {
-      --bg: #f1f5f9;
-      --card-bg: #ffffff;
+      --bg: #eef2f6;
+      --panel: #ffffff;
+      --surface: #f8fafc;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
@@ -22,344 +23,420 @@
       padding: 16px;
       line-height: 1.45;
     }
-    .container {
-      max-width: 980px;
+    .layout {
+      max-width: 1080px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: 1fr;
       gap: 20px;
     }
-    @media (min-width: 860px) {
-      .container { grid-template-columns: 380px 1fr; align-items: start; }
+    @media (min-width: 900px) {
+      .layout { grid-template-columns: 380px 1fr; align-items: start; }
     }
-    .panel {
-      background: var(--card-bg);
+    body.viewer-only .editor-panel { display: none; }
+    body.viewer-only .layout { max-width: 680px; grid-template-columns: 1fr; }
+
+    .card-panel {
+      background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 18px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
     }
-    h1 { font-size: 20px; margin-bottom: 6px; }
-    .sub-desc { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
-    .form-group { margin-bottom: 12px; }
+    h1 { font-size: 20px; margin-bottom: 4px; }
+    .sub { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+
+    .field { margin-bottom: 11px; }
     label {
       display: block;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
+      text-transform: uppercase;
       letter-spacing: 0.04em;
       color: #334155;
       margin-bottom: 4px;
-      text-transform: uppercase;
     }
-    input[type="text"], input[type="email"], input[type="tel"], input[type="url"] {
+    input[type="text"], input[type="email"], input[type="tel"], select {
       width: 100%;
       padding: 9px 12px;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
       font-size: 14px;
       color: var(--text);
+      background: #fff;
       outline: none;
     }
-    input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+    input.is-sample {
+      color: #64748b;
+      font-style: italic;
+    }
+    input:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
     .hint { font-size: 11px; color: var(--muted); margin-top: 3px; }
-    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
     button {
       border: none;
       border-radius: 10px;
-      padding: 9px 14px;
+      padding: 10px 14px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
     }
+    button:active { transform: scale(0.98); }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-dark); }
-    .btn-secondary { background: #e2e8f0; color: #0f172a; }
-    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-emerald { background: #059669; color: #fff; }
+    .btn-emerald:hover { background: #047857; }
+    .btn-light { background: #e2e8f0; color: #0f172a; }
+    .btn-light:hover { background: #cbd5e1; }
 
-    .edition-box { margin-bottom: 18px; }
-    .edition-head {
+    /* 3D 360 Stage */
+    .stage-wrap {
+      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%);
+      border-radius: 18px;
+      padding: 24px 16px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      user-select: none;
+      touch-action: none;
+    }
+    .stage-top {
+      width: 100%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
-    }
-    .edition-title { font-size: 14px; font-weight: 700; }
-    .select-pill {
+      gap: 8px;
+      flex-wrap: wrap;
       font-size: 12px;
-      font-weight: 600;
+      color: #cbd5e1;
+    }
+    .angle-pill {
+      background: rgba(255,255,255,0.12);
       padding: 4px 10px;
       border-radius: 999px;
-      background: #eff6ff;
-      color: var(--accent-dark);
-      border: 1px solid #bfdbfe;
+      font-weight: 600;
+      color: #fff;
     }
-    .cards-stack { display: grid; gap: 12px; }
-    .vc-card {
-      border-radius: 14px;
-      padding: 18px 20px;
-      min-height: 158px;
+    .scene {
+      width: 100%;
+      max-width: 420px;
+      height: 240px;
+      perspective: 1200px;
+      cursor: grab;
+    }
+    .scene:active { cursor: grabbing; }
+    .card-3d {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.08s linear;
+    }
+    .card-3d.smooth {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      padding: 20px 22px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 14px;
-      cursor: pointer;
-      border: 2px solid transparent;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
     }
-    .vc-card.selected { border-color: var(--accent); transform: translateY(-1px); }
+    .card-back {
+      transform: rotateY(180deg);
+    }
 
-    .theme-pink {
-      background: linear-gradient(125deg, #4a0e2e 0%, #701a47 55%, #3b0724 100%);
+    /* Themes */
+    .theme-pink .card-face {
+      background: linear-gradient(135deg, #4a0e2e 0%, #7c1d52 55%, #32061e 100%);
       color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.16);
     }
-    .theme-green {
-      background: linear-gradient(125deg, #092616 0%, #144529 55%, #061a0f 100%);
+    .theme-green .card-face {
+      background: linear-gradient(135deg, #072615 0%, #134e2e 55%, #04170d 100%);
       color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.16);
     }
-    .theme-white {
-      background: #ffffff;
+    .theme-royal .card-face {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 60%, #0b1120 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .theme-white .card-face {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
       color: #0f172a;
-      border-color: #cbd5e1;
+      border: 1px solid #cbd5e1;
     }
 
-    .brand-left { display: flex; align-items: center; gap: 12px; }
-    .custom-logo-img {
-      width: 48px;
-      height: 48px;
+    .brand-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .logo-img {
+      width: 52px;
+      height: 52px;
       border-radius: 12px;
       object-fit: cover;
       background: rgba(255,255,255,0.14);
       display: none;
+      flex-shrink: 0;
     }
-    .custom-logo-img.visible { display: block; }
-    .brand-name { font-size: 18px; font-weight: 800; }
-    .brand-sub { font-size: 11px; letter-spacing: 0.08em; opacity: 0.85; text-transform: uppercase; margin-top: 2px; }
+    .logo-img.visible { display: block; }
+    .brand-name { font-size: 19px; font-weight: 800; line-height: 1.2; word-break: break-word; }
+    .brand-sub { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; margin-top: 3px; }
     .brand-tag { font-size: 12px; font-style: italic; opacity: 0.9; margin-top: 4px; }
 
-    .right-col { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-    .person-name { font-size: 15px; font-weight: 700; }
+    .right-col {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .person-name { font-size: 15.5px; font-weight: 700; }
     .person-role { font-size: 12px; opacity: 0.85; }
-    .qr-box {
+    .qr-pill {
+      margin-top: 4px;
       background: #ffffff;
       color: #0f172a;
       border-radius: 10px;
-      padding: 6px 8px;
+      padding: 5px 8px;
       display: none;
       align-items: center;
       gap: 6px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
     }
-    .qr-box.visible { display: inline-flex; }
-    .qr-box img { width: 34px; height: 34px; object-fit: contain; }
+    .qr-pill.visible { display: inline-flex; }
+    .qr-pill img { width: 34px; height: 34px; object-fit: contain; }
 
-    .back-grid { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .contact-lines { display: flex; flex-direction: column; gap: 5px; font-size: 13px; }
-    .contact-row { display: flex; align-items: center; gap: 8px; }
-    .contact-row.hidden-field { display: none; }
-    .back-company { font-size: 13px; font-weight: 700; opacity: 0.9; align-self: flex-start; }
+    .back-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .contact-list { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+    .c-row { display: flex; align-items: center; gap: 8px; word-break: break-word; }
+    .c-row.hidden-field { display: none; }
+    .back-title { font-size: 13px; font-weight: 800; opacity: 0.9; align-self: flex-start; text-align: right; }
+
+    .stage-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .stage-controls button {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 7px 12px;
+      font-size: 12px;
+    }
+    .stage-controls button:hover { background: rgba(255,255,255,0.24); }
+    .stage-controls button.active { background: var(--accent); border-color: var(--accent); }
+
+    .share-box {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12.5px;
+    }
+    .share-box strong { display: block; margin-bottom: 4px; }
+    .status-msg { margin-top: 8px; font-size: 12px; color: #047857; font-weight: 600; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="panel">
-      <h1>Visiting Card Studio</h1>
-      <p class="sub-desc">Jo field khali chhodenge ya "none" likhenge, woh card par nahi dikhega. Type karte hi purana sample text hat jayega.</p>
+  <div class="layout">
+    <!-- Left Form Panel -->
+    <div class="card-panel editor-panel">
+      <h1>360° Visiting Card Studio</h1>
+      <p class="sub">Kisi bhi box par tap/click karte hi pre-filled sample detail type karne se pehle hi hat jayegi. Optional fields khali chhod sakte hain.</p>
 
-      <div class="form-group">
+      <div class="field">
+        <label for="inp-theme">Card Color Theme</label>
+        <select id="inp-theme">
+          <option value="theme-pink">Vibrant Pink Edition</option>
+          <option value="theme-green">Deep Green Edition</option>
+          <option value="theme-royal">Royal Blue Edition</option>
+          <option value="theme-white">Clean White Edition</option>
+        </select>
+      </div>
+
+      <div class="field">
         <label for="inp-name">Name</label>
-        <input type="text" id="inp-name" data-sample="Golu Kashyap" value="Golu Kashyap" placeholder="Apna naam likhein" />
+        <input type="text" id="inp-name" value="Rahul Sharma" placeholder="Apna naam likhein" />
       </div>
 
-      <div class="form-group">
+      <div class="field">
         <label for="inp-role">Designation (Optional)</label>
-        <input type="text" id="inp-role" data-sample="Owner" value="Owner" placeholder="Jaise: Owner, Manager (optional)" />
+        <input type="text" id="inp-role" value="Proprietor" placeholder="Jaise: Owner, Manager (optional)" />
       </div>
 
-      <div class="form-group">
-        <label for="inp-company">Brand / Company</label>
-        <input type="text" id="inp-company" data-sample="Master Enterprise" value="Master Enterprise" placeholder="Business / Company ka naam" />
+      <div class="field">
+        <label for="inp-company">Business / Company Name</label>
+        <input type="text" id="inp-company" value="Shree Traders" placeholder="Dukan ya company ka naam" />
       </div>
 
-      <div class="form-group">
+      <div class="field">
         <label for="inp-subtitle">Subtitle (Optional)</label>
-        <input type="text" id="inp-subtitle" data-sample="" value="" placeholder="Optional subtitle (khali chhod sakte hain)" />
+        <input type="text" id="inp-subtitle" value="WHOLESALE & RETAIL" placeholder="Optional subtitle (khali chhod sakte hain)" />
       </div>
 
-      <div class="form-group">
+      <div class="field">
         <label for="inp-tagline">Tagline (Optional)</label>
-        <input type="text" id="inp-tagline" data-sample="" value="" placeholder="Optional tagline (khali chhod sakte hain)" />
+        <input type="text" id="inp-tagline" value="Quality & Trust" placeholder="Optional tagline (khali chhod sakte hain)" />
       </div>
 
-      <div class="form-group">
+      <div class="field">
         <label for="inp-phone">Phone / WhatsApp (Optional)</label>
-        <input type="tel" id="inp-phone" data-sample="9012702064" value="9012702064" placeholder="Phone number (optional)" />
+        <input type="tel" id="inp-phone" value="+91 9876543210" placeholder="Mobile number (optional)" />
       </div>
 
-      <div class="form-group">
+      <div class="field">
         <label for="inp-email">Email (Optional)</label>
-        <input type="email" id="inp-email" data-sample="" value="" placeholder="Email (optional — na ho toh khali ya none chhod dein)" />
-        <div class="hint">Agar email na ho toh blank ya "none" likhein — card par nahi dikhega.</div>
+        <input type="email" id="inp-email" value="info@example.com" placeholder="Email (optional — khali ya none chhod dein)" />
       </div>
 
-      <div class="form-group">
+      <div class="field">
         <label for="inp-website">Website (Optional)</label>
-        <input type="text" id="inp-website" data-sample="" value="" placeholder="Website (optional — na ho toh khali ya none chhod dein)" />
-        <div class="hint">Agar website na ho toh blank ya "none" likhein — card par nahi dikhega.</div>
+        <input type="text" id="inp-website" value="www.example.com" placeholder="Website (optional — khali ya none chhod dein)" />
       </div>
 
-      <div class="form-group">
-        <label for="inp-location">Location (Optional)</label>
-        <input type="text" id="inp-location" data-sample="Amethi, UP" value="Amethi, UP" placeholder="City / Address (optional)" />
+      <div class="field">
+        <label for="inp-location">Location / Address (Optional)</label>
+        <input type="text" id="inp-location" value="Lucknow, UP" placeholder="Address / City (optional)" />
       </div>
 
-      <div class="form-group">
+      <div class="field">
         <label for="inp-logo">Apna Logo Upload Karein (Optional)</label>
         <input type="file" id="inp-logo" accept="image/*" />
-        <div class="hint">Koi default brand logo nahi lagaya gaya hai; apna logo upload karna chahein toh karein.</div>
       </div>
 
-      <div class="form-group">
-        <label for="inp-qr">QR Code Image Upload Karein (Optional)</label>
+      <div class="field">
+        <label for="inp-qr">QR Code Upload Karein (Optional)</label>
         <input type="file" id="inp-qr" accept="image/*" />
       </div>
 
-      <div class="btn-row">
-        <button type="button" class="btn-secondary" id="btn-clear-all">Sab Khali Karein</button>
+      <div class="btn-group">
+        <button type="button" class="btn-light" id="btn-reset-form">Sab Clear Karein</button>
       </div>
     </div>
 
-    <div>
-      <div class="panel edition-box">
-        <div class="edition-head">
-          <span class="edition-title">Vibrant Pink Edition</span>
-          <span class="select-pill">Tap to Select</span>
+    <!-- Right 360 Preview & Share/Download Panel -->
+    <div class="card-panel">
+      <div class="stage-wrap theme-pink" id="stage-wrap">
+        <div class="stage-top">
+          <span>👆 Ungli ya Mouse se card ko 360° ghumayein</span>
+          <span class="angle-pill" id="angle-readout">0° (Front)</span>
         </div>
-        <div class="cards-stack">
-          <div class="vc-card theme-pink selected" data-theme="pink">
-            <div class="brand-left">
-              <img class="custom-logo-img" alt="Logo" />
-              <div>
-                <div class="brand-name out-company"></div>
-                <div class="brand-sub out-subtitle"></div>
-                <div class="brand-tag out-tagline"></div>
-              </div>
-            </div>
-            <div class="right-col">
-              <div class="person-name out-name"></div>
-              <div class="person-role out-role"></div>
-              <div class="qr-box">
-                <img alt="QR" />
-                <span>SCAN</span>
-              </div>
-            </div>
-          </div>
 
-          <div class="vc-card theme-pink" data-theme="pink-back">
-            <div class="back-grid">
-              <div class="contact-lines">
-                <div class="contact-row row-phone">📞 <span class="out-phone"></span></div>
-                <div class="contact-row row-email">✉️ <span class="out-email"></span></div>
-                <div class="contact-row row-website">🌐 <span class="out-website"></span></div>
-                <div class="contact-row row-location">📍 <span class="out-location"></span></div>
+        <div class="scene" id="scene">
+          <div class="card-3d" id="card-3d">
+            <!-- FRONT SIDE -->
+            <div class="card-face card-front">
+              <div class="brand-left">
+                <img class="logo-img" id="out-logo" alt="Logo" />
+                <div>
+                  <div class="brand-name" id="out-company">Shree Traders</div>
+                  <div class="brand-sub" id="out-subtitle"></div>
+                  <div class="brand-tag" id="out-tagline"></div>
+                </div>
               </div>
-              <div class="back-company out-company"></div>
+              <div class="right-col">
+                <div class="person-name" id="out-name">Rahul Sharma</div>
+                <div class="person-role" id="out-role"></div>
+                <div class="qr-pill" id="out-qr-box">
+                  <img id="out-qr" alt="QR" />
+                  <span>SCAN</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- BACK SIDE -->
+            <div class="card-face card-back">
+              <div class="back-wrap">
+                <div class="contact-list">
+                  <div class="c-row" id="row-phone">📞 <span id="out-phone"></span></div>
+                  <div class="c-row" id="row-email">✉️ <span id="out-email"></span></div>
+                  <div class="c-row" id="row-website">🌐 <span id="out-website"></span></div>
+                  <div class="c-row" id="row-location">📍 <span id="out-location"></span></div>
+                </div>
+                <div class="back-title" id="out-company-back">Shree Traders</div>
+              </div>
             </div>
           </div>
+        </div>
+
+        <div class="stage-controls">
+          <button type="button" id="btn-front">Front (0°)</button>
+          <button type="button" id="btn-back">Back (180°)</button>
+          <button type="button" id="btn-spin">Auto 360° Spin: OFF</button>
+          <button type="button" id="btn-reset-angle">Reset Angle</button>
         </div>
       </div>
 
-      <div class="panel edition-box">
-        <div class="edition-head">
-          <span class="edition-title">Deep Green Edition</span>
-          <span class="select-pill">Tap to Select</span>
+      <div class="share-box editor-panel">
+        <strong>Kisi Ko Bhejne Par Bhi 360° Ghoome — 2 Tarike:</strong>
+        <div class="btn-group">
+          <button type="button" class="btn-emerald" id="btn-download-360">⬇ Download 360° Interactive Card (.html)</button>
+          <button type="button" class="btn-primary" id="btn-copy-link">🔗 Copy 360° Share Link</button>
         </div>
-        <div class="cards-stack">
-          <div class="vc-card theme-green" data-theme="green">
-            <div class="brand-left">
-              <img class="custom-logo-img" alt="Logo" />
-              <div>
-                <div class="brand-name out-company"></div>
-                <div class="brand-sub out-subtitle"></div>
-                <div class="brand-tag out-tagline"></div>
-              </div>
-            </div>
-            <div class="right-col">
-              <div class="person-name out-name"></div>
-              <div class="person-role out-role"></div>
-              <div class="qr-box">
-                <img alt="QR" />
-                <span>SCAN</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="vc-card theme-green" data-theme="green-back">
-            <div class="back-grid">
-              <div class="contact-lines">
-                <div class="contact-row row-phone">📞 <span class="out-phone"></span></div>
-                <div class="contact-row row-email">✉️ <span class="out-email"></span></div>
-                <div class="contact-row row-website">🌐 <span class="out-website"></span></div>
-                <div class="contact-row row-location">📍 <span class="out-location"></span></div>
-              </div>
-              <div class="back-company out-company"></div>
-            </div>
-          </div>
+        <div class="hint" style="margin-top:6px;">
+          • <b>360° Interactive Card (.html):</b> Is file ko WhatsApp/Telegram par bhej dein—jiske paas jayegi woh open karke ungli se 360° ghuma sakega (logo aur QR ke saath).<br/>
+          • <b>Copy 360° Share Link:</b> Link kholte hi card seedha 360° mode mein khulega.
         </div>
-      </div>
-
-      <div class="panel edition-box">
-        <div class="edition-head">
-          <span class="edition-title">Clean White Edition</span>
-          <span class="select-pill">Tap to Select</span>
-        </div>
-        <div class="cards-stack">
-          <div class="vc-card theme-white" data-theme="white">
-            <div class="brand-left">
-              <img class="custom-logo-img" alt="Logo" />
-              <div>
-                <div class="brand-name out-company"></div>
-                <div class="brand-sub out-subtitle"></div>
-                <div class="brand-tag out-tagline"></div>
-              </div>
-            </div>
-            <div class="right-col">
-              <div class="person-name out-name"></div>
-              <div class="person-role out-role"></div>
-              <div class="qr-box">
-                <img alt="QR" />
-                <span>SCAN</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="vc-card theme-white" data-theme="white-back">
-            <div class="back-grid">
-              <div class="contact-lines">
-                <div class="contact-row row-phone">📞 <span class="out-phone"></span></div>
-                <div class="contact-row row-email">✉️ <span class="out-email"></span></div>
-                <div class="contact-row row-website">🌐 <span class="out-website"></span></div>
-                <div class="contact-row row-location">📍 <span class="out-location"></span></div>
-              </div>
-              <div class="back-company out-company"></div>
-            </div>
-          </div>
-        </div>
+        <div class="status-msg" id="status-msg"></div>
       </div>
     </div>
   </div>
 
   <script>
-    // Treat empty string or words like "none", "n/a", "na", "nil", "-" as intentionally omitted
-    function cleanOptionalValue(val) {
-      const trimmed = (val || "").trim();
-      if (!trimmed) return "";
-      const lower = trimmed.toLowerCase();
-      if (["none", "n/a", "na", "nil", "null", "-"].includes(lower)) return "";
-      return trimmed;
+    function cleanOptional(val) {
+      const s = (val || "").trim();
+      if (!s) return "";
+      if (["none", "n/a", "na", "nil", "null", "-"].includes(s.toLowerCase())) return "";
+      return s;
     }
 
-    const fields = {
+    const state = {
+      theme: "theme-pink",
+      name: "",
+      role: "",
+      company: "",
+      subtitle: "",
+      tagline: "",
+      phone: "",
+      email: "",
+      website: "",
+      location: "",
+      logoDataUrl: "",
+      qrDataUrl: ""
+    };
+
+    const inputs = {
+      theme: document.getElementById("inp-theme"),
       name: document.getElementById("inp-name"),
       role: document.getElementById("inp-role"),
       company: document.getElementById("inp-company"),
@@ -371,126 +448,383 @@
       location: document.getElementById("inp-location"),
     };
 
-    // As soon as user starts typing into a prefilled sample field, clear the leftover sample text cleanly
-    Object.values(fields).forEach((input) => {
-      input.dataset.pristine = "true";
-      input.addEventListener("keydown", (e) => {
-        if (
-          input.dataset.pristine === "true" &&
-          !e.ctrlKey && !e.metaKey && !e.altKey &&
-          e.key.length === 1
-        ) {
-          input.value = "";
-          input.dataset.pristine = "false";
-        }
-      });
-      input.addEventListener("input", () => {
-        input.dataset.pristine = "false";
-        renderCards();
-      });
+    function clearSampleBeforeTyping(el) {
+      if (el.dataset.sampleCleared === "true") return;
+      el.value = "";
+      el.dataset.sampleCleared = "true";
+      el.classList.remove("is-sample");
+      syncStateFromInputs();
+    }
+
+    // Automatically wipe pre-filled sample details BEFORE the user starts typing (on focus/tap/pointerdown)
+    Object.values(inputs).forEach((el) => {
+      if (el.tagName !== "INPUT") return;
+      el.dataset.sampleCleared = "false";
+      el.classList.add("is-sample");
+
+      el.addEventListener("pointerdown", () => clearSampleBeforeTyping(el));
+      el.addEventListener("focus", () => clearSampleBeforeTyping(el));
+      el.addEventListener("keydown", () => clearSampleBeforeTyping(el));
     });
 
-    function setTextAll(selector, text) {
-      document.querySelectorAll(selector).forEach((el) => {
-        el.textContent = text;
-        el.style.display = text ? "" : "none";
-      });
+    function syncStateFromInputs() {
+      state.theme = inputs.theme.value || "theme-pink";
+      state.name = cleanOptional(inputs.name.value);
+      state.role = cleanOptional(inputs.role.value);
+      state.company = cleanOptional(inputs.company.value);
+      state.subtitle = cleanOptional(inputs.subtitle.value);
+      state.tagline = cleanOptional(inputs.tagline.value);
+      state.phone = cleanOptional(inputs.phone.value);
+      state.email = cleanOptional(inputs.email.value);
+      state.website = cleanOptional(inputs.website.value);
+      state.location = cleanOptional(inputs.location.value);
+      renderCard();
     }
 
-    function setRowVisibility(rowSelector, spanSelector, rawVal) {
-      const cleaned = cleanOptionalValue(rawVal);
-      document.querySelectorAll(spanSelector).forEach((el) => {
-        el.textContent = cleaned;
-      });
-      document.querySelectorAll(rowSelector).forEach((row) => {
-        if (cleaned) {
-          row.classList.remove("hidden-field");
-        } else {
-          row.classList.add("hidden-field");
-        }
-      });
+    function setElText(id, val, fallback = "") {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const finalVal = val || fallback;
+      el.textContent = finalVal;
+      el.style.display = finalVal ? "" : "none";
     }
 
-    function renderCards() {
-      const company = cleanOptionalValue(fields.company.value);
-      const name = cleanOptionalValue(fields.name.value);
-      const role = cleanOptionalValue(fields.role.value);
-      const subtitle = cleanOptionalValue(fields.subtitle.value);
-      const tagline = cleanOptionalValue(fields.tagline.value);
-
-      setTextAll(".out-company", company);
-      setTextAll(".out-name", name);
-      setTextAll(".out-role", role);
-      setTextAll(".out-subtitle", subtitle);
-      setTextAll(".out-tagline", tagline);
-
-      setRowVisibility(".row-phone", ".out-phone", fields.phone.value);
-      setRowVisibility(".row-email", ".out-email", fields.email.value);
-      setRowVisibility(".row-website", ".out-website", fields.website.value);
-      setRowVisibility(".row-location", ".out-location", fields.location.value);
+    function setContactRow(rowId, spanId, val) {
+      const row = document.getElementById(rowId);
+      const span = document.getElementById(spanId);
+      if (!row || !span) return;
+      span.textContent = val;
+      if (val) {
+        row.classList.remove("hidden-field");
+      } else {
+        row.classList.add("hidden-field");
+      }
     }
+
+    function renderCard() {
+      const stageWrap = document.getElementById("stage-wrap");
+      stageWrap.className = `stage-wrap ${state.theme}`;
+
+      setElText("out-company", state.company, "");
+      setElText("out-company-back", state.company, "");
+      setElText("out-name", state.name, "");
+      setElText("out-role", state.role, "");
+      setElText("out-subtitle", state.subtitle, "");
+      setElText("out-tagline", state.tagline, "");
+
+      setContactRow("row-phone", "out-phone", state.phone);
+      setContactRow("row-email", "out-email", state.email);
+      setContactRow("row-website", "out-website", state.website);
+      setContactRow("row-location", "out-location", state.location);
+
+      const logoImg = document.getElementById("out-logo");
+      if (state.logoDataUrl) {
+        logoImg.src = state.logoDataUrl;
+        logoImg.classList.add("visible");
+      } else {
+        logoImg.removeAttribute("src");
+        logoImg.classList.remove("visible");
+      }
+
+      const qrBox = document.getElementById("out-qr-box");
+      const qrImg = document.getElementById("out-qr");
+      if (state.qrDataUrl) {
+        qrImg.src = state.qrDataUrl;
+        qrBox.classList.add("visible");
+      } else {
+        qrImg.removeAttribute("src");
+        qrBox.classList.remove("visible");
+      }
+    }
+
+    Object.values(inputs).forEach((el) => {
+      el.addEventListener("input", syncStateFromInputs);
+      el.addEventListener("change", syncStateFromInputs);
+    });
 
     document.getElementById("inp-logo").addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
-      const imgs = document.querySelectorAll(".custom-logo-img");
-      if (!file) {
-        imgs.forEach((img) => {
-          img.removeAttribute("src");
-          img.classList.remove("visible");
-        });
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        imgs.forEach((img) => {
-          img.src = ev.target.result;
-          img.classList.add("visible");
-        });
-      };
-      reader.readAsDataURL(file);
+      if (!file) { state.logoDataUrl = ""; renderCard(); return; }
+      const r = new FileReader();
+      r.onload = (ev) => { state.logoDataUrl = ev.target.result; renderCard(); };
+      r.readAsDataURL(file);
     });
 
     document.getElementById("inp-qr").addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
-      const boxes = document.querySelectorAll(".qr-box");
-      if (!file) {
-        boxes.forEach((box) => box.classList.remove("visible"));
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        boxes.forEach((box) => {
-          const img = box.querySelector("img");
-          if (img) img.src = ev.target.result;
-          box.classList.add("visible");
-        });
-      };
-      reader.readAsDataURL(file);
+      if (!file) { state.qrDataUrl = ""; renderCard(); return; }
+      const r = new FileReader();
+      r.onload = (ev) => { state.qrDataUrl = ev.target.result; renderCard(); };
+      r.readAsDataURL(file);
     });
 
-    document.getElementById("btn-clear-all").addEventListener("click", () => {
-      Object.values(fields).forEach((input) => {
-        input.value = "";
-        input.dataset.pristine = "false";
+    document.getElementById("btn-reset-form").addEventListener("click", () => {
+      Object.values(inputs).forEach((el) => {
+        if (el.tagName === "SELECT") {
+          el.value = "theme-pink";
+        } else {
+          el.value = "";
+          el.dataset.sampleCleared = "true";
+          el.classList.remove("is-sample");
+        }
       });
       document.getElementById("inp-logo").value = "";
       document.getElementById("inp-qr").value = "";
-      document.querySelectorAll(".custom-logo-img").forEach((img) => {
-        img.removeAttribute("src");
-        img.classList.remove("visible");
-      });
-      document.querySelectorAll(".qr-box").forEach((box) => box.classList.remove("visible"));
-      renderCards();
+      state.logoDataUrl = "";
+      state.qrDataUrl = "";
+      syncStateFromInputs();
     });
 
-    document.querySelectorAll(".vc-card").forEach((card) => {
-      card.addEventListener("click", () => {
-        document.querySelectorAll(".vc-card").forEach((c) => c.classList.remove("selected"));
-        card.classList.add("selected");
-      });
+    // 360-degree 3D rotation controller
+    let rotY = 0;
+    let rotX = 0;
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+    let autoSpin = false;
+    let spinRaf = null;
+
+    const sceneEl = document.getElementById("scene");
+    const card3dEl = document.getElementById("card-3d");
+    const angleReadout = document.getElementById("angle-readout");
+    const btnSpin = document.getElementById("btn-spin");
+
+    function updateTransform(smooth = false) {
+      if (smooth) card3dEl.classList.add("smooth");
+      else card3dEl.classList.remove("smooth");
+
+      card3dEl.style.transform = `rotateX(${rotX.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg)`;
+      const norm = ((Math.round(rotY) % 360) + 360) % 360;
+      const side = (norm > 90 && norm < 270) ? "Back" : "Front";
+      angleReadout.textContent = `${norm}° (${side})`;
+    }
+
+    function stopAutoSpin() {
+      autoSpin = false;
+      btnSpin.classList.remove("active");
+      btnSpin.textContent = "Auto 360° Spin: OFF";
+      if (spinRaf) cancelAnimationFrame(spinRaf);
+    }
+
+    function spinLoop() {
+      if (!autoSpin) return;
+      rotY = (rotY + 0.9) % 360;
+      updateTransform(false);
+      spinRaf = requestAnimationFrame(spinLoop);
+    }
+
+    btnSpin.addEventListener("click", () => {
+      autoSpin = !autoSpin;
+      if (autoSpin) {
+        btnSpin.classList.add("active");
+        btnSpin.textContent = "Auto 360° Spin: ON";
+        spinLoop();
+      } else {
+        stopAutoSpin();
+      }
     });
 
-    renderCards();
+    document.getElementById("btn-front").addEventListener("click", () => {
+      stopAutoSpin();
+      rotY = 0;
+      rotX = 0;
+      updateTransform(true);
+    });
+
+    document.getElementById("btn-back").addEventListener("click", () => {
+      stopAutoSpin();
+      rotY = 180;
+      rotX = 0;
+      updateTransform(true);
+    });
+
+    document.getElementById("btn-reset-angle").addEventListener("click", () => {
+      stopAutoSpin();
+      rotY = 0;
+      rotX = 0;
+      updateTransform(true);
+    });
+
+    sceneEl.addEventListener("pointerdown", (e) => {
+      stopAutoSpin();
+      isDragging = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      sceneEl.setPointerCapture(e.pointerId);
+    });
+
+    sceneEl.addEventListener("pointermove", (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      startX = e.clientX;
+      startY = e.clientY;
+      rotY += dx * 0.65;
+      rotX = Math.max(-25, Math.min(25, rotX - dy * 0.35));
+      updateTransform(false);
+    });
+
+    sceneEl.addEventListener("pointerup", () => { isDragging = false; });
+    sceneEl.addEventListener("pointercancel", () => { isDragging = false; });
+
+    document.getElementById("btn-download-360").addEventListener("click", () => {
+      const payload = JSON.stringify(state);
+      const safeTitle = (state.company || state.name || "360-visiting-card")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") || "360-visiting-card";
+
+      const standaloneHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>${(state.company || state.name || "360° Visiting Card").replace(/</g, "&lt;")}</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(circle at top,#1e293b,#090d16);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;color:#fff;user-select:none;touch-action:none}
+  .top{margin-bottom:14px;font-size:13px;color:#cbd5e1;display:flex;gap:10px;align-items:center}
+  .pill{background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px;font-weight:700;color:#fff}
+  .scene{width:100%;max-width:420px;height:240px;perspective:1200px;cursor:grab}
+  .card{width:100%;height:100%;position:relative;transform-style:preserve-3d}
+  .face{position:absolute;inset:0;border-radius:16px;padding:20px 22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;justify-content:space-between;align-items:center;gap:14px;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+  .back{transform:rotateY(180deg)}
+  .theme-pink .face{background:linear-gradient(135deg,#4a0e2e,#7c1d52 55%,#32061e);color:#fff;border:1px solid rgba(255,255,255,.16)}
+  .theme-green .face{background:linear-gradient(135deg,#072615,#134e2e 55%,#04170d);color:#fff;border:1px solid rgba(255,255,255,.16)}
+  .theme-royal .face{background:linear-gradient(135deg,#0f172a,#1d4ed8 60%,#0b1120);color:#fff;border:1px solid rgba(255,255,255,.18)}
+  .theme-white .face{background:linear-gradient(135deg,#fff,#f8fafc);color:#0f172a;border:1px solid #cbd5e1}
+  .left{display:flex;align-items:center;gap:12px}
+  .logo{width:52px;height:52px;border-radius:12px;object-fit:cover;display:none}
+  .logo.show{display:block}
+  .bname{font-size:19px;font-weight:800}
+  .bsub{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-top:3px}
+  .btag{font-size:12px;font-style:italic;opacity:.9;margin-top:4px}
+  .right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+  .pname{font-size:15.5px;font-weight:700}
+  .prole{font-size:12px;opacity:.85}
+  .qr{margin-top:4px;background:#fff;color:#0f172a;border-radius:10px;padding:5px 8px;display:none;align-items:center;gap:6px;font-size:11px;font-weight:800}
+  .qr.show{display:inline-flex}
+  .qr img{width:34px;height:34px;object-fit:contain}
+  .bwrap{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .clist{display:flex;flex-direction:column;gap:6px;font-size:13px}
+  .crow{display:flex;align-items:center;gap:8px}
+  .crow.hide{display:none}
+  .btitle{font-size:13px;font-weight:800;opacity:.9;align-self:flex-start}
+  .btns{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:8px 13px;font-size:12px;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body class="${state.theme}">
+  <div class="top"><span>👆 Drag to Rotate 360°</span><span class="pill" id="deg">0° (Front)</span></div>
+  <div class="scene" id="sc">
+    <div class="card" id="cd">
+      <div class="face">
+        <div class="left">
+          <img class="logo" id="lg" alt="Logo" />
+          <div>
+            <div class="bname" id="co"></div>
+            <div class="bsub" id="su"></div>
+            <div class="btag" id="tg"></div>
+          </div>
+        </div>
+        <div class="right">
+          <div class="pname" id="nm"></div>
+          <div class="prole" id="rl"></div>
+          <div class="qr" id="qrb"><img id="qri" alt="QR" /><span>SCAN</span></div>
+        </div>
+      </div>
+      <div class="face back">
+        <div class="bwrap">
+          <div class="clist">
+            <div class="crow" id="rp">📞 <span id="ph"></span></div>
+            <div class="crow" id="re">✉️ <span id="em"></span></div>
+            <div class="crow" id="rw">🌐 <span id="wb"></span></div>
+            <div class="crow" id="rlo">📍 <span id="lo"></span></div>
+          </div>
+          <div class="btitle" id="cob"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="btns">
+    <button onclick="setA(0,0)">Front</button>
+    <button onclick="setA(180,0)">Back</button>
+    <button id="sp" onclick="toggleSpin()">Auto 360° Spin</button>
+  </div>
+<script>
+const D=${payload};
+function st(id,v){const e=document.getElementById(id);e.textContent=v||"";e.style.display=v?"":"none";}
+function rw(rid,sid,v){document.getElementById(sid).textContent=v||"";document.getElementById(rid).classList.toggle("hide",!v);}
+st("co",D.company||"");st("cob",D.company||"");st("nm",D.name||"");st("rl",D.role);st("su",D.subtitle);st("tg",D.tagline);
+rw("rp","ph",D.phone);rw("re","em",D.email);rw("rw","wb",D.website);rw("rlo","lo",D.location);
+if(D.logoDataUrl){const l=document.getElementById("lg");l.src=D.logoDataUrl;l.classList.add("show");}
+if(D.qrDataUrl){document.getElementById("qri").src=D.qrDataUrl;document.getElementById("qrb").classList.add("show");}
+let ry=0,rx=0,drag=false,sx=0,sy=0,spin=false,raf=null;
+const sc=document.getElementById("sc"),cd=document.getElementById("cd"),dg=document.getElementById("deg");
+function upd(sm){cd.style.transition=sm?"transform .5s ease":"none";cd.style.transform="rotateX("+rx+"deg) rotateY("+ry+"deg)";const n=((Math.round(ry)%360)+360)%360;dg.textContent=n+"° ("+(n>90&&n<270?"Back":"Front")+")";}
+function setA(y,x){spin=false;ry=y;rx=x;upd(true);}
+function loop(){if(!spin)return;ry=(ry+1)%360;upd(false);raf=requestAnimationFrame(loop);}
+function toggleSpin(){spin=!spin;if(spin)loop();else cancelAnimationFrame(raf);}
+sc.addEventListener("pointerdown",e=>{spin=false;drag=true;sx=e.clientX;sy=e.clientY;sc.setPointerCapture(e.pointerId);});
+sc.addEventListener("pointermove",e=>{if(!drag)return;ry+=(e.clientX-sx)*.65;rx=Math.max(-25,Math.min(25,rx-(e.clientY-sy)*.35));sx=e.clientX;sy=e.clientY;upd(false);});
+sc.addEventListener("pointerup",()=>drag=false);
+<\/script>
+</body>
+</html>`;
+
+      const blob = new Blob([standaloneHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${safeTitle}-360.html`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+
+      document.getElementById("status-msg").textContent =
+        `✅ "${safeTitle}-360.html" download ho gayi! Is file ko WhatsApp/Telegram par bhej dein — receiver open karke 360° ghuma sakega.`;
+    });
+
+    document.getElementById("btn-copy-link").addEventListener("click", async () => {
+      const shareObj = {
+        theme: state.theme,
+        name: state.name,
+        role: state.role,
+        company: state.company,
+        subtitle: state.subtitle,
+        tagline: state.tagline,
+        phone: state.phone,
+        email: state.email,
+        website: state.website,
+        location: state.location
+      };
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(shareObj))));
+      const shareUrl = `${location.origin}${location.pathname}#card=${encoded}`;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        document.getElementById("status-msg").textContent =
+          "✅ 360° Share Link copy ho gaya! Kisi ko bhejenge toh seedha 360° card khulega.";
+      } catch (_) {
+        document.getElementById("status-msg").textContent = `Share Link: ${shareUrl}`;
+      }
+    });
+
+    (function loadFromHash() {
+      if (!location.hash.startsWith("#card=")) return;
+      try {
+        const raw = location.hash.slice(6);
+        const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+        Object.assign(state, parsed);
+        document.body.classList.add("viewer-only");
+        renderCard();
+      } catch (_) {}
+    })();
+
+    if (!document.body.classList.contains("viewer-only")) {
+      syncStateFromInputs();
+    }
+    updateTransform(false);
   </script>
 </body>
 </html>
