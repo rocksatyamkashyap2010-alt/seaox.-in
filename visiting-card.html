@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>360° Visiting Card Studio — Maker, Front Only & Custom Photo 360°</title>
+  <title>360° 3D Visiting Card Studio</title>
   <style>
     :root {
-      --bg: #eef2f6;
+      --bg: #e9eef5;
       --panel: #ffffff;
       --surface: #f8fafc;
       --text: #0f172a;
       --muted: #64748b;
-      --border: #e2e8f0;
+      --border: #cbd5e1;
       --accent: #2563eb;
       --accent-dark: #1d4ed8;
       --pink: #db2777;
+      --card-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -26,7 +27,7 @@
     }
 
     .top-bar {
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto 14px;
       background: var(--panel);
       border: 1px solid var(--border);
@@ -37,7 +38,7 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
     }
     .mode-tabs {
       display: inline-flex;
@@ -68,25 +69,25 @@
     }
 
     .layout {
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: 1fr;
       gap: 18px;
     }
     @media (min-width: 920px) {
-      .layout { grid-template-columns: 380px 1fr; align-items: start; }
+      .layout { grid-template-columns: 385px 1fr; align-items: start; }
     }
     body.viewer-only .editor-only,
     body.viewer-only .top-bar { display: none; }
-    body.viewer-only .layout { max-width: 680px; grid-template-columns: 1fr; }
+    body.viewer-only .layout { max-width: 720px; grid-template-columns: 1fr; }
 
     .panel {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 16px;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
     }
 
     .field { margin-bottom: 10px; }
@@ -150,7 +151,7 @@
     .btn-light { background: #e2e8f0; color: #0f172a; }
     .btn-light:hover { background: #cbd5e1; }
 
-    /* Visibility rules by active mode */
+    /* Mode Visibility */
     .maker-controls { display: block; }
     .creative-controls { display: none; }
     body.mode-creative .maker-controls { display: none; }
@@ -164,11 +165,11 @@
     body.mode-normal .stage-normal { display: flex; }
     body.mode-creative .stage-creative { display: flex; }
 
-    /* 3D 360 Stage (Maker + Creative) */
+    /* 3D 360 Stage */
     .stage-360, .stage-creative {
       background: radial-gradient(circle at top, #1e293b 0%, #090d16 100%);
       border-radius: 18px;
-      padding: 26px 14px;
+      padding: 28px 16px;
       flex-direction: column;
       align-items: center;
       gap: 14px;
@@ -178,12 +179,17 @@
 
     .scene {
       width: 100%;
-      max-width: 420px;
-      height: 244px;
-      perspective: 1300px;
+      max-width: 440px;
+      height: 252px;
+      perspective: 1400px;
       cursor: grab;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .scene:active { cursor: grabbing; }
+
+    /* Thick 3D Card Body with Layered Thickness */
     .card-3d {
       width: 100%;
       height: 100%;
@@ -194,6 +200,16 @@
     .card-3d.smooth {
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
+
+    .card-slab {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #cbd5e1 0%, #64748b 50%, #334155 100%);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+    }
+
     .card-face {
       position: absolute;
       inset: 0;
@@ -201,28 +217,51 @@
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       overflow: hidden;
+      font-family: var(--card-font);
       box-shadow:
-        0 24px 48px rgba(0, 0, 0, 0.52),
-        0 2px 0 rgba(255, 255, 255, 0.25) inset,
-        0 -4px 12px rgba(0, 0, 0, 0.28) inset;
+        0 26px 52px rgba(0, 0, 0, 0.56),
+        0 2px 0 rgba(255, 255, 255, 0.28) inset,
+        0 -4px 14px rgba(0, 0, 0, 0.32) inset;
     }
+    .card-front {
+      transform: translateZ(6px);
+    }
+    .card-back {
+      transform: rotateY(180deg) translateZ(6px);
+    }
+
     .card-face.styled-face {
-      padding: 18px 20px;
+      padding: 16px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
     .card-face.styled-face::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(120deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.03) 45%, rgba(0,0,0,0.12) 100%);
+      background: linear-gradient(125deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.03) 48%, rgba(0,0,0,0.14) 100%);
       pointer-events: none;
     }
-    .card-back { transform: rotateY(180deg); }
 
-    /* Creative Full-Bleed Photo Fit */
+    /* 3D Extruded Text Effect */
+    .text-3d {
+      text-shadow:
+        0 1px 0 rgba(0, 0, 0, 0.22),
+        0 2px 0 rgba(0, 0, 0, 0.18),
+        0 3px 0 rgba(0, 0, 0, 0.14),
+        0 5px 10px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Creative Dynamic Size 3D Card */
+    .creative-scene {
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      min-width: 240px;
+      min-height: 150px;
+    }
     .photo-face {
       background: #0f172a;
       display: flex;
@@ -242,7 +281,7 @@
       font-size: 13px;
       font-weight: 700;
       text-align: center;
-      padding: 16px;
+      padding: 20px;
       opacity: 0.85;
     }
     .photo-face img.has-photo + .photo-placeholder { display: none; }
@@ -270,7 +309,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 20px 16px;
+      padding: 22px 16px;
       flex-direction: column;
       align-items: center;
       justify-content: center;
@@ -279,65 +318,82 @@
       position: relative;
       width: 100%;
       max-width: 440px;
-      height: 244px;
+      height: 248px;
       border-radius: 16px;
-      padding: 18px 20px;
+      padding: 16px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       overflow: hidden;
+      font-family: var(--card-font);
       box-shadow:
-        0 16px 34px rgba(15, 23, 42, 0.18),
-        0 1px 0 rgba(255, 255, 255, 0.28) inset;
+        0 18px 36px rgba(15, 23, 42, 0.2),
+        0 2px 0 rgba(255, 255, 255, 0.3) inset;
     }
     .normal-front-only::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(125deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.02) 50%, rgba(0,0,0,0.1) 100%);
+      background: linear-gradient(125deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.02) 50%, rgba(0,0,0,0.12) 100%);
       pointer-events: none;
     }
 
-    /* Standard Card Content */
-    .c-inner { position: relative; z-index: 1; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .brand-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    /* Standard Front Card Layout */
+    .c-inner { position: relative; z-index: 1; width: 100%; height: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .logo-img {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
+      width: 46px;
+      height: 46px;
+      border-radius: 11px;
       object-fit: cover;
       background: rgba(255,255,255,0.16);
       display: none;
       flex-shrink: 0;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.25);
     }
     .logo-img.visible { display: block; }
-    .brand-name { font-size: 18px; font-weight: 800; line-height: 1.2; word-break: break-word; }
-    .brand-sub { font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; margin-top: 3px; }
-    .brand-tag { font-size: 12px; font-style: italic; opacity: 0.9; margin-top: 4px; }
+    .brand-name { font-size: 17px; font-weight: 800; line-height: 1.15; word-break: break-word; }
+    .brand-sub { font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.9; margin-top: 3px; }
+    .brand-tag { font-size: 11.5px; font-style: italic; opacity: 0.92; margin-top: 3px; }
 
-    .right-col { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
-    .person-name { font-size: 15px; font-weight: 700; }
-    .person-role { font-size: 12px; opacity: 0.85; }
+    .right-col { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex-shrink: 0; max-width: 54%; }
+    .person-name { font-size: 14.5px; font-weight: 800; }
+    .person-role { font-size: 11px; font-weight: 600; opacity: 0.9; margin-bottom: 2px; }
+
+    .mini-contacts {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      font-size: 10.5px;
+      line-height: 1.25;
+      opacity: 0.95;
+    }
+    .mc-row { display: flex; align-items: center; gap: 4px; word-break: break-all; }
+    .mc-row.hidden-field { display: none; }
+
     .qr-pill {
-      margin-top: 4px;
+      margin-top: 3px;
       background: #ffffff;
       color: #0f172a;
-      border-radius: 10px;
-      padding: 5px 8px;
+      border-radius: 8px;
+      padding: 3px 6px;
       display: none;
       align-items: center;
-      gap: 6px;
-      font-size: 10.5px;
+      gap: 5px;
+      font-size: 9.5px;
       font-weight: 800;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.22);
     }
     .qr-pill.visible { display: inline-flex; }
-    .qr-pill img { width: 32px; height: 32px; object-fit: contain; }
+    .qr-pill img { width: 26px; height: 26px; object-fit: contain; }
 
-    .contact-list { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; }
+    /* Back Card Layout */
+    .contact-list { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; }
     .c-row { display: flex; align-items: center; gap: 7px; word-break: break-word; }
     .c-row.hidden-field { display: none; }
-    .back-title { font-size: 13px; font-weight: 800; opacity: 0.9; align-self: flex-start; text-align: right; }
+    .back-title { font-size: 14px; font-weight: 800; opacity: 0.95; align-self: flex-start; text-align: right; }
 
     /* Social / IG / QR / Studio Layouts (t27 - t30) */
     .social-front-ui { position: relative; z-index: 1; display: none; width: 100%; }
@@ -394,12 +450,13 @@
       background: #ffffff; color: #0f172a; border-radius: 12px;
       padding: 8px; display: flex; flex-direction: column; align-items: center;
       gap: 3px; flex-shrink: 0; min-width: 78px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.25);
     }
     .sb-qr-box img { width: 56px; height: 56px; object-fit: contain; display: none; }
     .sb-qr-box img.visible { display: block; }
     .sb-qr-label { font-size: 9px; font-weight: 900; letter-spacing: 0.05em; }
 
-    /* 30 Designs */
+    /* Existing 30 Designs + New Reference Visiting Card Designs (t31 - t40) */
     .t01 { background: linear-gradient(135deg, #4a0e2e 0%, #7c1d52 55%, #32061e 100%); color: #fff; border: 1px solid rgba(255,255,255,0.18); }
     .t02 { background: linear-gradient(135deg, #072615 0%, #134e2e 55%, #04170d 100%); color: #fff; border: 1px solid rgba(255,255,255,0.18); }
     .t03 { background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 60%, #0b1120 100%); color: #fff; border: 1px solid rgba(255,255,255,0.18); }
@@ -434,10 +491,33 @@
     .t29 .ig-tile { background: #ffffff; border-color: #cbd5e1; color: #0f172a; }
     .t30 { background: linear-gradient(145deg, #111827 0%, #064e3b 58%, #022c22 100%); color: #ecfdf5; border: 1px solid rgba(52,211,153,0.4); }
 
+    /* New Reference Card Styles (31 - 40) */
+    .t31 { background: linear-gradient(135deg, #04142c 0%, #092550 58%, #020b18 100%); color: #ffffff; border: 1px solid #38bdf8; }
+    .t31 .person-role { color: #38bdf8; }
+    .t32 { background: linear-gradient(90deg, #ffffff 0%, #ffffff 55%, #111827 55%, #020617 100%); color: #0f172a; border: 1px solid #cbd5e1; }
+    .t32 .right-col, .t32 .back-title { color: #ffffff; }
+    .t32 .person-role { color: #facc15; }
+    .t33 { background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 72%, #16a34a 72%, #15803d 100%); color: #0f172a; border: 1px solid #86efac; }
+    .t33 .brand-name { color: #15803d; }
+    .t34 { background: linear-gradient(135deg, #090d16 0%, #1e293b 58%, #451a03 100%); color: #ffffff; border: 1px solid #f59e0b; }
+    .t34 .brand-name, .t34 .person-role { color: #facc15; }
+    .t35 { background: linear-gradient(180deg, #ffffff 0%, #f8fafc 76%, #2563eb 76%, #1d4ed8 100%); color: #0f172a; border: 1px solid #93c5fd; }
+    .t35 .brand-name { color: #1d4ed8; }
+    .t36 { background: linear-gradient(90deg, #061830 0%, #0f294a 56%, #111827 56%, #020617 100%); color: #ffffff; border: 1px solid #f59e0b; }
+    .t36 .brand-name, .t36 .person-role { color: #facc15; }
+    .t37 { background: linear-gradient(180deg, #ffffff 0%, #f8fafc 76%, #dc2626 76%, #991b1b 100%); color: #0f172a; border: 1px solid #fca5a5; }
+    .t37 .brand-name { color: #dc2626; }
+    .t38 { background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 68%, #22c55e 68%, #15803d 100%); color: #0f172a; border: 1px solid #86efac; }
+    .t38 .brand-name { color: #16a34a; }
+    .t39 { background: linear-gradient(135deg, #09090b 0%, #18181b 58%, #422006 100%); color: #fde68a; border: 1px solid #eab308; }
+    .t39 .brand-name, .t39 .person-role { color: #facc15; }
+    .t40 { background: linear-gradient(180deg, #ffffff 0%, #eff6ff 76%, #1d4ed8 76%, #1e3a8a 100%); color: #0f172a; border: 1px solid #93c5fd; }
+    .t40 .brand-name { color: #1e3a8a; }
+
     .design-grid {
       margin-top: 14px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
       gap: 8px;
     }
     body.mode-creative .design-grid { display: none; }
@@ -481,56 +561,67 @@
 
   <div class="layout">
     <div class="panel editor-only">
-      <!-- Maker Controls (360° 3D & Normal Front) -->
       <div class="maker-controls">
         <div class="field">
-          <label for="inp-theme">30 Card Designs</label>
+          <label for="inp-theme">40 Card Designs</label>
           <select id="inp-theme"></select>
         </div>
 
         <div class="field">
+          <label for="inp-font">Card Font Style</label>
+          <select id="inp-font">
+            <option value="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Modern Sans</option>
+            <option value="'Trebuchet MS', 'Segoe UI', sans-serif">Bold Geometric</option>
+            <option value="Georgia, 'Times New Roman', serif">Classic Editorial Serif</option>
+            <option value="'Courier New', monospace">Tech Mono</option>
+            <option value="Impact, 'Arial Black', sans-serif">Heavy Display</option>
+            <option value="'Lucida Sans Unicode', 'Lucida Grande', sans-serif">Clean Studio</option>
+          </select>
+        </div>
+
+        <div class="field">
           <label for="inp-name">Name</label>
-          <input type="text" id="inp-name" value="Rahul Sharma" placeholder="Naam" />
+          <input type="text" id="inp-name" value="Satyam Kashyap" placeholder="Naam" />
         </div>
 
         <div class="field">
           <label for="inp-role">Designation</label>
-          <input type="text" id="inp-role" value="Proprietor" placeholder="Designation (optional)" />
+          <input type="text" id="inp-role" value="CEO & Founder" placeholder="Designation (optional)" />
         </div>
 
         <div class="field">
           <label for="inp-company">Business / Company</label>
-          <input type="text" id="inp-company" value="Shree Traders" placeholder="Company / Dukan" />
+          <input type="text" id="inp-company" value="SEAOX" placeholder="Company / Dukan" />
         </div>
 
         <div class="field">
           <label for="inp-subtitle">Subtitle</label>
-          <input type="text" id="inp-subtitle" value="WHOLESALE & RETAIL" placeholder="Subtitle (optional)" />
+          <input type="text" id="inp-subtitle" value="Build • Innovate • Grow" placeholder="Subtitle (optional)" />
         </div>
 
         <div class="field">
           <label for="inp-tagline">Tagline</label>
-          <input type="text" id="inp-tagline" value="Quality & Trust" placeholder="Tagline (optional)" />
+          <input type="text" id="inp-tagline" value="Your Digital Partner..." placeholder="Tagline (optional)" />
         </div>
 
         <div class="field">
           <label for="inp-phone">Phone / WhatsApp</label>
-          <input type="tel" id="inp-phone" value="+91 9876543210" placeholder="Phone (optional)" />
+          <input type="tel" id="inp-phone" value="+91 6390 123 456" placeholder="Phone (optional)" />
         </div>
 
         <div class="field">
           <label for="inp-email">Email</label>
-          <input type="email" id="inp-email" value="info@example.com" placeholder="Email (optional ya none)" />
+          <input type="email" id="inp-email" value="hello@seaox.in" placeholder="Email (optional ya none)" />
         </div>
 
         <div class="field">
           <label for="inp-website">Website</label>
-          <input type="text" id="inp-website" value="www.example.com" placeholder="Website (optional ya none)" />
+          <input type="text" id="inp-website" value="www.seaox.in" placeholder="Website (optional ya none)" />
         </div>
 
         <div class="field">
           <label for="inp-location">Location / Address</label>
-          <input type="text" id="inp-location" value="Lucknow, UP" placeholder="Address (optional)" />
+          <input type="text" id="inp-location" value="Lucknow, UP, India" placeholder="Address (optional)" />
         </div>
 
         <div class="field">
@@ -544,10 +635,9 @@
         </div>
       </div>
 
-      <!-- Creativity Controls: Only Front & Back Photo Upload for 360° -->
       <div class="creative-controls">
         <div class="hint-box">
-          <strong>Creativity 360°:</strong> Kewal <strong>Front</strong> aur <strong>Back</strong> ki photo upload karein. Photo card face mein full-fit dikhegi aur 360° rotate karegi.
+          <strong>Creativity 360°:</strong> Front aur Back photo upload karein. Jis size ki photo hogi, 360° card usi size/ratio mein banega aur ghumega.
         </div>
 
         <div class="field">
@@ -571,19 +661,29 @@
       <div class="stage-360">
         <div class="scene" id="scene-maker">
           <div class="card-3d" id="card-3d-maker">
+            <div class="card-slab" style="transform: translateZ(3px);"></div>
+            <div class="card-slab" style="transform: translateZ(0px);"></div>
+            <div class="card-slab" style="transform: translateZ(-3px);"></div>
+
             <div class="card-face card-front styled-face theme-slot t29">
               <div class="c-inner std-front-ui">
                 <div class="brand-left">
                   <img class="logo-img out-logo" alt="" />
                   <div>
-                    <div class="brand-name out-company"></div>
-                    <div class="brand-sub out-subtitle"></div>
-                    <div class="brand-tag out-tagline"></div>
+                    <div class="brand-name out-company text-3d"></div>
+                    <div class="brand-sub out-subtitle text-3d"></div>
+                    <div class="brand-tag out-tagline text-3d"></div>
                   </div>
                 </div>
                 <div class="right-col">
-                  <div class="person-name out-name"></div>
-                  <div class="person-role out-role"></div>
+                  <div class="person-name out-name text-3d"></div>
+                  <div class="person-role out-role text-3d"></div>
+                  <div class="mini-contacts">
+                    <div class="mc-row row-phone text-3d">📞 <span class="out-phone"></span></div>
+                    <div class="mc-row row-email text-3d">✉️ <span class="out-email"></span></div>
+                    <div class="mc-row row-website text-3d">🌐 <span class="out-website"></span></div>
+                    <div class="mc-row row-location text-3d">📍 <span class="out-location"></span></div>
+                  </div>
                   <div class="qr-pill out-qr-box">
                     <img class="out-qr" alt="" />
                     <span>SCAN</span>
@@ -595,11 +695,11 @@
                 <div class="ig-top">
                   <img class="ig-ava out-logo" alt="" />
                   <div>
-                    <div class="ig-handle out-company"></div>
-                    <div class="ig-stats"><span class="out-name"></span> <span class="out-role"></span></div>
+                    <div class="ig-handle out-company text-3d"></div>
+                    <div class="ig-stats text-3d"><span class="out-name"></span> <span class="out-role"></span></div>
                   </div>
                 </div>
-                <div class="ig-bio"><span class="out-subtitle"></span> <span class="out-tagline"></span></div>
+                <div class="ig-bio text-3d"><span class="out-subtitle"></span> <span class="out-tagline"></span></div>
                 <div class="ig-grid">
                   <div class="ig-tile">✦ 01</div>
                   <div class="ig-tile">✦ 02</div>
@@ -611,21 +711,21 @@
             <div class="card-face card-back styled-face theme-slot t29">
               <div class="c-inner std-back-ui">
                 <div class="contact-list">
-                  <div class="c-row row-phone">📞 <span class="out-phone"></span></div>
-                  <div class="c-row row-email">✉️ <span class="out-email"></span></div>
-                  <div class="c-row row-website">🌐 <span class="out-website"></span></div>
-                  <div class="c-row row-location">📍 <span class="out-location"></span></div>
+                  <div class="c-row row-phone text-3d">📞 <span class="out-phone"></span></div>
+                  <div class="c-row row-email text-3d">✉️ <span class="out-email"></span></div>
+                  <div class="c-row row-website text-3d">🌐 <span class="out-website"></span></div>
+                  <div class="c-row row-location text-3d">📍 <span class="out-location"></span></div>
                 </div>
-                <div class="back-title out-company"></div>
+                <div class="back-title out-company text-3d"></div>
               </div>
 
               <div class="social-back-ui">
                 <div class="sb-wrap">
                   <div class="contact-list">
-                    <div class="c-row row-phone">📞 <span class="out-phone"></span></div>
-                    <div class="c-row row-email">✉️ <span class="out-email"></span></div>
-                    <div class="c-row row-website">🌐 <span class="out-website"></span></div>
-                    <div class="c-row row-location">📍 <span class="out-location"></span></div>
+                    <div class="c-row row-phone text-3d">📞 <span class="out-phone"></span></div>
+                    <div class="c-row row-email text-3d">✉️ <span class="out-email"></span></div>
+                    <div class="c-row row-website text-3d">🌐 <span class="out-website"></span></div>
+                    <div class="c-row row-location text-3d">📍 <span class="out-location"></span></div>
                   </div>
                   <div class="sb-qr-box">
                     <img class="out-qr" alt="" />
@@ -652,14 +752,20 @@
             <div class="brand-left">
               <img class="logo-img out-logo" alt="" />
               <div>
-                <div class="brand-name out-company"></div>
-                <div class="brand-sub out-subtitle"></div>
-                <div class="brand-tag out-tagline"></div>
+                <div class="brand-name out-company text-3d"></div>
+                <div class="brand-sub out-subtitle text-3d"></div>
+                <div class="brand-tag out-tagline text-3d"></div>
               </div>
             </div>
             <div class="right-col">
-              <div class="person-name out-name"></div>
-              <div class="person-role out-role"></div>
+              <div class="person-name out-name text-3d"></div>
+              <div class="person-role out-role text-3d"></div>
+              <div class="mini-contacts">
+                <div class="mc-row row-phone text-3d">📞 <span class="out-phone"></span></div>
+                <div class="mc-row row-email text-3d">✉️ <span class="out-email"></span></div>
+                <div class="mc-row row-website text-3d">🌐 <span class="out-website"></span></div>
+                <div class="mc-row row-location text-3d">📍 <span class="out-location"></span></div>
+              </div>
               <div class="qr-pill out-qr-box">
                 <img class="out-qr" alt="" />
                 <span>SCAN</span>
@@ -671,11 +777,11 @@
             <div class="ig-top">
               <img class="ig-ava out-logo" alt="" />
               <div>
-                <div class="ig-handle out-company"></div>
-                <div class="ig-stats"><span class="out-name"></span> <span class="out-role"></span></div>
+                <div class="ig-handle out-company text-3d"></div>
+                <div class="ig-stats text-3d"><span class="out-name"></span> <span class="out-role"></span></div>
               </div>
             </div>
-            <div class="ig-bio"><span class="out-subtitle"></span> <span class="out-tagline"></span></div>
+            <div class="ig-bio text-3d"><span class="out-subtitle"></span> <span class="out-tagline"></span></div>
             <div class="ig-grid">
               <div class="ig-tile">✦ 01</div>
               <div class="ig-tile">✦ 02</div>
@@ -685,10 +791,14 @@
         </div>
       </div>
 
-      <!-- Mode 3: Creativity — Uploaded Front + Back Photo 360° -->
+      <!-- Mode 3: Creativity — Photo Size Matching 360° Card -->
       <div class="stage-creative">
-        <div class="scene" id="scene-creative">
+        <div class="scene creative-scene" id="scene-creative">
           <div class="card-3d" id="card-3d-creative">
+            <div class="card-slab" style="transform: translateZ(3px);"></div>
+            <div class="card-slab" style="transform: translateZ(0px);"></div>
+            <div class="card-slab" style="transform: translateZ(-3px);"></div>
+
             <div class="card-face card-front photo-face">
               <img id="img-creative-front" alt="Front Card" />
               <div class="photo-placeholder">Front Photo Upload Karein</div>
@@ -723,17 +833,46 @@
 
   <script>
     const DESIGNS = [
-      ["t29", "29. IG Light Card"], ["t27", "27. IG Dark Card"],
-      ["t28", "28. IG Rose QR"], ["t30", "30. IG Emerald QR"],
-      ["t01", "01. Velvet Berry"], ["t02", "02. Emerald Forest"], ["t03", "03. Royal Sapphire"],
-      ["t04", "04. Crisp Ivory"], ["t05", "05. Obsidian Gold"], ["t06", "06. Carbon Cyan"],
-      ["t07", "07. Terracotta"], ["t08", "08. Deep Teal"], ["t09", "09. Indigo Pulse"],
-      ["t10", "10. Crimson Silk"], ["t11", "11. Warm Champagne"], ["t12", "12. Sky Mist"],
-      ["t13", "13. Mint Leaf"], ["t14", "14. Orchid Pastel"], ["t15", "15. Midnight Plum"],
-      ["t16", "16. Slate Teal"], ["t17", "17. Mocha Stone"], ["t18", "18. Marine Cobalt"],
-      ["t19", "19. Graphite Noir"], ["t20", "20. Ocean Navy"],
-      ["t21", "21. Soft Studio White"], ["t22", "22. Rose Glam"], ["t23", "23. Holo Night"],
-      ["t24", "24. Split Navy"], ["t25", "25. Split Gold"], ["t26", "26. Royal Gold"]
+      ["t31", "31. Seaox Blue 3D"],
+      ["t32", "32. Master Gold QR"],
+      ["t33", "33. Tractor Book Green"],
+      ["t34", "34. Royal Nuts Gold"],
+      ["t35", "35. Seaox Tools Blue"],
+      ["t36", "36. Seaox Dev Gold"],
+      ["t37", "37. Master Print Red"],
+      ["t38", "38. Seaox Apps Green"],
+      ["t39", "39. SK Crown Gold"],
+      ["t40", "40. Seaox Globe QR"],
+      ["t29", "29. IG Light Card"],
+      ["t27", "27. IG Dark Card"],
+      ["t28", "28. IG Rose QR"],
+      ["t30", "30. IG Emerald QR"],
+      ["t01", "01. Velvet Berry"],
+      ["t02", "02. Emerald Forest"],
+      ["t03", "03. Royal Sapphire"],
+      ["t04", "04. Crisp Ivory"],
+      ["t05", "05. Obsidian Gold"],
+      ["t06", "06. Carbon Cyan"],
+      ["t07", "07. Terracotta"],
+      ["t08", "08. Deep Teal"],
+      ["t09", "09. Indigo Pulse"],
+      ["t10", "10. Crimson Silk"],
+      ["t11", "11. Warm Champagne"],
+      ["t12", "12. Sky Mist"],
+      ["t13", "13. Mint Leaf"],
+      ["t14", "14. Orchid Pastel"],
+      ["t15", "15. Midnight Plum"],
+      ["t16", "16. Slate Teal"],
+      ["t17", "17. Mocha Stone"],
+      ["t18", "18. Marine Cobalt"],
+      ["t19", "19. Graphite Noir"],
+      ["t20", "20. Ocean Navy"],
+      ["t21", "21. Soft Studio White"],
+      ["t22", "22. Rose Glam"],
+      ["t23", "23. Holo Night"],
+      ["t24", "24. Split Navy"],
+      ["t25", "25. Split Gold"],
+      ["t26", "26. Royal Gold"]
     ];
 
     const SOCIAL_THEMES = new Set(["t27", "t28", "t29", "t30"]);
@@ -768,7 +907,17 @@
       t27: ["#0b0f19", "#311042", "#ffffff", "#f5d0fe"],
       t28: ["#9d174d", "#701a75", "#ffffff", "#fbcfe8"],
       t29: ["#ffffff", "#fce7f3", "#0f172a", "#475569"],
-      t30: ["#111827", "#064e3b", "#ecfdf5", "#a7f3d0"]
+      t30: ["#111827", "#064e3b", "#ecfdf5", "#a7f3d0"],
+      t31: ["#04142c", "#092550", "#ffffff", "#38bdf8"],
+      t32: ["#ffffff", "#020617", "#0f172a", "#facc15"],
+      t33: ["#ffffff", "#16a34a", "#15803d", "#0f172a"],
+      t34: ["#090d16", "#451a03", "#facc15", "#fde68a"],
+      t35: ["#ffffff", "#2563eb", "#1d4ed8", "#0f172a"],
+      t36: ["#061830", "#020617", "#facc15", "#ffffff"],
+      t37: ["#ffffff", "#dc2626", "#dc2626", "#0f172a"],
+      t38: ["#ffffff", "#16a34a", "#16a34a", "#0f172a"],
+      t39: ["#09090b", "#422006", "#facc15", "#fde68a"],
+      t40: ["#ffffff", "#1d4ed8", "#1e3a8a", "#0f172a"]
     };
 
     function cleanOptional(v) {
@@ -780,11 +929,13 @@
 
     const state = {
       mode: "360",
-      theme: "t29",
+      theme: "t31",
+      font: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
       name: "", role: "", company: "", subtitle: "", tagline: "",
       phone: "", email: "", website: "", location: "",
       logoDataUrl: "", qrDataUrl: "",
-      creativeFrontUrl: "", creativeBackUrl: ""
+      creativeFrontUrl: "", creativeBackUrl: "",
+      creativeWidth: 420, creativeHeight: 244
     };
 
     const tab360 = document.getElementById("tab-360");
@@ -808,6 +959,7 @@
     tabCreative.addEventListener("click", () => setMode("creative"));
 
     const themeSel = document.getElementById("inp-theme");
+    const fontSel = document.getElementById("inp-font");
     const gridEl = document.getElementById("design-grid");
 
     DESIGNS.forEach(([cls, label], idx) => {
@@ -835,6 +987,11 @@
         b.classList.toggle("active", b.dataset.theme === state.theme);
       });
     }
+
+    fontSel.addEventListener("change", () => {
+      state.font = fontSel.value;
+      document.documentElement.style.setProperty("--card-font", state.font);
+    });
 
     const inputs = {
       name: document.getElementById("inp-name"),
@@ -867,7 +1024,7 @@
     });
 
     themeSel.addEventListener("change", () => {
-      state.theme = themeSel.value || "t29";
+      state.theme = themeSel.value || "t31";
       syncChips();
       render();
     });
@@ -897,17 +1054,43 @@
       document.querySelectorAll(rowCls).forEach((rw) => { rw.classList.toggle("hidden-field", !val); });
     }
 
+    function updateCreativeCardSize(img) {
+      if (!img || !img.naturalWidth || !img.naturalHeight) return;
+      const maxW = Math.min(480, Math.max(240, (document.querySelector(".stage-creative").clientWidth || 520) - 48));
+      const maxH = 380;
+      const ratio = img.naturalWidth / img.naturalHeight;
+      let w = maxW;
+      let h = Math.round(w / ratio);
+      if (h > maxH) {
+        h = maxH;
+        w = Math.round(h * ratio);
+      }
+      state.creativeWidth = w;
+      state.creativeHeight = h;
+      const sceneC = document.getElementById("scene-creative");
+      if (sceneC) {
+        sceneC.style.width = w + "px";
+        sceneC.style.height = h + "px";
+      }
+    }
+
     function renderCreativePhotos() {
       const fImg = document.getElementById("img-creative-front");
       const bImg = document.getElementById("img-creative-back");
+
       if (state.creativeFrontUrl) {
+        fImg.onload = () => updateCreativeCardSize(fImg);
         fImg.src = state.creativeFrontUrl;
         fImg.classList.add("has-photo");
       } else {
         fImg.removeAttribute("src");
         fImg.classList.remove("has-photo");
       }
+
       if (state.creativeBackUrl) {
+        bImg.onload = () => {
+          if (!state.creativeFrontUrl) updateCreativeCardSize(bImg);
+        };
         bImg.src = state.creativeBackUrl;
         bImg.classList.add("has-photo");
       } else {
@@ -917,6 +1100,7 @@
     }
 
     function render() {
+      document.documentElement.style.setProperty("--card-font", state.font);
       document.body.classList.toggle("is-social-layout", SOCIAL_THEMES.has(state.theme));
 
       const allCls = DESIGNS.map((d) => d[0]);
@@ -983,8 +1167,8 @@
         el.dataset.cleared = "true";
         el.classList.remove("is-sample");
       });
-      state.theme = "t29";
-      themeSel.value = "t29";
+      state.theme = "t31";
+      themeSel.value = "t31";
       syncChips();
       ["inp-logo", "inp-qr", "inp-photo-front", "inp-photo-back"].forEach((id) => {
         document.getElementById(id).value = "";
@@ -996,7 +1180,7 @@
       syncInputs();
     });
 
-    // Shared 3D Rotation Controller for Maker 360° & Creative 360°
+    // Shared 3D Rotation Controller
     let ry = 0, rx = 0, drag = false, sx = 0, sy = 0, spin = false, raf = null;
     const cards3d = [
       document.getElementById("card-3d-maker"),
@@ -1097,7 +1281,10 @@
     }
 
     document.getElementById("btn-dl-photo").addEventListener("click", async () => {
-      const cw = 640, ch = 360;
+      const frontPhoto = state.mode === "creative" && state.creativeFrontUrl ? await loadImg(state.creativeFrontUrl) : null;
+      const cw = frontPhoto ? Math.min(1200, frontPhoto.naturalWidth || 640) : 640;
+      const ch = frontPhoto ? Math.min(1200, Math.round(cw * (frontPhoto.naturalHeight / frontPhoto.naturalWidth))) : 360;
+
       const canvas = document.createElement("canvas");
       canvas.width = cw;
       canvas.height = ch;
@@ -1108,9 +1295,8 @@
       roundRect(ctx, 0, 0, cw, ch, 28);
       ctx.clip();
 
-      if (state.mode === "creative" && state.creativeFrontUrl) {
-        const frontPhoto = await loadImg(state.creativeFrontUrl);
-        if (frontPhoto) drawCoverImage(ctx, frontPhoto, 0, 0, cw, ch);
+      if (frontPhoto) {
+        ctx.drawImage(frontPhoto, 0, 0, cw, ch);
       } else {
         const [c1, c2, fg, subFg] = THEME_COLORS[state.theme] || ["#ffffff", "#fce7f3", "#0f172a", "#475569"];
         const logoImg = await loadImg(state.logoDataUrl);
@@ -1122,96 +1308,54 @@
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, cw, ch);
 
-        if (SOCIAL_THEMES.has(state.theme)) {
-          let hx = 34;
-          if (logoImg) {
-            ctx.save();
-            ctx.beginPath();
-            ctx.arc(hx + 34, 72, 34, 0, Math.PI * 2);
-            ctx.clip();
-            drawCoverImage(ctx, logoImg, hx, 38, 68, 68);
-            ctx.restore();
-            hx += 84;
-          }
-          ctx.textAlign = "left";
-          if (state.company) {
-            ctx.fillStyle = fg;
-            ctx.font = "800 28px system-ui, sans-serif";
-            ctx.fillText(state.company, hx, 66);
-          }
-          const meta = [state.name, state.role].filter(Boolean).join(" • ");
-          if (meta) {
-            ctx.fillStyle = subFg;
-            ctx.font = "600 16px system-ui, sans-serif";
-            ctx.fillText(meta, hx, 94);
-          }
-          const bio = [state.subtitle, state.tagline].filter(Boolean).join(" | ");
-          if (bio) {
-            ctx.fillStyle = fg;
-            ctx.font = "600 18px system-ui, sans-serif";
-            ctx.fillText(bio, 34, 142);
-          }
-          const tileW = (cw - 84) / 3;
-          for (let i = 0; i < 3; i++) {
-            const tx = 34 + i * (tileW + 8);
-            ctx.fillStyle = "rgba(255,255,255,0.16)";
-            roundRect(ctx, tx, 170, tileW, 146, 14);
-            ctx.fill();
-            ctx.fillStyle = fg;
-            ctx.font = "700 20px system-ui, sans-serif";
-            ctx.textAlign = "center";
-            ctx.fillText(`✦ 0${i + 1}`, tx + tileW / 2, 250);
-          }
-        } else {
-          let lx = 34;
-          if (logoImg) {
-            ctx.save();
-            roundRect(ctx, lx, 36, 76, 76, 16);
-            ctx.clip();
-            drawCoverImage(ctx, logoImg, lx, 36, 76, 76);
-            ctx.restore();
-            lx += 92;
-          }
+        let lx = 34;
+        if (logoImg) {
+          ctx.save();
+          roundRect(ctx, lx, 36, 76, 76, 16);
+          ctx.clip();
+          drawCoverImage(ctx, logoImg, lx, 36, 76, 76);
+          ctx.restore();
+          lx += 92;
+        }
 
-          ctx.textAlign = "left";
-          let ty = 66;
-          if (state.company) {
-            ctx.fillStyle = fg;
-            ctx.font = "800 30px system-ui, sans-serif";
-            ctx.fillText(state.company, lx, ty);
-            ty += 34;
-          }
-          if (state.subtitle) {
-            ctx.fillStyle = subFg;
-            ctx.font = "700 16px system-ui, sans-serif";
-            ctx.fillText(state.subtitle.toUpperCase(), lx, ty);
-            ty += 28;
-          }
-          if (state.tagline) {
-            ctx.fillStyle = subFg;
-            ctx.font = "italic 18px system-ui, sans-serif";
-            ctx.fillText(state.tagline, lx, ty);
-          }
+        ctx.textAlign = "left";
+        let ty = 66;
+        if (state.company) {
+          ctx.fillStyle = fg;
+          ctx.font = "800 30px system-ui, sans-serif";
+          ctx.fillText(state.company, lx, ty);
+          ty += 34;
+        }
+        if (state.subtitle) {
+          ctx.fillStyle = subFg;
+          ctx.font = "700 16px system-ui, sans-serif";
+          ctx.fillText(state.subtitle.toUpperCase(), lx, ty);
+          ty += 28;
+        }
+        if (state.tagline) {
+          ctx.fillStyle = subFg;
+          ctx.font = "italic 18px system-ui, sans-serif";
+          ctx.fillText(state.tagline, lx, ty);
+        }
 
-          ctx.textAlign = "right";
-          let ryText = 66;
-          if (state.name) {
-            ctx.fillStyle = fg;
-            ctx.font = "700 25px system-ui, sans-serif";
-            ctx.fillText(state.name, cw - 34, ryText);
-            ryText += 30;
-          }
-          if (state.role) {
-            ctx.fillStyle = subFg;
-            ctx.font = "600 18px system-ui, sans-serif";
-            ctx.fillText(state.role, cw - 34, ryText);
-          }
-          if (qrImg) {
-            ctx.fillStyle = "#ffffff";
-            roundRect(ctx, cw - 118, ch - 118, 84, 84, 14);
-            ctx.fill();
-            ctx.drawImage(qrImg, cw - 112, ch - 112, 72, 72);
-          }
+        ctx.textAlign = "right";
+        let ryText = 66;
+        if (state.name) {
+          ctx.fillStyle = fg;
+          ctx.font = "700 25px system-ui, sans-serif";
+          ctx.fillText(state.name, cw - 34, ryText);
+          ryText += 30;
+        }
+        if (state.role) {
+          ctx.fillStyle = subFg;
+          ctx.font = "600 18px system-ui, sans-serif";
+          ctx.fillText(state.role, cw - 34, ryText);
+        }
+        if (qrImg) {
+          ctx.fillStyle = "#ffffff";
+          roundRect(ctx, cw - 118, ch - 118, 84, 84, 14);
+          ctx.fill();
+          ctx.drawImage(qrImg, cw - 112, ch - 112, 72, 72);
         }
       }
 
@@ -1246,95 +1390,60 @@
 <title>${(state.company || state.name || "360 Card").replace(/</g, "&lt;")}</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(circle at top,#1e293b,#090d16);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;user-select:none;touch-action:none}
-.scene{width:100%;max-width:420px;height:244px;perspective:1300px;cursor:grab}
+body{font-family:${state.font};background:radial-gradient(circle at top,#1e293b,#090d16);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;user-select:none;touch-action:none}
+.scene{width:${state.creativeWidth || 420}px;max-width:95vw;height:${state.creativeHeight || 248}px;perspective:1400px;cursor:grab}
 .card{width:100%;height:100%;position:relative;transform-style:preserve-3d}
-.face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 24px 48px rgba(0,0,0,.5)}
-.face.styled{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.slab{position:absolute;inset:0;border-radius:16px;background:linear-gradient(135deg,#cbd5e1,#64748b,#334155);pointer-events:none}
+.face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 24px 48px rgba(0,0,0,.55)}
+.face.styled{padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;text-shadow:0 2px 6px rgba(0,0,0,.28)}
 .face.photo{background:#0f172a;display:flex;align-items:center;justify-content:center}
 .face.photo img{width:100%;height:100%;object-fit:cover;display:none}
 .face.photo img.show{display:block}
-.back{transform:rotateY(180deg)}
+.front{transform:translateZ(6px)}
+.back{transform:rotateY(180deg) translateZ(6px)}
 .inner{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .left{display:flex;align-items:center;gap:12px}
-.logo{width:48px;height:48px;border-radius:12px;object-fit:cover;display:none}
+.logo{width:46px;height:46px;border-radius:11px;object-fit:cover;display:none}
 .logo.show{display:block}
-.bname{font-size:18px;font-weight:800}
-.bsub{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-top:3px}
-.btag{font-size:12px;font-style:italic;opacity:.9;margin-top:4px}
-.right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
-.pname{font-size:15px;font-weight:700}
-.prole{font-size:12px;opacity:.85}
-.qr{margin-top:4px;background:#fff;color:#0f172a;border-radius:10px;padding:5px 8px;display:none;align-items:center;gap:6px;font-size:10.5px;font-weight:800}
+.bname{font-size:17px;font-weight:800}
+.bsub{font-size:10px;letter-spacing:.07em;text-transform:uppercase;opacity:.9;margin-top:3px}
+.btag{font-size:11.5px;font-style:italic;opacity:.92;margin-top:3px}
+.right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.pname{font-size:15px;font-weight:800}
+.prole{font-size:11.5px;opacity:.9}
+.qr{margin-top:4px;background:#fff;color:#0f172a;border-radius:9px;padding:4px 7px;display:none;align-items:center;gap:5px;font-size:10px;font-weight:800}
 .qr.show{display:inline-flex}
-.qr img{width:32px;height:32px;object-fit:contain}
+.qr img{width:28px;height:28px;object-fit:contain}
 .clist{display:flex;flex-direction:column;gap:5px;font-size:12.5px}
 .crow{display:flex;align-items:center;gap:7px}
 .crow.hide{display:none}
-.btitle{font-size:13px;font-weight:800;opacity:.9;align-self:flex-start}
-.s-front,.s-back{display:none;width:100%}
-body.soc .std-f,body.soc .std-b{display:none}
-body.soc .s-front{display:block}
-body.soc .s-back{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.ig-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-.ig-ava{width:34px;height:34px;border-radius:50%;object-fit:cover;display:none;border:2px solid rgba(255,255,255,.65)}
-.ig-ava.show{display:block}
-.ig-h{font-size:12.5px;font-weight:800}
-.ig-s{font-size:9.5px;opacity:.88}
-.ig-bio{font-size:10px;margin-bottom:7px;opacity:.95}
-.ig-g{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-.ig-t{height:28px;border-radius:5px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700}
-.sb-q{background:#fff;color:#0f172a;border-radius:12px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:78px}
-.sb-q img{width:56px;height:56px;object-fit:contain;display:none}
-.sb-q img.show{display:block}
-.sb-q span{font-size:9px;font-weight:900}
+.btitle{font-size:14px;font-weight:800;opacity:.95;align-self:flex-start}
 .btns{margin-top:16px;display:flex;gap:8px;justify-content:center}
 button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer}
-.t01{background:linear-gradient(135deg,#4a0e2e,#7c1d52 55%,#32061e);color:#fff}
-.t02{background:linear-gradient(135deg,#072615,#134e2e 55%,#04170d);color:#fff}
-.t03{background:linear-gradient(135deg,#0f172a,#1d4ed8 60%,#0b1120);color:#fff}
-.t04{background:linear-gradient(135deg,#fff,#f1f5f9);color:#0f172a}
-.t05{background:linear-gradient(135deg,#18181b,#27272a 55%,#09090b);color:#facc15}
-.t06{background:linear-gradient(135deg,#0f172a,#1e293b 55%,#020617);color:#38bdf8}
-.t07{background:linear-gradient(135deg,#7c2d12,#c2410c 55%,#431407);color:#fff}
-.t08{background:linear-gradient(135deg,#134e4a,#0f766e 55%,#042f2e);color:#fff}
-.t09{background:linear-gradient(135deg,#312e81,#4338ca 55%,#1e1b4b);color:#fff}
-.t10{background:linear-gradient(135deg,#881337,#be123c 55%,#4c0519);color:#fff}
-.t11{background:linear-gradient(135deg,#fef3c7,#fde68a);color:#451a03}
-.t12{background:linear-gradient(135deg,#e0f2fe,#bae6fd);color:#0c4a6e}
-.t13{background:linear-gradient(135deg,#dcfce7,#bbf7d0);color:#14532d}
-.t14{background:linear-gradient(135deg,#fae8ff,#f5d0fe);color:#4a044e}
-.t15{background:linear-gradient(135deg,#1e1b4b,#701a75 55%,#090d16);color:#fff}
-.t16{background:linear-gradient(135deg,#1e293b,#0f766e 55%,#090d16);color:#fff}
-.t17{background:linear-gradient(135deg,#292524,#78716c 55%,#1c1917);color:#fafaf9}
-.t18{background:linear-gradient(135deg,#042f2e,#1d4ed8 55%,#090d16);color:#fff}
-.t19{background:linear-gradient(135deg,#3f3f46,#18181b 55%,#09090b);color:#f4f4f5}
-.t20{background:linear-gradient(135deg,#172554,#0e7490 55%,#082f49);color:#fff}
-.t21{background:linear-gradient(145deg,#fff,#f8fafc 70%,#fce7f3);color:#1e293b}
-.t22{background:linear-gradient(135deg,#be185d,#ec4899 55%,#831843);color:#fff}
-.t23{background:linear-gradient(135deg,#090d16,#1e1b4b 55%,#3b0764);color:#f5d0fe}
-.t24{background:linear-gradient(90deg,#fff 0%,#fff 56%,#0f172a 56%,#0f172a 100%);color:#0f172a}
-.t24 .right,.t24 .btitle{color:#fff}
-.t25{background:linear-gradient(90deg,#fff 0%,#fff 58%,#f59e0b 58%,#0f172a 63%,#0f172a 100%);color:#0f172a}
-.t25 .right,.t25 .btitle{color:#fef08a}
-.t26{background:linear-gradient(135deg,#111827,#1f2937 50%,#451a03);color:#fde68a}
-.t27{background:linear-gradient(145deg,#0b0f19,#1e1b4b 58%,#311042);color:#fff}
-.t28{background:linear-gradient(145deg,#9d174d,#db2777 55%,#701a75);color:#fff}
-.t29{background:linear-gradient(145deg,#fff,#f8fafc 65%,#fce7f3);color:#0f172a}
-.t29 .ig-t{background:#fff;color:#0f172a}
-.t30{background:linear-gradient(145deg,#111827,#064e3b 58%,#022c22);color:#ecfdf5}
+.t31{background:linear-gradient(135deg,#04142c,#092550 58%,#020b18);color:#fff}
+.t32{background:linear-gradient(90deg,#fff 0%,#fff 55%,#111827 55%,#020617 100%);color:#0f172a}
+.t32 .right,.t32 .btitle{color:#fff}
+.t33{background:linear-gradient(180deg,#fff 0%,#f1f5f9 72%,#16a34a 72%,#15803d 100%);color:#0f172a}
+.t34{background:linear-gradient(135deg,#090d16,#1e293b 58%,#451a03);color:#facc15}
+.t35{background:linear-gradient(180deg,#fff 0%,#f8fafc 76%,#2563eb 76%,#1d4ed8 100%);color:#0f172a}
+.t36{background:linear-gradient(90deg,#061830 0%,#0f294a 56%,#111827 56%,#020617 100%);color:#facc15}
+.t37{background:linear-gradient(180deg,#fff 0%,#f8fafc 76%,#dc2626 76%,#991b1b 100%);color:#0f172a}
+.t38{background:linear-gradient(135deg,#fff 0%,#f0fdf4 68%,#22c55e 68%,#15803d 100%);color:#0f172a}
+.t39{background:linear-gradient(135deg,#09090b,#18181b 58%,#422006);color:#fde68a}
+.t40{background:linear-gradient(180deg,#fff 0%,#eff6ff 76%,#1d4ed8 76%,#1e3a8a 100%);color:#0f172a}
 </style>
 </head>
 <body>
 <div class="scene" id="sc"><div class="card" id="cd">
-  <div class="face" id="f1">
-    <div class="inner std-f"><div class="left"><img class="logo" id="lg" alt="" /><div><div class="bname" id="co"></div><div class="bsub" id="su"></div><div class="btag" id="tg"></div></div></div><div class="right"><div class="pname" id="nm"></div><div class="prole" id="rl"></div><div class="qr" id="qrb"><img id="qri" alt="" /><span>SCAN</span></div></div></div>
-    <div class="s-front"><div class="ig-top"><img class="ig-ava" id="iga" alt="" /><div><div class="ig-h" id="igh"></div><div class="ig-s"><span id="ign"></span> <span id="igr"></span></div></div></div><div class="ig-bio"><span id="igs"></span> <span id="igt"></span></div><div class="ig-g"><div class="ig-t">✦ 01</div><div class="ig-t">✦ 02</div><div class="ig-t">✦ 03</div></div></div>
+  <div class="slab" style="transform:translateZ(3px)"></div>
+  <div class="slab" style="transform:translateZ(0px)"></div>
+  <div class="slab" style="transform:translateZ(-3px)"></div>
+  <div class="face front" id="f1">
+    <div class="inner"><div class="left"><img class="logo" id="lg" alt="" /><div><div class="bname" id="co"></div><div class="bsub" id="su"></div><div class="btag" id="tg"></div></div></div><div class="right"><div class="pname" id="nm"></div><div class="prole" id="rl"></div><div class="qr" id="qrb"><img id="qri" alt="" /><span>SCAN</span></div></div></div>
     <img id="pf" alt="" />
   </div>
   <div class="face back" id="f2">
-    <div class="inner std-b"><div class="clist"><div class="crow" id="rp">📞 <span id="ph"></span></div><div class="crow" id="re">✉️ <span id="em"></span></div><div class="crow" id="rw">🌐 <span id="wb"></span></div><div class="crow" id="rlo">📍 <span id="lo"></span></div></div><div class="btitle" id="cob"></div></div>
-    <div class="s-back"><div class="clist"><div class="crow" id="rp2">📞 <span id="ph2"></span></div><div class="crow" id="re2">✉️ <span id="em2"></span></div><div class="crow" id="rw2">🌐 <span id="wb2"></span></div><div class="crow" id="rlo2">📍 <span id="lo2"></span></div></div><div class="sb-q"><img id="qri2" alt="" /><span>SCAN QR</span></div></div>
+    <div class="inner"><div class="clist"><div class="crow" id="rp">📞 <span id="ph"></span></div><div class="crow" id="re">✉️ <span id="em"></span></div><div class="crow" id="rw">🌐 <span id="wb"></span></div><div class="crow" id="rlo">📍 <span id="lo"></span></div></div><div class="btitle" id="cob"></div></div>
     <img id="pb" alt="" />
   </div>
 </div></div>
@@ -1343,25 +1452,23 @@ button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255
 const D=${payload};
 const f1=document.getElementById("f1"),f2=document.getElementById("f2");
 if(D.mode==="creative"){
-  f1.className="face photo";
+  f1.className="face front photo";
   f2.className="face back photo";
-  document.querySelectorAll("#f1 .inner,#f1 .s-front,#f2 .inner,#f2 .s-back").forEach(e=>e.style.display="none");
+  document.querySelectorAll("#f1 .inner,#f2 .inner").forEach(e=>e.style.display="none");
   if(D.creativeFrontUrl){const i=document.getElementById("pf");i.src=D.creativeFrontUrl;i.classList.add("show");}
   if(D.creativeBackUrl){const i=document.getElementById("pb");i.src=D.creativeBackUrl;i.classList.add("show");}
 }else{
   document.getElementById("pf").style.display="none";
   document.getElementById("pb").style.display="none";
-  if(["t27","t28","t29","t30"].includes(D.theme))document.body.classList.add("soc");
-  f1.className="face styled "+(D.theme||"t29");
-  f2.className="face back styled "+(D.theme||"t29");
+  const th=D.theme||"t31";
+  f1.className="face front styled "+th;
+  f2.className="face back styled "+th;
   function st(id,v){const e=document.getElementById(id);if(!e)return;e.textContent=v||"";e.style.display=v?"":"none";}
   function rw(r,s,v){document.getElementById(s).textContent=v||"";document.getElementById(r).classList.toggle("hide",!v);}
   st("co",D.company);st("cob",D.company);st("nm",D.name);st("rl",D.role);st("su",D.subtitle);st("tg",D.tagline);
-  st("igh",D.company);st("ign",D.name);st("igr",D.role);st("igs",D.subtitle);st("igt",D.tagline);
   rw("rp","ph",D.phone);rw("re","em",D.email);rw("rw","wb",D.website);rw("rlo","lo",D.location);
-  rw("rp2","ph2",D.phone);rw("re2","em2",D.email);rw("rw2","wb2",D.website);rw("rlo2","lo2",D.location);
-  if(D.logoDataUrl){["lg","iga"].forEach(id=>{const l=document.getElementById(id);if(l){l.src=D.logoDataUrl;l.classList.add("show");}});}
-  if(D.qrDataUrl){["qri","qri2"].forEach(id=>{const q=document.getElementById(id);if(q){q.src=D.qrDataUrl;q.classList.add("show");}});document.getElementById("qrb").classList.add("show");}
+  if(D.logoDataUrl){const l=document.getElementById("lg");l.src=D.logoDataUrl;l.classList.add("show");}
+  if(D.qrDataUrl){const q=document.getElementById("qri");q.src=D.qrDataUrl;q.classList.add("show");document.getElementById("qrb").classList.add("show");}
 }
 let ry=0,rx=0,drag=false,sx=0,sy=0,sp=false,raf=null;
 const sc=document.getElementById("sc"),cd=document.getElementById("cd");
@@ -1390,7 +1497,7 @@ sc.addEventListener("pointerup",()=>drag=false);
     document.getElementById("btn-copy-url").addEventListener("click", async () => {
       const shareObj = {
         mode: state.mode === "creative" ? "creative" : "360",
-        theme: state.theme, name: state.name, role: state.role, company: state.company,
+        theme: state.theme, font: state.font, name: state.name, role: state.role, company: state.company,
         subtitle: state.subtitle, tagline: state.tagline, phone: state.phone,
         email: state.email, website: state.website, location: state.location
       };
@@ -1409,7 +1516,8 @@ sc.addEventListener("pointerup",()=>drag=false);
       try {
         const parsed = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(6)))));
         Object.assign(state, parsed);
-        themeSel.value = state.theme || "t29";
+        themeSel.value = state.theme || "t31";
+        if (state.font) fontSel.value = state.font;
         syncChips();
         document.body.classList.add("viewer-only");
         setMode(state.mode === "creative" ? "creative" : "360");
