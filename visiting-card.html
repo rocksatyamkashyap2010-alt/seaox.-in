@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>360° Visiting Card Studio (Front + Back)</title>
+  <title>Visiting Card Studio — 360° & Normal</title>
   <style>
     :root {
       --bg: #eef2f6;
@@ -23,8 +23,46 @@
       padding: 16px;
       line-height: 1.45;
     }
+    .top-bar {
+      max-width: 1120px;
+      margin: 0 auto 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    }
+    .top-title { font-size: 17px; font-weight: 800; }
+    .mode-switch {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: #334155;
+      padding: 8px 16px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+
     .layout {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: 1fr;
@@ -33,7 +71,8 @@
     @media (min-width: 900px) {
       .layout { grid-template-columns: 380px 1fr; align-items: start; }
     }
-    body.viewer-only .editor-panel { display: none; }
+    body.viewer-only .editor-panel,
+    body.viewer-only .top-bar { display: none; }
     body.viewer-only .layout { max-width: 680px; grid-template-columns: 1fr; }
 
     .card-panel {
@@ -43,10 +82,7 @@
       padding: 18px;
       box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
     }
-    h1 { font-size: 20px; margin-bottom: 4px; }
-    .sub { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
-
-    .field { margin-bottom: 11px; }
+    .field { margin-bottom: 10px; }
     label {
       display: block;
       font-size: 11px;
@@ -66,32 +102,22 @@
       background: #fff;
       outline: none;
     }
-    input.is-sample {
-      color: #64748b;
-      font-style: italic;
-    }
+    input.is-sample { color: #64748b; font-style: italic; }
     input:focus, select:focus {
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
-    .hint { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .hint { font-size: 11px; color: var(--muted); margin-top: 4px; }
 
-    .btn-group {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
     button {
       border: none;
       border-radius: 10px;
-      padding: 10px 14px;
+      padding: 9px 14px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.15s ease, transform 0.1s ease;
     }
-    button:active { transform: scale(0.98); }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-dark); }
     .btn-emerald { background: #059669; color: #fff; }
@@ -99,12 +125,11 @@
     .btn-light { background: #e2e8f0; color: #0f172a; }
     .btn-light:hover { background: #cbd5e1; }
 
-    /* 3D 360 Stage */
-    .stage-wrap {
-      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%);
+    /* 3D Card Stage - Clean Card Focus */
+    .stage-360 {
+      background: radial-gradient(circle at top, #1e293b 0%, #090d16 100%);
       border-radius: 18px;
-      padding: 24px 16px;
-      color: #fff;
+      padding: 28px 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -112,28 +137,13 @@
       user-select: none;
       touch-action: none;
     }
-    .stage-top {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 12px;
-      color: #cbd5e1;
-    }
-    .angle-pill {
-      background: rgba(255,255,255,0.12);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 600;
-      color: #fff;
-    }
+    body:not(.mode-360) .stage-360 { display: none; }
+
     .scene {
       width: 100%;
       max-width: 420px;
-      height: 240px;
-      perspective: 1200px;
+      height: 242px;
+      perspective: 1300px;
       cursor: grab;
     }
     .scene:active { cursor: grabbing; }
@@ -142,7 +152,7 @@
       height: 100%;
       position: relative;
       transform-style: preserve-3d;
-      transition: transform 0.08s linear;
+      transition: transform 0.06s linear;
     }
     .card-3d.smooth {
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
@@ -158,59 +168,95 @@
       justify-content: space-between;
       align-items: center;
       gap: 14px;
-      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.45);
       overflow: hidden;
+      box-shadow:
+        0 24px 48px rgba(0, 0, 0, 0.48),
+        0 2px 0 rgba(255, 255, 255, 0.25) inset,
+        0 -4px 12px rgba(0, 0, 0, 0.28) inset;
     }
-    .card-back {
-      transform: rotateY(180deg);
+    .card-face::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.03) 45%, rgba(0,0,0,0.12) 100%);
+      pointer-events: none;
+    }
+    .card-back { transform: rotateY(180deg); }
+
+    .mini-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .mini-controls button {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+    .mini-controls button.active {
+      background: var(--accent);
+      border-color: var(--accent);
     }
 
-    /* Themes */
-    .theme-pink .card-face {
-      background: linear-gradient(135deg, #4a0e2e 0%, #7c1d52 55%, #32061e 100%);
-      color: #ffffff;
-      border: 1px solid rgba(255,255,255,0.16);
+    /* Normal Card Mode (Front & Back side-by-side / stacked cleanly) */
+    .stage-normal {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
     }
-    .theme-green .card-face {
-      background: linear-gradient(135deg, #072615 0%, #134e2e 55%, #04170d 100%);
-      color: #ffffff;
-      border: 1px solid rgba(255,255,255,0.16);
+    @media (min-width: 700px) {
+      .stage-normal { grid-template-columns: 1fr 1fr; }
     }
-    .theme-royal .card-face {
-      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 60%, #0b1120 100%);
-      color: #ffffff;
-      border: 1px solid rgba(255,255,255,0.18);
+    body.mode-360 .stage-normal { display: none; }
+
+    .normal-card {
+      position: relative;
+      height: 220px;
+      border-radius: 16px;
+      padding: 20px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      overflow: hidden;
+      box-shadow:
+        0 14px 30px rgba(15, 23, 42, 0.16),
+        0 1px 0 rgba(255, 255, 255, 0.28) inset;
     }
-    .theme-white .card-face {
-      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
+    .normal-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.02) 50%, rgba(0,0,0,0.1) 100%);
+      pointer-events: none;
     }
 
+    /* Card Internal Typography & Layout */
+    .c-inner { position: relative; z-index: 1; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .brand-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .logo-img {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       border-radius: 12px;
       object-fit: cover;
-      background: rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.15);
       display: none;
       flex-shrink: 0;
     }
     .logo-img.visible { display: block; }
-    .brand-name { font-size: 19px; font-weight: 800; line-height: 1.2; word-break: break-word; }
-    .brand-sub { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; margin-top: 3px; }
+    .brand-name { font-size: 18.5px; font-weight: 800; line-height: 1.2; word-break: break-word; }
+    .brand-sub { font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; margin-top: 3px; }
     .brand-tag { font-size: 12px; font-style: italic; opacity: 0.9; margin-top: 4px; }
 
-    .right-col {
-      text-align: right;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-    .person-name { font-size: 15.5px; font-weight: 700; }
+    .right-col { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
+    .person-name { font-size: 15px; font-weight: 700; }
     .person-role { font-size: 12px; opacity: 0.85; }
     .qr-pill {
       margin-top: 4px;
@@ -221,39 +267,61 @@
       display: none;
       align-items: center;
       gap: 6px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
     }
     .qr-pill.visible { display: inline-flex; }
-    .qr-pill img { width: 34px; height: 34px; object-fit: contain; }
+    .qr-pill img { width: 32px; height: 32px; object-fit: contain; }
 
-    .back-wrap {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
     .contact-list { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
     .c-row { display: flex; align-items: center; gap: 8px; word-break: break-word; }
     .c-row.hidden-field { display: none; }
     .back-title { font-size: 13px; font-weight: 800; opacity: 0.9; align-self: flex-start; text-align: right; }
 
-    .stage-controls {
-      display: flex;
+    /* 20 Professional Card Themes */
+    .t01 { background: linear-gradient(135deg, #4a0e2e 0%, #7c1d52 55%, #32061e 100%); color: #fff; border: 1px solid rgba(255,255,255,0.18); }
+    .t02 { background: linear-gradient(135deg, #072615 0%, #134e2e 55%, #04170d 100%); color: #fff; border: 1px solid rgba(255,255,255,0.18); }
+    .t03 { background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 60%, #0b1120 100%); color: #fff; border: 1px solid rgba(255,255,255,0.18); }
+    .t04 { background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%); color: #0f172a; border: 1px solid #cbd5e1; }
+    .t05 { background: linear-gradient(135deg, #18181b 0%, #27272a 55%, #09090b 100%); color: #facc15; border: 1px solid rgba(250,204,21,0.35); }
+    .t06 { background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #020617 100%); color: #38bdf8; border: 1px solid rgba(56,189,248,0.35); }
+    .t07 { background: linear-gradient(135deg, #7c2d12 0%, #c2410c 55%, #431407 100%); color: #fff; border: 1px solid rgba(255,255,255,0.18); }
+    .t08 { background: linear-gradient(135deg, #134e4a 0%, #0f766e 55%, #042f2e 100%); color: #fff; border: 1px solid rgba(255,255,255,0.18); }
+    .t09 { background: linear-gradient(135deg, #312e81 0%, #4338ca 55%, #1e1b4b 100%); color: #fff; border: 1px solid rgba(255,255,255,0.18); }
+    .t10 { background: linear-gradient(135deg, #881337 0%, #be123c 55%, #4c0519 100%); color: #fff; border: 1px solid rgba(255,255,255,0.18); }
+    .t11 { background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); color: #451a03; border: 1px solid #f59e0b; }
+    .t12 { background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%); color: #0c4a6e; border: 1px solid #7dd3fc; }
+    .t13 { background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%); color: #14532d; border: 1px solid #86efac; }
+    .t14 { background: linear-gradient(135deg, #fae8ff 0%, #f5d0fe 100%); color: #4a044e; border: 1px solid #e879f9; }
+    .t15 { background: linear-gradient(135deg, #1e1b4b 0%, #701a75 55%, #090d16 100%); color: #fff; border: 1px solid rgba(255,255,255,0.18); }
+    .t16 { background: linear-gradient(135deg, #1e293b 0%, #0f766e 55%, #090d16 100%); color: #fff; border: 1px solid rgba(255,255,255,0.18); }
+    .t17 { background: linear-gradient(135deg, #292524 0%, #78716c 55%, #1c1917 100%); color: #fafaf9; border: 1px solid rgba(255,255,255,0.2); }
+    .t18 { background: linear-gradient(135deg, #042f2e 0%, #1d4ed8 55%, #090d16 100%); color: #fff; border: 1px solid rgba(255,255,255,0.18); }
+    .t19 { background: linear-gradient(135deg, #3f3f46 0%, #18181b 55%, #09090b 100%); color: #f4f4f5; border: 1px solid rgba(255,255,255,0.2); }
+    .t20 { background: linear-gradient(135deg, #172554 0%, #0e7490 55%, #082f49 100%); color: #fff; border: 1px solid rgba(255,255,255,0.18); }
+
+    .design-grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
       gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
     }
-    .stage-controls button {
-      background: rgba(255,255,255,0.14);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.2);
-      padding: 7px 12px;
-      font-size: 12px;
+    .design-chip {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #0f172a;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
     }
-    .stage-controls button:hover { background: rgba(255,255,255,0.24); }
-    .stage-controls button.active { background: var(--accent); border-color: var(--accent); }
+    .design-chip.active {
+      border-color: var(--accent);
+      background: #eff6ff;
+      color: var(--accent-dark);
+    }
 
     .share-box {
       margin-top: 14px;
@@ -263,25 +331,24 @@
       padding: 12px;
       font-size: 12.5px;
     }
-    .share-box strong { display: block; margin-bottom: 4px; }
     .status-msg { margin-top: 8px; font-size: 12px; color: #047857; font-weight: 600; }
   </style>
 </head>
-<body>
+<body class="mode-360">
+  <div class="top-bar">
+    <div class="top-title">Visiting Card Studio</div>
+    <div class="mode-switch">
+      <button type="button" class="mode-btn active" id="btn-mode-360">360° 3D Card</button>
+      <button type="button" class="mode-btn" id="btn-mode-normal">Normal Card</button>
+    </div>
+  </div>
+
   <div class="layout">
     <!-- Left Form Panel -->
     <div class="card-panel editor-panel">
-      <h1>360° Visiting Card Studio</h1>
-      <p class="sub">Kisi bhi box par tap/click karte hi pre-filled sample detail type karne se pehle hi hat jayegi. Optional fields khali chhod sakte hain.</p>
-
       <div class="field">
-        <label for="inp-theme">Card Color Theme</label>
-        <select id="inp-theme">
-          <option value="theme-pink">Vibrant Pink Edition</option>
-          <option value="theme-green">Deep Green Edition</option>
-          <option value="theme-royal">Royal Blue Edition</option>
-          <option value="theme-white">Clean White Edition</option>
-        </select>
+        <label for="inp-theme">20 Professional Card Designs</label>
+        <select id="inp-theme"></select>
       </div>
 
       <div class="field">
@@ -301,12 +368,12 @@
 
       <div class="field">
         <label for="inp-subtitle">Subtitle (Optional)</label>
-        <input type="text" id="inp-subtitle" value="WHOLESALE & RETAIL" placeholder="Optional subtitle (khali chhod sakte hain)" />
+        <input type="text" id="inp-subtitle" value="WHOLESALE & RETAIL" placeholder="Optional subtitle" />
       </div>
 
       <div class="field">
         <label for="inp-tagline">Tagline (Optional)</label>
-        <input type="text" id="inp-tagline" value="Quality & Trust" placeholder="Optional tagline (khali chhod sakte hain)" />
+        <input type="text" id="inp-tagline" value="Quality & Trust" placeholder="Optional tagline" />
       </div>
 
       <div class="field">
@@ -316,12 +383,12 @@
 
       <div class="field">
         <label for="inp-email">Email (Optional)</label>
-        <input type="email" id="inp-email" value="info@example.com" placeholder="Email (optional — khali ya none chhod dein)" />
+        <input type="email" id="inp-email" value="info@example.com" placeholder="Email (optional ya none)" />
       </div>
 
       <div class="field">
         <label for="inp-website">Website (Optional)</label>
-        <input type="text" id="inp-website" value="www.example.com" placeholder="Website (optional — khali ya none chhod dein)" />
+        <input type="text" id="inp-website" value="www.example.com" placeholder="Website (optional ya none)" />
       </div>
 
       <div class="field">
@@ -330,12 +397,12 @@
       </div>
 
       <div class="field">
-        <label for="inp-logo">Apna Logo Upload Karein (Optional)</label>
+        <label for="inp-logo">Logo Upload (Optional)</label>
         <input type="file" id="inp-logo" accept="image/*" />
       </div>
 
       <div class="field">
-        <label for="inp-qr">QR Code Upload Karein (Optional)</label>
+        <label for="inp-qr">QR Code Upload (Optional)</label>
         <input type="file" id="inp-qr" accept="image/*" />
       </div>
 
@@ -344,75 +411,130 @@
       </div>
     </div>
 
-    <!-- Right 360 Preview & Share/Download Panel -->
+    <!-- Right Card Preview Panel -->
     <div class="card-panel">
-      <div class="stage-wrap theme-pink" id="stage-wrap">
-        <div class="stage-top">
-          <span>👆 Ungli ya Mouse se card ko 360° ghumayein</span>
-          <span class="angle-pill" id="angle-readout">0° (Front)</span>
-        </div>
-
+      <!-- 360° 3D View -->
+      <div class="stage-360">
         <div class="scene" id="scene">
           <div class="card-3d" id="card-3d">
-            <!-- FRONT SIDE -->
-            <div class="card-face card-front">
-              <div class="brand-left">
-                <img class="logo-img" id="out-logo" alt="Logo" />
-                <div>
-                  <div class="brand-name" id="out-company">Shree Traders</div>
-                  <div class="brand-sub" id="out-subtitle"></div>
-                  <div class="brand-tag" id="out-tagline"></div>
+            <div class="card-face card-front theme-slot t01">
+              <div class="c-inner">
+                <div class="brand-left">
+                  <img class="logo-img out-logo" alt="Logo" />
+                  <div>
+                    <div class="brand-name out-company"></div>
+                    <div class="brand-sub out-subtitle"></div>
+                    <div class="brand-tag out-tagline"></div>
+                  </div>
                 </div>
-              </div>
-              <div class="right-col">
-                <div class="person-name" id="out-name">Rahul Sharma</div>
-                <div class="person-role" id="out-role"></div>
-                <div class="qr-pill" id="out-qr-box">
-                  <img id="out-qr" alt="QR" />
-                  <span>SCAN</span>
+                <div class="right-col">
+                  <div class="person-name out-name"></div>
+                  <div class="person-role out-role"></div>
+                  <div class="qr-pill out-qr-box">
+                    <img class="out-qr" alt="QR" />
+                    <span>SCAN</span>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <!-- BACK SIDE -->
-            <div class="card-face card-back">
-              <div class="back-wrap">
+            <div class="card-face card-back theme-slot t01">
+              <div class="c-inner">
                 <div class="contact-list">
-                  <div class="c-row" id="row-phone">📞 <span id="out-phone"></span></div>
-                  <div class="c-row" id="row-email">✉️ <span id="out-email"></span></div>
-                  <div class="c-row" id="row-website">🌐 <span id="out-website"></span></div>
-                  <div class="c-row" id="row-location">📍 <span id="out-location"></span></div>
+                  <div class="c-row row-phone">📞 <span class="out-phone"></span></div>
+                  <div class="c-row row-email">✉️ <span class="out-email"></span></div>
+                  <div class="c-row row-website">🌐 <span class="out-website"></span></div>
+                  <div class="c-row row-location">📍 <span class="out-location"></span></div>
                 </div>
-                <div class="back-title" id="out-company-back">Shree Traders</div>
+                <div class="back-title out-company"></div>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="stage-controls">
-          <button type="button" id="btn-front">Front (0°)</button>
-          <button type="button" id="btn-back">Back (180°)</button>
-          <button type="button" id="btn-spin">Auto 360° Spin: OFF</button>
-          <button type="button" id="btn-reset-angle">Reset Angle</button>
+        <div class="mini-controls">
+          <button type="button" id="btn-front">Front</button>
+          <button type="button" id="btn-back">Back</button>
+          <button type="button" id="btn-spin">360° Spin</button>
+          <button type="button" id="btn-reset-angle">Reset</button>
         </div>
       </div>
 
+      <!-- Normal Card View (Front + Back) -->
+      <div class="stage-normal">
+        <div class="normal-card theme-slot t01">
+          <div class="c-inner">
+            <div class="brand-left">
+              <img class="logo-img out-logo" alt="Logo" />
+              <div>
+                <div class="brand-name out-company"></div>
+                <div class="brand-sub out-subtitle"></div>
+                <div class="brand-tag out-tagline"></div>
+              </div>
+            </div>
+            <div class="right-col">
+              <div class="person-name out-name"></div>
+              <div class="person-role out-role"></div>
+              <div class="qr-pill out-qr-box">
+                <img class="out-qr" alt="QR" />
+                <span>SCAN</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="normal-card theme-slot t01">
+          <div class="c-inner">
+            <div class="contact-list">
+              <div class="c-row row-phone">📞 <span class="out-phone"></span></div>
+              <div class="c-row row-email">✉️ <span class="out-email"></span></div>
+              <div class="c-row row-website">🌐 <span class="out-website"></span></div>
+              <div class="c-row row-location">📍 <span class="out-location"></span></div>
+            </div>
+            <div class="back-title out-company"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 20 Designs Quick Picker -->
+      <div class="design-grid editor-panel" id="design-grid"></div>
+
+      <!-- Share & 360° HTML Export -->
       <div class="share-box editor-panel">
-        <strong>Kisi Ko Bhejne Par Bhi 360° Ghoome — 2 Tarike:</strong>
-        <div class="btn-group">
-          <button type="button" class="btn-emerald" id="btn-download-360">⬇ Download 360° Interactive Card (.html)</button>
-          <button type="button" class="btn-primary" id="btn-copy-link">🔗 Copy 360° Share Link</button>
+        <div class="btn-group" style="margin-top:0;">
+          <button type="button" class="btn-emerald" id="btn-download-360">Download 360° Card (.html)</button>
+          <button type="button" class="btn-primary" id="btn-copy-link">Copy 360° Share Link</button>
         </div>
-        <div class="hint" style="margin-top:6px;">
-          • <b>360° Interactive Card (.html):</b> Is file ko WhatsApp/Telegram par bhej dein—jiske paas jayegi woh open karke ungli se 360° ghuma sakega (logo aur QR ke saath).<br/>
-          • <b>Copy 360° Share Link:</b> Link kholte hi card seedha 360° mode mein khulega.
-        </div>
+        <div class="hint">360° Card (.html) ya Share Link bhejne par receiver bhi card ko 360° ghuma sakega.</div>
         <div class="status-msg" id="status-msg"></div>
       </div>
     </div>
   </div>
 
   <script>
+    const DESIGNS = [
+      ["t01", "01. Velvet Berry"],
+      ["t02", "02. Emerald Forest"],
+      ["t03", "03. Royal Sapphire"],
+      ["t04", "04. Crisp Ivory"],
+      ["t05", "05. Obsidian Gold"],
+      ["t06", "06. Carbon Cyan"],
+      ["t07", "07. Terracotta"],
+      ["t08", "08. Deep Teal"],
+      ["t09", "09. Indigo Pulse"],
+      ["t10", "10. Crimson Silk"],
+      ["t11", "11. Warm Champagne"],
+      ["t12", "12. Sky Mist"],
+      ["t13", "13. Mint Leaf"],
+      ["t14", "14. Orchid Pastel"],
+      ["t15", "15. Midnight Plum"],
+      ["t16", "16. Slate Teal"],
+      ["t17", "17. Mocha Stone"],
+      ["t18", "18. Marine Cobalt"],
+      ["t19", "19. Graphite Noir"],
+      ["t20", "20. Ocean Navy"]
+    ];
+
     function cleanOptional(val) {
       const s = (val || "").trim();
       if (!s) return "";
@@ -421,7 +543,7 @@
     }
 
     const state = {
-      theme: "theme-pink",
+      theme: "t01",
       name: "",
       role: "",
       company: "",
@@ -435,8 +557,50 @@
       qrDataUrl: ""
     };
 
+    const themeSelect = document.getElementById("inp-theme");
+    const designGrid = document.getElementById("design-grid");
+
+    DESIGNS.forEach(([cls, label], idx) => {
+      const opt = document.createElement("option");
+      opt.value = cls;
+      opt.textContent = label;
+      themeSelect.appendChild(opt);
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "design-chip" + (idx === 0 ? " active" : "");
+      btn.dataset.theme = cls;
+      btn.textContent = label;
+      btn.addEventListener("click", () => {
+        state.theme = cls;
+        themeSelect.value = cls;
+        highlightDesignChip();
+        renderCard();
+      });
+      designGrid.appendChild(btn);
+    });
+
+    function highlightDesignChip() {
+      document.querySelectorAll(".design-chip").forEach((b) => {
+        b.classList.toggle("active", b.dataset.theme === state.theme);
+      });
+    }
+
+    // Mode switcher (360° 3D vs Normal)
+    const btnMode360 = document.getElementById("btn-mode-360");
+    const btnModeNormal = document.getElementById("btn-mode-normal");
+    btnMode360.addEventListener("click", () => {
+      document.body.classList.add("mode-360");
+      btnMode360.classList.add("active");
+      btnModeNormal.classList.remove("active");
+    });
+    btnModeNormal.addEventListener("click", () => {
+      document.body.classList.remove("mode-360");
+      btnModeNormal.classList.add("active");
+      btnMode360.classList.remove("active");
+    });
+
     const inputs = {
-      theme: document.getElementById("inp-theme"),
       name: document.getElementById("inp-name"),
       role: document.getElementById("inp-role"),
       company: document.getElementById("inp-company"),
@@ -456,19 +620,23 @@
       syncStateFromInputs();
     }
 
-    // Automatically wipe pre-filled sample details BEFORE the user starts typing (on focus/tap/pointerdown)
     Object.values(inputs).forEach((el) => {
-      if (el.tagName !== "INPUT") return;
       el.dataset.sampleCleared = "false";
       el.classList.add("is-sample");
-
       el.addEventListener("pointerdown", () => clearSampleBeforeTyping(el));
       el.addEventListener("focus", () => clearSampleBeforeTyping(el));
       el.addEventListener("keydown", () => clearSampleBeforeTyping(el));
+      el.addEventListener("input", syncStateFromInputs);
+      el.addEventListener("change", syncStateFromInputs);
+    });
+
+    themeSelect.addEventListener("change", () => {
+      state.theme = themeSelect.value || "t01";
+      highlightDesignChip();
+      renderCard();
     });
 
     function syncStateFromInputs() {
-      state.theme = inputs.theme.value || "theme-pink";
       state.name = cleanOptional(inputs.name.value);
       state.role = cleanOptional(inputs.role.value);
       state.company = cleanOptional(inputs.company.value);
@@ -481,93 +649,85 @@
       renderCard();
     }
 
-    function setElText(id, val, fallback = "") {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const finalVal = val || fallback;
-      el.textContent = finalVal;
-      el.style.display = finalVal ? "" : "none";
+    function setClassText(cls, val) {
+      document.querySelectorAll(cls).forEach((el) => {
+        el.textContent = val || "";
+        el.style.display = val ? "" : "none";
+      });
     }
 
-    function setContactRow(rowId, spanId, val) {
-      const row = document.getElementById(rowId);
-      const span = document.getElementById(spanId);
-      if (!row || !span) return;
-      span.textContent = val;
-      if (val) {
-        row.classList.remove("hidden-field");
-      } else {
-        row.classList.add("hidden-field");
-      }
+    function setClassRow(rowCls, spanCls, val) {
+      document.querySelectorAll(spanCls).forEach((sp) => { sp.textContent = val || ""; });
+      document.querySelectorAll(rowCls).forEach((row) => {
+        row.classList.toggle("hidden-field", !val);
+      });
     }
 
     function renderCard() {
-      const stageWrap = document.getElementById("stage-wrap");
-      stageWrap.className = `stage-wrap ${state.theme}`;
+      const allThemeCls = DESIGNS.map((d) => d[0]);
+      document.querySelectorAll(".theme-slot").forEach((el) => {
+        el.classList.remove(...allThemeCls);
+        el.classList.add(state.theme);
+      });
 
-      setElText("out-company", state.company, "");
-      setElText("out-company-back", state.company, "");
-      setElText("out-name", state.name, "");
-      setElText("out-role", state.role, "");
-      setElText("out-subtitle", state.subtitle, "");
-      setElText("out-tagline", state.tagline, "");
+      setClassText(".out-company", state.company);
+      setClassText(".out-name", state.name);
+      setClassText(".out-role", state.role);
+      setClassText(".out-subtitle", state.subtitle);
+      setClassText(".out-tagline", state.tagline);
 
-      setContactRow("row-phone", "out-phone", state.phone);
-      setContactRow("row-email", "out-email", state.email);
-      setContactRow("row-website", "out-website", state.website);
-      setContactRow("row-location", "out-location", state.location);
+      setClassRow(".row-phone", ".out-phone", state.phone);
+      setClassRow(".row-email", ".out-email", state.email);
+      setClassRow(".row-website", ".out-website", state.website);
+      setClassRow(".row-location", ".out-location", state.location);
 
-      const logoImg = document.getElementById("out-logo");
-      if (state.logoDataUrl) {
-        logoImg.src = state.logoDataUrl;
-        logoImg.classList.add("visible");
-      } else {
-        logoImg.removeAttribute("src");
-        logoImg.classList.remove("visible");
-      }
+      document.querySelectorAll(".out-logo").forEach((img) => {
+        if (state.logoDataUrl) {
+          img.src = state.logoDataUrl;
+          img.classList.add("visible");
+        } else {
+          img.removeAttribute("src");
+          img.classList.remove("visible");
+        }
+      });
 
-      const qrBox = document.getElementById("out-qr-box");
-      const qrImg = document.getElementById("out-qr");
-      if (state.qrDataUrl) {
-        qrImg.src = state.qrDataUrl;
-        qrBox.classList.add("visible");
-      } else {
-        qrImg.removeAttribute("src");
-        qrBox.classList.remove("visible");
-      }
+      document.querySelectorAll(".out-qr-box").forEach((box) => {
+        const qImg = box.querySelector(".out-qr");
+        if (state.qrDataUrl) {
+          if (qImg) qImg.src = state.qrDataUrl;
+          box.classList.add("visible");
+        } else {
+          if (qImg) qImg.removeAttribute("src");
+          box.classList.remove("visible");
+        }
+      });
     }
 
-    Object.values(inputs).forEach((el) => {
-      el.addEventListener("input", syncStateFromInputs);
-      el.addEventListener("change", syncStateFromInputs);
-    });
-
     document.getElementById("inp-logo").addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) { state.logoDataUrl = ""; renderCard(); return; }
+      const f = e.target.files && e.target.files[0];
+      if (!f) { state.logoDataUrl = ""; renderCard(); return; }
       const r = new FileReader();
       r.onload = (ev) => { state.logoDataUrl = ev.target.result; renderCard(); };
-      r.readAsDataURL(file);
+      r.readAsDataURL(f);
     });
 
     document.getElementById("inp-qr").addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) { state.qrDataUrl = ""; renderCard(); return; }
+      const f = e.target.files && e.target.files[0];
+      if (!f) { state.qrDataUrl = ""; renderCard(); return; }
       const r = new FileReader();
       r.onload = (ev) => { state.qrDataUrl = ev.target.result; renderCard(); };
-      r.readAsDataURL(file);
+      r.readAsDataURL(f);
     });
 
     document.getElementById("btn-reset-form").addEventListener("click", () => {
       Object.values(inputs).forEach((el) => {
-        if (el.tagName === "SELECT") {
-          el.value = "theme-pink";
-        } else {
-          el.value = "";
-          el.dataset.sampleCleared = "true";
-          el.classList.remove("is-sample");
-        }
+        el.value = "";
+        el.dataset.sampleCleared = "true";
+        el.classList.remove("is-sample");
       });
+      state.theme = "t01";
+      themeSelect.value = "t01";
+      highlightDesignChip();
       document.getElementById("inp-logo").value = "";
       document.getElementById("inp-qr").value = "";
       state.logoDataUrl = "";
@@ -575,248 +735,177 @@
       syncStateFromInputs();
     });
 
-    // 360-degree 3D rotation controller
-    let rotY = 0;
-    let rotX = 0;
-    let isDragging = false;
-    let startX = 0;
-    let startY = 0;
-    let autoSpin = false;
-    let spinRaf = null;
-
-    const sceneEl = document.getElementById("scene");
-    const card3dEl = document.getElementById("card-3d");
-    const angleReadout = document.getElementById("angle-readout");
+    // 360° Rotation Logic
+    let rotY = 0, rotX = 0, dragging = false, sx = 0, sy = 0, spinning = false, raf = null;
+    const scene = document.getElementById("scene");
+    const card3d = document.getElementById("card-3d");
     const btnSpin = document.getElementById("btn-spin");
 
-    function updateTransform(smooth = false) {
-      if (smooth) card3dEl.classList.add("smooth");
-      else card3dEl.classList.remove("smooth");
-
-      card3dEl.style.transform = `rotateX(${rotX.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg)`;
-      const norm = ((Math.round(rotY) % 360) + 360) % 360;
-      const side = (norm > 90 && norm < 270) ? "Back" : "Front";
-      angleReadout.textContent = `${norm}° (${side})`;
+    function applyRot(smooth = false) {
+      card3d.classList.toggle("smooth", smooth);
+      card3d.style.transform = `rotateX(${rotX.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg)`;
     }
-
-    function stopAutoSpin() {
-      autoSpin = false;
+    function stopSpin() {
+      spinning = false;
       btnSpin.classList.remove("active");
-      btnSpin.textContent = "Auto 360° Spin: OFF";
-      if (spinRaf) cancelAnimationFrame(spinRaf);
+      if (raf) cancelAnimationFrame(raf);
     }
-
-    function spinLoop() {
-      if (!autoSpin) return;
-      rotY = (rotY + 0.9) % 360;
-      updateTransform(false);
-      spinRaf = requestAnimationFrame(spinLoop);
+    function spinTick() {
+      if (!spinning) return;
+      rotY = (rotY + 1) % 360;
+      applyRot(false);
+      raf = requestAnimationFrame(spinTick);
     }
-
     btnSpin.addEventListener("click", () => {
-      autoSpin = !autoSpin;
-      if (autoSpin) {
-        btnSpin.classList.add("active");
-        btnSpin.textContent = "Auto 360° Spin: ON";
-        spinLoop();
-      } else {
-        stopAutoSpin();
-      }
+      spinning = !spinning;
+      btnSpin.classList.toggle("active", spinning);
+      if (spinning) spinTick(); else stopSpin();
     });
+    document.getElementById("btn-front").addEventListener("click", () => { stopSpin(); rotY = 0; rotX = 0; applyRot(true); });
+    document.getElementById("btn-back").addEventListener("click", () => { stopSpin(); rotY = 180; rotX = 0; applyRot(true); });
+    document.getElementById("btn-reset-angle").addEventListener("click", () => { stopSpin(); rotY = 0; rotX = 0; applyRot(true); });
 
-    document.getElementById("btn-front").addEventListener("click", () => {
-      stopAutoSpin();
-      rotY = 0;
-      rotX = 0;
-      updateTransform(true);
+    scene.addEventListener("pointerdown", (e) => {
+      stopSpin();
+      dragging = true;
+      sx = e.clientX;
+      sy = e.clientY;
+      scene.setPointerCapture(e.pointerId);
     });
-
-    document.getElementById("btn-back").addEventListener("click", () => {
-      stopAutoSpin();
-      rotY = 180;
-      rotX = 0;
-      updateTransform(true);
+    scene.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      rotY += (e.clientX - sx) * 0.65;
+      rotX = Math.max(-24, Math.min(24, rotX - (e.clientY - sy) * 0.35));
+      sx = e.clientX;
+      sy = e.clientY;
+      applyRot(false);
     });
+    scene.addEventListener("pointerup", () => { dragging = false; });
 
-    document.getElementById("btn-reset-angle").addEventListener("click", () => {
-      stopAutoSpin();
-      rotY = 0;
-      rotX = 0;
-      updateTransform(true);
-    });
-
-    sceneEl.addEventListener("pointerdown", (e) => {
-      stopAutoSpin();
-      isDragging = true;
-      startX = e.clientX;
-      startY = e.clientY;
-      sceneEl.setPointerCapture(e.pointerId);
-    });
-
-    sceneEl.addEventListener("pointermove", (e) => {
-      if (!isDragging) return;
-      const dx = e.clientX - startX;
-      const dy = e.clientY - startY;
-      startX = e.clientX;
-      startY = e.clientY;
-      rotY += dx * 0.65;
-      rotX = Math.max(-25, Math.min(25, rotX - dy * 0.35));
-      updateTransform(false);
-    });
-
-    sceneEl.addEventListener("pointerup", () => { isDragging = false; });
-    sceneEl.addEventListener("pointercancel", () => { isDragging = false; });
-
+    // Standalone 360° HTML Download
     document.getElementById("btn-download-360").addEventListener("click", () => {
       const payload = JSON.stringify(state);
-      const safeTitle = (state.company || state.name || "360-visiting-card")
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "") || "360-visiting-card";
+      const safeName = (state.company || state.name || "visiting-card-360")
+        .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "visiting-card-360";
 
-      const standaloneHtml = `<!DOCTYPE html>
+      const standalone = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>${(state.company || state.name || "360° Visiting Card").replace(/</g, "&lt;")}</title>
+<title>${(state.company || state.name || "360 Card").replace(/</g, "&lt;")}</title>
 <style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(circle at top,#1e293b,#090d16);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;color:#fff;user-select:none;touch-action:none}
-  .top{margin-bottom:14px;font-size:13px;color:#cbd5e1;display:flex;gap:10px;align-items:center}
-  .pill{background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px;font-weight:700;color:#fff}
-  .scene{width:100%;max-width:420px;height:240px;perspective:1200px;cursor:grab}
-  .card{width:100%;height:100%;position:relative;transform-style:preserve-3d}
-  .face{position:absolute;inset:0;border-radius:16px;padding:20px 22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;justify-content:space-between;align-items:center;gap:14px;box-shadow:0 24px 50px rgba(0,0,0,.5)}
-  .back{transform:rotateY(180deg)}
-  .theme-pink .face{background:linear-gradient(135deg,#4a0e2e,#7c1d52 55%,#32061e);color:#fff;border:1px solid rgba(255,255,255,.16)}
-  .theme-green .face{background:linear-gradient(135deg,#072615,#134e2e 55%,#04170d);color:#fff;border:1px solid rgba(255,255,255,.16)}
-  .theme-royal .face{background:linear-gradient(135deg,#0f172a,#1d4ed8 60%,#0b1120);color:#fff;border:1px solid rgba(255,255,255,.18)}
-  .theme-white .face{background:linear-gradient(135deg,#fff,#f8fafc);color:#0f172a;border:1px solid #cbd5e1}
-  .left{display:flex;align-items:center;gap:12px}
-  .logo{width:52px;height:52px;border-radius:12px;object-fit:cover;display:none}
-  .logo.show{display:block}
-  .bname{font-size:19px;font-weight:800}
-  .bsub{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-top:3px}
-  .btag{font-size:12px;font-style:italic;opacity:.9;margin-top:4px}
-  .right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
-  .pname{font-size:15.5px;font-weight:700}
-  .prole{font-size:12px;opacity:.85}
-  .qr{margin-top:4px;background:#fff;color:#0f172a;border-radius:10px;padding:5px 8px;display:none;align-items:center;gap:6px;font-size:11px;font-weight:800}
-  .qr.show{display:inline-flex}
-  .qr img{width:34px;height:34px;object-fit:contain}
-  .bwrap{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px}
-  .clist{display:flex;flex-direction:column;gap:6px;font-size:13px}
-  .crow{display:flex;align-items:center;gap:8px}
-  .crow.hide{display:none}
-  .btitle{font-size:13px;font-weight:800;opacity:.9;align-self:flex-start}
-  .btns{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-  button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:8px 13px;font-size:12px;font-weight:700;cursor:pointer}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(circle at top,#1e293b,#090d16);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;user-select:none;touch-action:none}
+.scene{width:100%;max-width:420px;height:242px;perspective:1300px;cursor:grab}
+.card{width:100%;height:100%;position:relative;transform-style:preserve-3d}
+.face{position:absolute;inset:0;border-radius:16px;padding:20px 22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;justify-content:space-between;align-items:center;gap:14px;overflow:hidden;box-shadow:0 24px 48px rgba(0,0,0,.5)}
+.back{transform:rotateY(180deg)}
+.inner{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.left{display:flex;align-items:center;gap:12px}
+.logo{width:50px;height:50px;border-radius:12px;object-fit:cover;display:none}
+.logo.show{display:block}
+.bname{font-size:18.5px;font-weight:800}
+.bsub{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-top:3px}
+.btag{font-size:12px;font-style:italic;opacity:.9;margin-top:4px}
+.right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.pname{font-size:15px;font-weight:700}
+.prole{font-size:12px;opacity:.85}
+.qr{margin-top:4px;background:#fff;color:#0f172a;border-radius:10px;padding:5px 8px;display:none;align-items:center;gap:6px;font-size:10.5px;font-weight:800}
+.qr.show{display:inline-flex}
+.qr img{width:32px;height:32px;object-fit:contain}
+.clist{display:flex;flex-direction:column;gap:6px;font-size:13px}
+.crow{display:flex;align-items:center;gap:8px}
+.crow.hide{display:none}
+.btitle{font-size:13px;font-weight:800;opacity:.9;align-self:flex-start}
+.btns{margin-top:16px;display:flex;gap:8px;justify-content:center}
+button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.t01{background:linear-gradient(135deg,#4a0e2e,#7c1d52 55%,#32061e);color:#fff}
+.t02{background:linear-gradient(135deg,#072615,#134e2e 55%,#04170d);color:#fff}
+.t03{background:linear-gradient(135deg,#0f172a,#1d4ed8 60%,#0b1120);color:#fff}
+.t04{background:linear-gradient(135deg,#fff,#f1f5f9);color:#0f172a}
+.t05{background:linear-gradient(135deg,#18181b,#27272a 55%,#09090b);color:#facc15}
+.t06{background:linear-gradient(135deg,#0f172a,#1e293b 55%,#020617);color:#38bdf8}
+.t07{background:linear-gradient(135deg,#7c2d12,#c2410c 55%,#431407);color:#fff}
+.t08{background:linear-gradient(135deg,#134e4a,#0f766e 55%,#042f2e);color:#fff}
+.t09{background:linear-gradient(135deg,#312e81,#4338ca 55%,#1e1b4b);color:#fff}
+.t10{background:linear-gradient(135deg,#881337,#be123c 55%,#4c0519);color:#fff}
+.t11{background:linear-gradient(135deg,#fef3c7,#fde68a);color:#451a03}
+.t12{background:linear-gradient(135deg,#e0f2fe,#bae6fd);color:#0c4a6e}
+.t13{background:linear-gradient(135deg,#dcfce7,#bbf7d0);color:#14532d}
+.t14{background:linear-gradient(135deg,#fae8ff,#f5d0fe);color:#4a044e}
+.t15{background:linear-gradient(135deg,#1e1b4b,#701a75 55%,#090d16);color:#fff}
+.t16{background:linear-gradient(135deg,#1e293b,#0f766e 55%,#090d16);color:#fff}
+.t17{background:linear-gradient(135deg,#292524,#78716c 55%,#1c1917);color:#fafaf9}
+.t18{background:linear-gradient(135deg,#042f2e,#1d4ed8 55%,#090d16);color:#fff}
+.t19{background:linear-gradient(135deg,#3f3f46,#18181b 55%,#09090b);color:#f4f4f5}
+.t20{background:linear-gradient(135deg,#172554,#0e7490 55%,#082f49);color:#fff}
 </style>
 </head>
-<body class="${state.theme}">
-  <div class="top"><span>👆 Drag to Rotate 360°</span><span class="pill" id="deg">0° (Front)</span></div>
-  <div class="scene" id="sc">
-    <div class="card" id="cd">
-      <div class="face">
-        <div class="left">
-          <img class="logo" id="lg" alt="Logo" />
-          <div>
-            <div class="bname" id="co"></div>
-            <div class="bsub" id="su"></div>
-            <div class="btag" id="tg"></div>
-          </div>
-        </div>
-        <div class="right">
-          <div class="pname" id="nm"></div>
-          <div class="prole" id="rl"></div>
-          <div class="qr" id="qrb"><img id="qri" alt="QR" /><span>SCAN</span></div>
-        </div>
-      </div>
-      <div class="face back">
-        <div class="bwrap">
-          <div class="clist">
-            <div class="crow" id="rp">📞 <span id="ph"></span></div>
-            <div class="crow" id="re">✉️ <span id="em"></span></div>
-            <div class="crow" id="rw">🌐 <span id="wb"></span></div>
-            <div class="crow" id="rlo">📍 <span id="lo"></span></div>
-          </div>
-          <div class="btitle" id="cob"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="btns">
-    <button onclick="setA(0,0)">Front</button>
-    <button onclick="setA(180,0)">Back</button>
-    <button id="sp" onclick="toggleSpin()">Auto 360° Spin</button>
-  </div>
+<body>
+<div class="scene" id="sc"><div class="card" id="cd">
+  <div class="face" id="f1"><div class="inner"><div class="left"><img class="logo" id="lg" alt="" /><div><div class="bname" id="co"></div><div class="bsub" id="su"></div><div class="btag" id="tg"></div></div></div><div class="right"><div class="pname" id="nm"></div><div class="prole" id="rl"></div><div class="qr" id="qrb"><img id="qri" alt="" /><span>SCAN</span></div></div></div></div>
+  <div class="face back" id="f2"><div class="inner"><div class="clist"><div class="crow" id="rp">📞 <span id="ph"></span></div><div class="crow" id="re">✉️ <span id="em"></span></div><div class="crow" id="rw">🌐 <span id="wb"></span></div><div class="crow" id="rlo">📍 <span id="lo"></span></div></div><div class="btitle" id="cob"></div></div></div>
+</div></div>
+<div class="btns"><button onclick="setA(0,0)">Front</button><button onclick="setA(180,0)">Back</button><button onclick="toggleSp()">360° Spin</button></div>
 <script>
 const D=${payload};
+document.getElementById("f1").className="face "+(D.theme||"t01");
+document.getElementById("f2").className="face back "+(D.theme||"t01");
 function st(id,v){const e=document.getElementById(id);e.textContent=v||"";e.style.display=v?"":"none";}
-function rw(rid,sid,v){document.getElementById(sid).textContent=v||"";document.getElementById(rid).classList.toggle("hide",!v);}
-st("co",D.company||"");st("cob",D.company||"");st("nm",D.name||"");st("rl",D.role);st("su",D.subtitle);st("tg",D.tagline);
+function rw(r,s,v){document.getElementById(s).textContent=v||"";document.getElementById(r).classList.toggle("hide",!v);}
+st("co",D.company);st("cob",D.company);st("nm",D.name);st("rl",D.role);st("su",D.subtitle);st("tg",D.tagline);
 rw("rp","ph",D.phone);rw("re","em",D.email);rw("rw","wb",D.website);rw("rlo","lo",D.location);
 if(D.logoDataUrl){const l=document.getElementById("lg");l.src=D.logoDataUrl;l.classList.add("show");}
 if(D.qrDataUrl){document.getElementById("qri").src=D.qrDataUrl;document.getElementById("qrb").classList.add("show");}
-let ry=0,rx=0,drag=false,sx=0,sy=0,spin=false,raf=null;
-const sc=document.getElementById("sc"),cd=document.getElementById("cd"),dg=document.getElementById("deg");
-function upd(sm){cd.style.transition=sm?"transform .5s ease":"none";cd.style.transform="rotateX("+rx+"deg) rotateY("+ry+"deg)";const n=((Math.round(ry)%360)+360)%360;dg.textContent=n+"° ("+(n>90&&n<270?"Back":"Front")+")";}
-function setA(y,x){spin=false;ry=y;rx=x;upd(true);}
-function loop(){if(!spin)return;ry=(ry+1)%360;upd(false);raf=requestAnimationFrame(loop);}
-function toggleSpin(){spin=!spin;if(spin)loop();else cancelAnimationFrame(raf);}
-sc.addEventListener("pointerdown",e=>{spin=false;drag=true;sx=e.clientX;sy=e.clientY;sc.setPointerCapture(e.pointerId);});
-sc.addEventListener("pointermove",e=>{if(!drag)return;ry+=(e.clientX-sx)*.65;rx=Math.max(-25,Math.min(25,rx-(e.clientY-sy)*.35));sx=e.clientX;sy=e.clientY;upd(false);});
+let ry=0,rx=0,drag=false,sx=0,sy=0,sp=false,raf=null;
+const sc=document.getElementById("sc"),cd=document.getElementById("cd");
+function upd(sm){cd.style.transition=sm?"transform .5s ease":"none";cd.style.transform="rotateX("+rx+"deg) rotateY("+ry+"deg)";}
+function setA(y,x){sp=false;ry=y;rx=x;upd(true);}
+function loop(){if(!sp)return;ry=(ry+1)%360;upd(false);raf=requestAnimationFrame(loop);}
+function toggleSp(){sp=!sp;if(sp)loop();else cancelAnimationFrame(raf);}
+sc.addEventListener("pointerdown",e=>{sp=false;drag=true;sx=e.clientX;sy=e.clientY;sc.setPointerCapture(e.pointerId);});
+sc.addEventListener("pointermove",e=>{if(!drag)return;ry+=(e.clientX-sx)*.65;rx=Math.max(-24,Math.min(24,rx-(e.clientY-sy)*.35));sx=e.clientX;sy=e.clientY;upd(false);});
 sc.addEventListener("pointerup",()=>drag=false);
 <\/script>
-</body>
-</html>`;
+</body></html>`;
 
-      const blob = new Blob([standaloneHtml], { type: "text/html;charset=utf-8" });
+      const blob = new Blob([standalone], { type: "text/html;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `${safeTitle}-360.html`;
+      a.download = `${safeName}.html`;
       document.body.appendChild(a);
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-
-      document.getElementById("status-msg").textContent =
-        `✅ "${safeTitle}-360.html" download ho gayi! Is file ko WhatsApp/Telegram par bhej dein — receiver open karke 360° ghuma sakega.`;
+      document.getElementById("status-msg").textContent = `✅ "${safeName}.html" ready — bhejne par receiver 360° ghuma sakega.`;
     });
 
     document.getElementById("btn-copy-link").addEventListener("click", async () => {
       const shareObj = {
-        theme: state.theme,
-        name: state.name,
-        role: state.role,
-        company: state.company,
-        subtitle: state.subtitle,
-        tagline: state.tagline,
-        phone: state.phone,
-        email: state.email,
-        website: state.website,
-        location: state.location
+        theme: state.theme, name: state.name, role: state.role, company: state.company,
+        subtitle: state.subtitle, tagline: state.tagline, phone: state.phone,
+        email: state.email, website: state.website, location: state.location
       };
       const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(shareObj))));
       const shareUrl = `${location.origin}${location.pathname}#card=${encoded}`;
       try {
         await navigator.clipboard.writeText(shareUrl);
-        document.getElementById("status-msg").textContent =
-          "✅ 360° Share Link copy ho gaya! Kisi ko bhejenge toh seedha 360° card khulega.";
+        document.getElementById("status-msg").textContent = "✅ 360° Share Link copy ho gaya.";
       } catch (_) {
-        document.getElementById("status-msg").textContent = `Share Link: ${shareUrl}`;
+        document.getElementById("status-msg").textContent = shareUrl;
       }
     });
 
-    (function loadFromHash() {
+    (function initFromHash() {
       if (!location.hash.startsWith("#card=")) return;
       try {
-        const raw = location.hash.slice(6);
-        const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+        const parsed = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(6)))));
         Object.assign(state, parsed);
-        document.body.classList.add("viewer-only");
+        themeSelect.value = state.theme || "t01";
+        highlightDesignChip();
+        document.body.classList.add("viewer-only", "mode-360");
         renderCard();
       } catch (_) {}
     })();
@@ -824,7 +913,7 @@ sc.addEventListener("pointerup",()=>drag=false);
     if (!document.body.classList.contains("viewer-only")) {
       syncStateFromInputs();
     }
-    updateTransform(false);
+    applyRot(false);
   </script>
 </body>
 </html>
