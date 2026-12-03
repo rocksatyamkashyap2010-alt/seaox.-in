@@ -140,8 +140,8 @@ body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 92px;disp
 .card-inner{background:#fff;border-radius:15px;width:100%;height:100%;padding:15px;display:flex;flex-direction:column;justify-content:space-between}
 .card:active .card-inner{background:#f5f5f5}
 @keyframes rotateBorder{to{--angle:360deg}}@keyframes slideUpFade{to{opacity:1;transform:translateY(0)}}
-.card:nth-child(1){animation-delay:.1s,0s}.card:nth-child(2){animation-delay:.2s,0s}.card:nth-child(3){animation-delay:.3s,0s}.card:nth-child(4){animation-delay:.4s,0s}.card:nth-child(5){animation-delay:.5s,0s}.card:nth-child(6){animation-delay:.6s,0s}.card:nth-child(7){animation-delay:.7s,0s}.card:nth-child(8){animation-delay:.8s,0s}.card:nth-child(9){animation-delay:.9s,0s}
-.icon-box{width:40px;height:40px;background:#E3F2FD;border-radius:10px;display:flex;justify-content:center;align-items:center;margin-bottom:10px}
+.card:nth-child(1){animation-delay:.1s,0s}.card:nth-child(2){animation-delay:.2s,0s}.card:nth-child(3){animation-delay:.3s,0s}.card:nth-child(4){animation-delay:.4s,0s}.card:nth-child(5){animation-delay:.5s,0s}.card:nth-child(6){animation-delay:.6s,0s}.card:nth-child(7){animation-delay:.7s,0s}.card:nth-child(8){animation-delay:.8s,0s}.card:nth-child(9){animation-delay:.9s,0s}.card:nth-child(10){animation-delay:1s,0s}
+.icon-box{width:40px;height:40px;background:#E3F2FD;border-radius:10px;display:flex;justify-content:center;align-items:center;margin-bottom:10px;font-size:20px}
 .icon-box svg{width:22px;height:22px;fill:#1877F2}
 .card-bottom{display:flex;justify-content:space-between;align-items:flex-end}
 .card-title{font-size:14px;font-weight:700;color:#111;line-height:1.2}
@@ -459,6 +459,7 @@ body.ai-chat-open{overflow:hidden}
             <a href="pdf-protect.html" class="card"><div class="card-inner"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10zm-6-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2  .9 2 2 2z"/></svg></div><div class="card-bottom"><div class="card-title">Protect PDF</div><div class="card-arrow">→</div></div></div></a>
             <a href="upi-qr.html" class="card"><div class="card-inner"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M3 3h6v6H3V3zm2 2v2h2V5H5zm8-2h6v6h-6V3zm2 2v2h2V5h-2zM3 13h6v6H3v-6zm2 2v2h2v-2H5zm13-2h3v2h-3v-2zm-3 0h2v2h-2v-2zm-3 0h2v2h-2v-2zm6 3h3v2h-3v-2zm-3 0h2v2h-2v-2zm-3 0h2v2h-2v-2zm6 3h3v2h-3v-2zm-3 0h2v2h-2v-2zm-3 0h2v2h-2v-2z"/></svg></div><div class="card-bottom"><div class="card-title">QR Code Maker</div><div class="card-arrow">→</div></div></div></a>
             <a href="smart-calculator.html" class="card"><div class="card-inner"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 16H7v-2h10v2zm0-4H7v-2h10v2zm0-4H7V9h10v2z"/></svg></div><div class="card-bottom"><div class="card-title">Smart<br>Calculator</div><div class="card-arrow">→</div></div></div></a>
+            <a href="visiting-card.html" class="card"><div class="card-inner"><div class="icon-box">🪪</div><div class="card-bottom"><div class="card-title">Visiting Card<br>Maker</div><div class="card-arrow">→</div></div></div></a>
         </div>
     </div>
 </div>
@@ -518,7 +519,7 @@ body.ai-chat-open{overflow:hidden}
     </div>
 </section>
 
-<!-- FULL-SCREEN WHITE REVIEWS SCREEN -->
+<!-- FULL-SCREEN WHITE REVIEWS VIEW -->
 <section id="reviewsWhiteScreen" class="reviews-white-screen" aria-label="User Reviews">
     <div class="reviews-screen-topbar">
         <button type="button" class="reviews-back-btn" onclick="closeReviewsScreen()">← Back</button>
@@ -760,7 +761,7 @@ body.ai-chat-open{overflow:hidden}
             <h3>🌍 Website Development</h3><p>We build modern, professional websites. Custom development is a paid service.</p>
             <h3>💻 Software Development</h3><p>Custom software development is available as a paid service.</p>
             <h3>🎨 Tools and Design</h3><p>Available online tools and design services are free. Availability and features may vary by service.</p>
-            <h3>🛠️ Website Tools</h3><ul><li>PDF Maker</li><li>Photo Compressor</li><li>Screenshot Editor</li><li>Invoice Generator</li><li>Video Editor</li><li>PDF Protect</li><li>QR Code Maker</li><li>Smart Calculator</li><li>All-in-One Calculator</li></ul>
+            <h3>🛠️ Website Tools</h3><ul><li>PDF Maker</li><li>Photo Compressor</li><li>Screenshot Editor</li><li>Invoice Generator</li><li>Video Editor</li><li>PDF Protect</li><li>QR Code Maker</li><li>Smart Calculator</li><li>All-in-One Calculator</li><li>Visiting Card Maker</li></ul>
             <h2>📞 Contact</h2><p>Email: seaoxseaox@gmail.com<br>WhatsApp: +91 9473991699<br>Instagram: @seaox.in</p>
             <div class="highlight-box">SEAOX – Innovation That Makes Life Easier.</div>
         </div>
@@ -1092,6 +1093,7 @@ const seaoxFAQ=[
  {keys:['pdf protect','protect pdf','pdf password'],answer:'PDF Protect is available on the Tools tab for securing PDF files.'},
  {keys:['calculator','smart calculator','all in one calculator','गणना'],answer:'Smart Calculator and All-in-One Calculator (Age, Finance, Time, Units, Health) are available on the Tools tab.'},
  {keys:['qr code','qr maker','क्यूआर'],answer:'QR Code Maker allows you to generate QR codes directly on the Tools tab.'},
+ {keys:['visiting card','card maker','विजिटिंग कार्ड'],answer:'Visiting Card Maker is available on the Tools tab to create and download Front + Back visiting cards.'},
  {keys:['ai chatbot','chatbot','चैटबॉट'],answer:'SEAOX provides an AI Chatbot assistant to help users with information about SEAOX, its tools, and services.'},
  {keys:['login','account','लॉगिन'],answer:'No login or account is required to use the available free tools on the SEAOX website.'},
  {keys:['internet','offline','इंटरनेट'],answer:'An active internet connection is required to access and use the SEAOX website tools.'},
@@ -1102,7 +1104,7 @@ const seaoxFAQ=[
  {keys:['whatsapp','व्हाट्सएप','call','फोन'],answer:'SEAOX WhatsApp / Contact: +91 9473991699\nhttps://wa.me/919473991699'},
  {keys:['instagram','इंस्टाग्राम','x','twitter','सोशल मीडिया'],answer:'SEAOX Social Media:\n• Instagram: @seaoxofficial (https://www.instagram.com/seaoxofficial?gwpx=emQ2NW10c2Rlbzc4)\n• X (Twitter): @seaoxoffcial (https://x.com/seaoxoffcial)'},
  {keys:['slider','banner','slide','तस्वीर','फोटो'],answer:'Tap on the slider or banner images on the Tools tab to view the related slide or download link.'},
- {keys:['website tools','tools list','कौन से टूल','सभी टूल','tools'],answer:'Available tools and services include PDF Maker, Photo Compressor, Screenshot Editor, Invoice Generator, Video Editor, PDF Protect, QR Code Maker, Smart Calculator, All-in-One Calculator, AI Chatbot, and Tractor Book.'},
+ {keys:['website tools','tools list','कौन से टूल','सभी टूल','tools'],answer:'Available tools and services include PDF Maker, Photo Compressor, Screenshot Editor, Invoice Generator, Video Editor, PDF Protect, QR Code Maker, Smart Calculator, All-in-One Calculator, Visiting Card Maker, AI Chatbot, and Tractor Book.'},
  {keys:['payment','price','charges','कीमत','चार्ज','पैसे','quotation'],answer:'Available website tools and free design services have no usage charge where specified. Custom website, mobile app, and software development are paid services based on project requirements and scope.'}
 ];
 
