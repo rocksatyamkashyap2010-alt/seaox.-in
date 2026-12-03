@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Visiting Card Maker — SEAOX</title>
+<title>Visiting Card Studio — SEAOX</title>
 <link rel="icon" type="image/jpeg" href="favicon.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,sans-serif;background:#eef4fc;color:#0f172a;padding:16px 14px 44px;display:flex;flex-direction:column;align-items:center;min-height:100vh}
-.wrap{width:100%;max-width:520px;display:flex;flex-direction:column;gap:16px}
+.wrap{width:100%;max-width:780px;display:flex;flex-direction:column;gap:16px}
 
 /* TOP BAR */
 .top-bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -18,102 +18,87 @@ body{font-family:Inter,sans-serif;background:#eef4fc;color:#0f172a;padding:16px 
 .brand-pill{display:inline-flex;align-items:center;gap:8px;background:#fff;padding:6px 12px;border-radius:999px;border:1px solid #dbeafe;font-size:12px;font-weight:800;color:#1877F2}
 .brand-pill img{width:22px;height:22px;border-radius:50%;object-fit:cover}
 
-/* HEADER TITLE */
-.page-head{background:#fff;border-radius:20px;padding:16px;border:1px solid #dbeafe;box-shadow:0 8px 24px rgba(15,23,42,.06)}
-.page-head h1{font-size:21px;font-weight:900;color:#081b33;letter-spacing:-.4px}
-.page-head p{font-size:12.5px;color:#475569;margin-top:4px;line-height:1.45}
+/* HEADER & FORM CARD */
+.panel{background:#fff;border-radius:20px;padding:16px;border:1px solid #dbeafe;box-shadow:0 8px 24px rgba(15,23,42,.06)}
+.panel h1{font-size:21px;font-weight:900;color:#081b33;letter-spacing:-.4px}
+.panel p{font-size:12.5px;color:#475569;margin-top:4px;line-height:1.45}
 
-/* THEME SELECTOR STRIP */
-.section-card{background:#fff;border-radius:20px;padding:15px;border:1px solid #e2e8f0;box-shadow:0 6px 20px rgba(15,23,42,.05)}
-.sec-label{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#475569;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
-.theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.theme-btn{border:1.5px solid #cbd5e1;background:#f8fafc;border-radius:13px;padding:9px 8px;cursor:pointer;font-family:Inter,sans-serif;text-align:left;transition:.18s ease;display:flex;align-items:center;gap:8px}
-.theme-btn.active{border-color:#1877F2;background:#eff6ff;box-shadow:0 4px 12px rgba(24,119,242,.16)}
-.theme-swatch{width:22px;height:22px;border-radius:50%;flex-shrink:0;border:2px solid rgba(255,255,255,.85);box-shadow:0 1px 4px rgba(0,0,0,.25)}
-.theme-name{font-size:11.5px;font-weight:800;color:#0f172a;line-height:1.15}
-
-/* SIDE SWITCHER */
-.side-row{display:flex;gap:8px;margin-top:12px}
-.side-btn{flex:1;padding:9px 12px;border-radius:11px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#334155;font-family:Inter,sans-serif;font-size:12.5px;font-weight:800;cursor:pointer;transition:.18s ease}
-.side-btn.active{background:#081b33;color:#fff;border-color:#081b33}
-
-/* CARD PREVIEW STAGE (350x200 aspect ratio) */
-.preview-box{background:linear-gradient(145deg,#dbeafe,#f1f5f9);border-radius:22px;padding:18px 12px;display:flex;flex-direction:column;align-items:center;gap:12px;border:1px solid #bfdbfe}
-.vcard{width:100%;max-width:440px;aspect-ratio:1.75 / 1;border-radius:16px;position:relative;overflow:hidden;box-shadow:0 14px 30px rgba(2,6,23,.28);padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;transition:background .25s ease,color .25s ease}
-
-/* THEME PALETTES */
-.vcard.t-cyber{background:radial-gradient(circle at 82% 28%,rgba(14,165,233,.35),transparent 52%),linear-gradient(125deg,#030b1c 0%,#071b3b 55%,#041024 100%);color:#fff}
-.vcard.t-gold{background:radial-gradient(circle at 80% 30%,rgba(250,204,21,.26),transparent 55%),linear-gradient(125deg,#120e05 0%,#261d09 55%,#0c0903 100%);color:#fff}
-.vcard.t-purple{background:radial-gradient(circle at 82% 25%,rgba(168,85,247,.35),transparent 55%),linear-gradient(125deg,#130726 0%,#250e47 55%,#0b0417 100%);color:#fff}
-.vcard.t-green{background:radial-gradient(circle at 82% 30%,rgba(34,197,94,.32),transparent 55%),linear-gradient(125deg,#041a0d 0%,#093319 55%,#031209 100%);color:#fff}
-.vcard.t-magenta{background:radial-gradient(circle at 80% 30%,rgba(236,72,153,.35),transparent 55%),linear-gradient(125deg,#210618 0%,#3d0b2d 55%,#14030e 100%);color:#fff}
-.vcard.t-clean{background:linear-gradient(135deg,#ffffff 0%,#f0f7ff 65%,#dbeafe 100%);color:#081b33;border:1px solid #cbd5e1}
-
-.vcard-accent-shape{position:absolute;right:-35px;bottom:-35px;width:155px;height:155px;border-radius:50%;opacity:.22;pointer-events:none}
-.t-cyber .vcard-accent-shape{background:conic-gradient(#38bdf8,#0284c7,#38bdf8)}
-.t-gold .vcard-accent-shape{background:conic-gradient(#facc15,#ca8a04,#facc15)}
-.t-purple .vcard-accent-shape{background:conic-gradient(#c084fc,#7e22ce,#c084fc)}
-.t-green .vcard-accent-shape{background:conic-gradient(#4ade80,#15803d,#4ade80)}
-.t-magenta .vcard-accent-shape{background:conic-gradient(#f472b6,#be185d,#f472b6)}
-.t-clean .vcard-accent-shape{background:conic-gradient(#1877F2,#38bdf8,#1877F2);opacity:.14}
-
-/* FRONT CARD LAYOUT */
-.vc-front{display:flex;align-items:center;justify-content:space-between;height:100%;gap:12px;position:relative;z-index:2}
-.vc-brand-col{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;flex:1;min-width:0}
-.vc-logo-row{display:flex;align-items:center;gap:8px}
-.vc-logo-circle{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.35);background:#081b33}
-.vc-brand-title{font-size:21px;font-weight:900;letter-spacing:.6px;line-height:1}
-.t-cyber .vc-brand-title{color:#38bdf8}
-.t-gold .vc-brand-title{color:#facc15}
-.t-purple .vc-brand-title{color:#d8b4fe}
-.t-green .vc-brand-title{color:#4ade80}
-.t-magenta .vc-brand-title{color:#f9a8d4}
-.t-clean .vc-brand-title{color:#0b3b5c}
-.vc-brand-sub{font-size:10px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;opacity:.85}
-.vc-tagline{font-size:10.5px;font-style:italic;opacity:.82;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-
-.vc-divider{width:1.5px;height:78%;background:currentColor;opacity:.22;flex-shrink:0}
-
-.vc-person-col{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;text-align:right;gap:4px;min-width:118px}
-.vc-photo{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid currentColor;background:rgba(255,255,255,.15);display:none}
-.vc-photo.has-photo{display:block}
-.vc-name{font-size:14.5px;font-weight:900;line-height:1.15}
-.vc-role{font-size:10.5px;font-weight:700;opacity:.85;line-height:1.2}
-.vc-qr-mini{margin-top:4px;background:#fff;padding:4px 6px;border-radius:7px;display:inline-flex;align-items:center;gap:4px;color:#0f172a;font-size:9px;font-weight:800;box-shadow:0 3px 8px rgba(0,0,0,.22)}
-.vc-qr-grid{display:grid;grid-template-columns:repeat(4,4px);gap:1.5px}
-.vc-qr-grid span{width:4px;height:4px;background:#0f172a;display:block}
-.vc-qr-grid span.w{background:transparent}
-
-/* BACK CARD LAYOUT */
-.vc-back{display:none;flex-direction:column;justify-content:space-between;height:100%;position:relative;z-index:2}
-.vc-back-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.vc-back-heading{font-size:13px;font-weight:900;letter-spacing:.3px}
-.vc-back-brand{font-size:11px;font-weight:800;opacity:.85}
-.vc-back-body{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0}
-.vc-contact-list{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:600;min-width:0;flex:1}
-.vc-contact-item{display:flex;align-items:center;gap:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vc-qr-box{background:#fff;color:#0f172a;padding:6px;border-radius:9px;display:flex;flex-direction:column;align-items:center;gap:3px;flex-shrink:0;box-shadow:0 4px 10px rgba(0,0,0,.22)}
-.vc-qr-box span.qr-cap{font-size:8.5px;font-weight:800}
-.vc-back-foot{display:flex;align-items:center;justify-content:space-between;font-size:9.5px;font-weight:700;opacity:.85;border-top:1px solid currentColor;padding-top:5px}
-
-.vcard.show-back .vc-front{display:none}
-.vcard.show-back .vc-back{display:flex}
-
-/* FORM FIELDS */
-.form-grid{display:grid;grid-template-columns:1fr;gap:11px}
-@media(min-width:440px){.form-grid.two-col{grid-template-columns:1fr 1fr}}
+.sec-label{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#475569;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.form-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:520px){.form-grid{grid-template-columns:1fr 1fr 1fr}}
 .field{display:flex;flex-direction:column;gap:4px}
-.field label{font-size:11px;font-weight:800;color:#334155;text-transform:uppercase;letter-spacing:.4px}
-.field input{width:100%;padding:10px 12px;border-radius:11px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-family:Inter,sans-serif;font-size:13.5px;outline:none}
+.field label{font-size:10.5px;font-weight:800;color:#334155;text-transform:uppercase;letter-spacing:.4px}
+.field input{width:100%;padding:9px 11px;border-radius:10px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-family:Inter,sans-serif;font-size:13px;outline:none}
 .field input:focus{border-color:#1877F2;background:#fff}
 
-/* ACTION BUTTONS */
-.action-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
-.btn-primary,.btn-wa{border:0;border-radius:13px;padding:12px 14px;font-family:Inter,sans-serif;font-size:13.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:.16s ease}
-.btn-primary{background:linear-gradient(135deg,#1877F2,#0ea5e9);color:#fff;box-shadow:0 6px 16px rgba(24,119,242,.28)}
-.btn-wa{background:linear-gradient(135deg,#25D366,#16a34a);color:#fff;box-shadow:0 6px 16px rgba(22,163,74,.25)}
-.btn-primary:active,.btn-wa:active{transform:scale(.97)}
-.status-note{font-size:12px;color:#0369a1;font-weight:700;text-align:center;min-height:18px}
+.action-bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn-dl,.btn-wa{flex:1;min-width:160px;border:0;border-radius:12px;padding:11px 14px;font-family:Inter,sans-serif;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.16s ease}
+.btn-dl{background:linear-gradient(135deg,#1877F2,#0ea5e9);color:#fff;box-shadow:0 6px 16px rgba(24,119,242,.25)}
+.btn-wa{background:linear-gradient(135deg,#25D366,#16a34a);color:#fff;box-shadow:0 6px 16px rgba(22,163,74,.24)}
+.btn-dl:active,.btn-wa:active{transform:scale(.97)}
+.status-bar{font-size:12px;font-weight:700;color:#0369a1;margin-top:8px;min-height:16px}
+
+/* PAIRED FRONT + BACK CARD ROWS (IMAGE STYLE) */
+.cards-list{display:flex;flex-direction:column;gap:14px}
+.card-pair-box{background:#fff;border-radius:18px;padding:10px;border:2px solid #e2e8f0;box-shadow:0 6px 18px rgba(15,23,42,.06);cursor:pointer;transition:.2s ease}
+.card-pair-box:hover{border-color:#93c5fd}
+.card-pair-box.selected{border-color:#1877F2;box-shadow:0 10px 24px rgba(24,119,242,.18)}
+.pair-top-tag{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 8px;font-size:11px;font-weight:800;color:#475569}
+.pair-badge{background:#eff6ff;color:#1877F2;padding:2px 9px;border-radius:999px;font-size:10.5px}
+.card-pair-box.selected .pair-badge{background:#1877F2;color:#fff}
+
+.pair-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:600px){.pair-grid{grid-template-columns:1fr 1fr}}
+
+/* SINGLE CARD FACE */
+.vc-face{aspect-ratio:1.75 / 1;border-radius:12px;position:relative;overflow:hidden;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between}
+
+/* 6 DISTINCT STYLES */
+.s-cyber{background:radial-gradient(circle at 75% 30%,rgba(14,165,233,.36),transparent 55%),linear-gradient(125deg,#020817 0%,#061a3a 58%,#030e24 100%);color:#fff}
+.s-gold{background:radial-gradient(circle at 75% 30%,rgba(250,204,21,.28),transparent 55%),linear-gradient(125deg,#120d04 0%,#291e07 58%,#0d0902 100%);color:#fff}
+.s-purple{background:radial-gradient(circle at 75% 28%,rgba(168,85,247,.36),transparent 55%),linear-gradient(125deg,#140626 0%,#280c4c 58%,#0c0318 100%);color:#fff}
+.s-green{background:radial-gradient(circle at 75% 30%,rgba(34,197,94,.34),transparent 55%),linear-gradient(125deg,#041a0c 0%,#093619 58%,#021208 100%);color:#fff}
+.s-magenta{background:radial-gradient(circle at 75% 30%,rgba(236,72,153,.36),transparent 55%),linear-gradient(125deg,#210517 0%,#420a2e 58%,#14020e 100%);color:#fff}
+.s-white{background:linear-gradient(135deg,#ffffff 0%,#f0f7ff 62%,#dbeafe 100%);color:#081b33;border:1px solid #cbd5e1}
+
+/* FRONT FACE LAYOUT */
+.f-row{display:flex;align-items:center;justify-content:space-between;height:100%;gap:10px;position:relative;z-index:2}
+.f-brand-side{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;flex:1;min-width:0}
+.f-logo-wrap{display:flex;align-items:center;gap:7px}
+.f-logo-img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.35)}
+.f-brand-name{font-size:18px;font-weight:900;letter-spacing:.5px;line-height:1}
+.s-cyber .f-brand-name{color:#38bdf8}
+.s-gold .f-brand-name{color:#facc15}
+.s-purple .f-brand-name{color:#d8b4fe}
+.s-green .f-brand-name{color:#4ade80}
+.s-magenta .f-brand-name{color:#f9a8d4}
+.s-white .f-brand-name{color:#0b3b5c}
+.f-brand-sub{font-size:9px;font-weight:700;letter-spacing:.6px;opacity:.85;margin-top:2px}
+.f-tag{font-size:9.5px;font-style:italic;opacity:.82;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+.f-divider{width:1.5px;height:76%;background:currentColor;opacity:.22}
+
+.f-person-side{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;text-align:right;gap:3px;min-width:106px}
+.f-photo{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid currentColor;display:none}
+.f-photo.show{display:block}
+.f-name{font-size:13px;font-weight:900;line-height:1.15}
+.f-role{font-size:9.5px;font-weight:700;opacity:.85;line-height:1.2}
+.qr-chip{margin-top:3px;background:#fff;color:#0f172a;padding:3px 5px;border-radius:6px;display:inline-flex;align-items:center;gap:4px;font-size:8px;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.qr-4{display:grid;grid-template-columns:repeat(4,3.5px);gap:1.2px}
+.qr-4 span{width:3.5px;height:3.5px;background:#0f172a;display:block}
+.qr-4 span.e{background:transparent}
+
+/* BACK FACE LAYOUT */
+.b-wrap{display:flex;flex-direction:column;justify-content:space-between;height:100%;position:relative;z-index:2}
+.b-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.b-title{font-size:11.5px;font-weight:900}
+.b-right-brand{font-size:10px;font-weight:800;opacity:.85}
+.b-mid{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.b-list{display:flex;flex-direction:column;gap:3.5px;font-size:9.5px;font-weight:600;min-width:0;flex:1}
+.b-item{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.b-qr{background:#fff;color:#0f172a;padding:5px;border-radius:7px;display:flex;flex-direction:column;align-items:center;gap:2px;flex-shrink:0}
+.b-qr small{font-size:7.5px;font-weight:800}
+.b-foot{display:flex;align-items:center;justify-content:space-between;font-size:8.5px;font-weight:700;opacity:.82;border-top:1px solid currentColor;padding-top:4px}
 </style>
 </head>
 <body>
@@ -123,348 +108,299 @@ body{font-family:Inter,sans-serif;background:#eef4fc;color:#0f172a;padding:16px 
         <div class="brand-pill"><img src="favicon.jpg" alt="SEAOX"> SEAOX Card Studio</div>
     </div>
 
-    <div class="page-head">
-        <h1>Digital Visiting Card Maker</h1>
-        <p>Apni details aur card style chunein, Front &amp; Back preview dekhein, aur PNG image download ya WhatsApp share karein.</p>
+    <!-- INPUT & ACTIONS -->
+    <div class="panel">
+        <h1>Visiting Card Studio (Front + Back)</h1>
+        <p>Apni details bharo — neeche diye gaye sabhi Front + Back cards mein live update hoga. Kisi bhi card pair par tap karke select karo aur PNG download karo.</p>
+
+        <div class="sec-label" style="margin-top:14px"><span>Enter Your Details</span></div>
+        <div class="form-grid">
+            <div class="field">
+                <label for="inName">Name</label>
+                <input type="text" id="inName" value="Satyam Kashyap" oninput="renderAllCards()">
+            </div>
+            <div class="field">
+                <label for="inRole">Designation</label>
+                <input type="text" id="inRole" value="CEO & Founder" oninput="renderAllCards()">
+            </div>
+            <div class="field">
+                <label for="inBrand">Brand / Company</label>
+                <input type="text" id="inBrand" value="SEAOX" oninput="renderAllCards()">
+            </div>
+            <div class="field">
+                <label for="inSub">Subtitle</label>
+                <input type="text" id="inSub" value="DIGITAL SOLUTIONS" oninput="renderAllCards()">
+            </div>
+            <div class="field">
+                <label for="inTag">Tagline</label>
+                <input type="text" id="inTag" value="Innovate • Build • Grow" oninput="renderAllCards()">
+            </div>
+            <div class="field">
+                <label for="inPhone">Phone / WhatsApp</label>
+                <input type="text" id="inPhone" value="+91 9473991699" oninput="renderAllCards()">
+            </div>
+            <div class="field">
+                <label for="inEmail">Email</label>
+                <input type="email" id="inEmail" value="seaoxseaox@gmail.com" oninput="renderAllCards()">
+            </div>
+            <div class="field">
+                <label for="inWeb">Website</label>
+                <input type="text" id="inWeb" value="www.seaox.in" oninput="renderAllCards()">
+            </div>
+            <div class="field">
+                <label for="inLoc">Location</label>
+                <input type="text" id="inLoc" value="Amethi & Lucknow, UP, India" oninput="renderAllCards()">
+            </div>
+        </div>
+
+        <div class="field" style="margin-top:10px">
+            <label for="inPhoto">Profile Photo (Optional)</label>
+            <input type="file" id="inPhoto" accept="image/*" onchange="onPhotoSelect(event)">
+        </div>
+
+        <div class="action-bar">
+            <button type="button" class="btn-dl" onclick="downloadSelectedPairPNG()">⬇️ Download Selected (Front + Back PNG)</button>
+            <button type="button" class="btn-wa" onclick="shareDetailsWhatsApp()">💬 Share on WhatsApp</button>
+        </div>
+        <div class="status-bar" id="statusMsg">Selected Design: Cyber Blue</div>
     </div>
 
-    <!-- STYLE & SIDE OPTIONS -->
-    <div class="section-card">
-        <div class="sec-label"><span>1. Choose Card Style (6 Options)</span><span id="activeStyleLabel">Cyber Blue</span></div>
-        <div class="theme-grid" id="themeGrid">
-            <button type="button" class="theme-btn active" data-theme="t-cyber" data-label="Cyber Blue" onclick="setTheme(this)">
-                <span class="theme-swatch" style="background:linear-gradient(135deg,#0284c7,#38bdf8)"></span>
-                <span class="theme-name">Cyber Blue</span>
-            </button>
-            <button type="button" class="theme-btn" data-theme="t-gold" data-label="Luxury Gold" onclick="setTheme(this)">
-                <span class="theme-swatch" style="background:linear-gradient(135deg,#ca8a04,#facc15)"></span>
-                <span class="theme-name">Luxury Gold</span>
-            </button>
-            <button type="button" class="theme-btn" data-theme="t-purple" data-label="Neon Purple" onclick="setTheme(this)">
-                <span class="theme-swatch" style="background:linear-gradient(135deg,#7e22ce,#c084fc)"></span>
-                <span class="theme-name">Neon Purple</span>
-            </button>
-            <button type="button" class="theme-btn" data-theme="t-green" data-label="Emerald Green" onclick="setTheme(this)">
-                <span class="theme-swatch" style="background:linear-gradient(135deg,#15803d,#4ade80)"></span>
-                <span class="theme-name">Emerald</span>
-            </button>
-            <button type="button" class="theme-btn" data-theme="t-magenta" data-label="Vibrant Pink" onclick="setTheme(this)">
-                <span class="theme-swatch" style="background:linear-gradient(135deg,#be185d,#f472b6)"></span>
-                <span class="theme-name">Vibrant Pink</span>
-            </button>
-            <button type="button" class="theme-btn" data-theme="t-clean" data-label="Clean White" onclick="setTheme(this)">
-                <span class="theme-swatch" style="background:linear-gradient(135deg,#e2e8f0,#1877F2)"></span>
-                <span class="theme-name">Clean White</span>
-            </button>
-        </div>
-
-        <div class="side-row">
-            <button type="button" class="side-btn active" id="btnSideFront" onclick="setSide('front')">Front Side</button>
-            <button type="button" class="side-btn" id="btnSideBack" onclick="setSide('back')">Back Side (Contact &amp; QR)</button>
-        </div>
-    </div>
-
-    <!-- LIVE CARD PREVIEW -->
-    <div class="preview-box">
-        <div id="vcardPreview" class="vcard t-cyber">
-            <div class="vcard-accent-shape"></div>
-
-            <!-- FRONT -->
-            <div class="vc-front">
-                <div class="vc-brand-col">
-                    <div class="vc-logo-row">
-                        <img src="favicon.jpg" alt="Brand Logo" class="vc-logo-circle" id="vcBrandLogo">
-                        <div class="vc-brand-title" id="vcBrandName">SEAOX</div>
-                    </div>
-                    <div class="vc-brand-sub" id="vcBrandSub">DIGITAL SOLUTIONS</div>
-                    <div class="vc-tagline" id="vcTagline">Innovate • Build • Grow</div>
-                </div>
-
-                <div class="vc-divider"></div>
-
-                <div class="vc-person-col">
-                    <img src="" alt="Profile" class="vc-photo" id="vcPhoto">
-                    <div class="vc-name" id="vcName">Satyam Kashyap</div>
-                    <div class="vc-role" id="vcRole">CEO &amp; Founder</div>
-                    <div class="vc-qr-mini">
-                        <div class="vc-qr-grid" aria-hidden="true">
-                            <span></span><span class="w"></span><span></span><span></span>
-                            <span></span><span></span><span class="w"></span><span></span>
-                            <span class="w"></span><span></span><span></span><span></span>
-                            <span></span><span class="w"></span><span></span><span></span>
-                        </div>
-                        <span>Scan Me</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- BACK -->
-            <div class="vc-back">
-                <div class="vc-back-top">
-                    <div class="vc-back-heading">Connect With Us</div>
-                    <div class="vc-back-brand" id="vcBackBrand">SEAOX • seaox.in</div>
-                </div>
-                <div class="vc-back-body">
-                    <div class="vc-contact-list">
-                        <div class="vc-contact-item">📞 <span id="vcPhone">+91 9473991699</span></div>
-                        <div class="vc-contact-item">✉️ <span id="vcEmail">seaoxseaox@gmail.com</span></div>
-                        <div class="vc-contact-item">🌐 <span id="vcWeb">www.seaox.in</span></div>
-                        <div class="vc-contact-item">📍 <span id="vcLoc">Amethi &amp; Lucknow, UP, India</span></div>
-                    </div>
-                    <div class="vc-qr-box">
-                        <div class="vc-qr-grid" aria-hidden="true">
-                            <span></span><span></span><span class="w"></span><span></span>
-                            <span></span><span class="w"></span><span></span><span></span>
-                            <span class="w"></span><span></span><span></span><span></span>
-                            <span></span><span></span><span class="w"></span><span></span>
-                        </div>
-                        <span class="qr-cap">SCAN ME</span>
-                    </div>
-                </div>
-                <div class="vc-back-foot">
-                    <span id="vcFootTag">Made with SEAOX</span>
-                    <span>Digital Visiting Card</span>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- EDIT DETAILS FORM -->
-    <div class="section-card">
-        <div class="sec-label"><span>2. Enter Card Details</span></div>
-        <div class="form-grid two-col">
-            <div class="field">
-                <label for="inpName">Your Name</label>
-                <input type="text" id="inpName" value="Satyam Kashyap" oninput="syncCard()">
-            </div>
-            <div class="field">
-                <label for="inpRole">Designation / Role</label>
-                <input type="text" id="inpRole" value="CEO & Founder" oninput="syncCard()">
-            </div>
-            <div class="field">
-                <label for="inpBrand">Brand / Company</label>
-                <input type="text" id="inpBrand" value="SEAOX" oninput="syncCard()">
-            </div>
-            <div class="field">
-                <label for="inpSub">Category Subtitle</label>
-                <input type="text" id="inpSub" value="DIGITAL SOLUTIONS" oninput="syncCard()">
-            </div>
-            <div class="field">
-                <label for="inpPhone">Phone / WhatsApp</label>
-                <input type="text" id="inpPhone" value="+91 9473991699" oninput="syncCard()">
-            </div>
-            <div class="field">
-                <label for="inpEmail">Email</label>
-                <input type="email" id="inpEmail" value="seaoxseaox@gmail.com" oninput="syncCard()">
-            </div>
-            <div class="field">
-                <label for="inpWeb">Website</label>
-                <input type="text" id="inpWeb" value="www.seaox.in" oninput="syncCard()">
-            </div>
-            <div class="field">
-                <label for="inpLoc">Location</label>
-                <input type="text" id="inpLoc" value="Amethi & Lucknow, UP, India" oninput="syncCard()">
-            </div>
-        </div>
-        <div class="form-grid" style="margin-top:11px">
-            <div class="field">
-                <label for="inpTagline">Tagline</label>
-                <input type="text" id="inpTagline" value="Innovate • Build • Grow" oninput="syncCard()">
-            </div>
-            <div class="field">
-                <label for="inpPhoto">Profile Photo (Optional)</label>
-                <input type="file" id="inpPhoto" accept="image/*" onchange="handlePhotoUpload(event)">
-            </div>
-        </div>
-
-        <div class="action-row" style="margin-top:14px">
-            <button type="button" class="btn-primary" onclick="downloadCardPNG()">⬇️ Download PNG</button>
-            <button type="button" class="btn-wa" onclick="shareOnWhatsApp()">💬 Share WhatsApp</button>
-        </div>
-        <div class="status-note" id="cardStatus"></div>
-    </div>
+    <!-- PAIRED FRONT + BACK CARDS GALLERY -->
+    <div class="cards-list" id="cardsGallery"></div>
 </div>
 
 <script>
-let currentThemeClass = 't-cyber';
-let currentSide = 'front';
-let uploadedPhotoDataUrl = '';
+const cardDesigns = [
+    { id: 'cyber',   title: 'Cyber Blue Edition',   cls: 's-cyber',   bg1: '#020817', bg2: '#061a3a', accent: '#38bdf8', fg: '#ffffff', sub: '#bae6fd' },
+    { id: 'gold',    title: 'Luxury Gold Edition',  cls: 's-gold',    bg1: '#120d04', bg2: '#291e07', accent: '#facc15', fg: '#ffffff', sub: '#fef08a' },
+    { id: 'purple',  title: 'Neon Purple Edition',  cls: 's-purple',  bg1: '#140626', bg2: '#280c4c', accent: '#c084fc', fg: '#ffffff', sub: '#e9d5ff' },
+    { id: 'green',   title: 'Emerald Green Edition',cls: 's-green',   bg1: '#041a0c', bg2: '#093619', accent: '#4ade80', fg: '#ffffff', sub: '#bbf7d0' },
+    { id: 'magenta', title: 'Vibrant Pink Edition', cls: 's-magenta', bg1: '#210517', bg2: '#420a2e', accent: '#f472b6', fg: '#ffffff', sub: '#fbcfe8' },
+    { id: 'white',   title: 'Clean White Edition',  cls: 's-white',   bg1: '#ffffff', bg2: '#dbeafe', accent: '#1877F2', fg: '#081b33', sub: '#334155' }
+];
 
-function setTheme(btn) {
-    document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const card = document.getElementById('vcardPreview');
-    card.classList.remove(currentThemeClass);
-    currentThemeClass = btn.getAttribute('data-theme');
-    card.classList.add(currentThemeClass);
-    document.getElementById('activeStyleLabel').textContent = btn.getAttribute('data-label');
+let selectedDesignId = 'cyber';
+let photoDataUrl = '';
+
+function getFormData() {
+    return {
+        name:  document.getElementById('inName').value.trim()  || 'Your Name',
+        role:  document.getElementById('inRole').value.trim()  || 'Designation',
+        brand: document.getElementById('inBrand').value.trim() || 'SEAOX',
+        sub:   document.getElementById('inSub').value.trim()   || 'DIGITAL SOLUTIONS',
+        tag:   document.getElementById('inTag').value.trim()   || 'Innovate • Build • Grow',
+        phone: document.getElementById('inPhone').value.trim() || '+91 9473991699',
+        email: document.getElementById('inEmail').value.trim() || 'seaoxseaox@gmail.com',
+        web:   document.getElementById('inWeb').value.trim()   || 'www.seaox.in',
+        loc:   document.getElementById('inLoc').value.trim()   || 'India'
+    };
 }
 
-function setSide(side) {
-    currentSide = side;
-    const card = document.getElementById('vcardPreview');
-    const fBtn = document.getElementById('btnSideFront');
-    const bBtn = document.getElementById('btnSideBack');
-    if (side === 'back') {
-        card.classList.add('show-back');
-        bBtn.classList.add('active');
-        fBtn.classList.remove('active');
-    } else {
-        card.classList.remove('show-back');
-        fBtn.classList.add('active');
-        bBtn.classList.remove('active');
-    }
+function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
 }
 
-function syncCard() {
-    const name = document.getElementById('inpName').value.trim() || 'Your Name';
-    const role = document.getElementById('inpRole').value.trim() || 'Designation';
-    const brand = document.getElementById('inpBrand').value.trim() || 'SEAOX';
-    const sub = document.getElementById('inpSub').value.trim() || 'DIGITAL SOLUTIONS';
-    const phone = document.getElementById('inpPhone').value.trim() || '+91 9473991699';
-    const email = document.getElementById('inpEmail').value.trim() || 'seaoxseaox@gmail.com';
-    const web = document.getElementById('inpWeb').value.trim() || 'www.seaox.in';
-    const loc = document.getElementById('inpLoc').value.trim() || 'India';
-    const tag = document.getElementById('inpTagline').value.trim() || 'Innovate • Build • Grow';
+function renderAllCards() {
+    const d = getFormData();
+    const gallery = document.getElementById('cardsGallery');
+    gallery.innerHTML = '';
 
-    document.getElementById('vcName').textContent = name;
-    document.getElementById('vcRole').textContent = role;
-    document.getElementById('vcBrandName').textContent = brand;
-    document.getElementById('vcBrandSub').textContent = sub;
-    document.getElementById('vcTagline').textContent = tag;
-    document.getElementById('vcPhone').textContent = phone;
-    document.getElementById('vcEmail').textContent = email;
-    document.getElementById('vcWeb').textContent = web;
-    document.getElementById('vcLoc').textContent = loc;
-    document.getElementById('vcBackBrand').textContent = `${brand} • ${web}`;
-    document.getElementById('vcFootTag').textContent = `Made with ${brand}`;
+    cardDesigns.forEach(cfg => {
+        const isSel = cfg.id === selectedDesignId;
+        const box = document.createElement('div');
+        box.className = 'card-pair-box' + (isSel ? ' selected' : '');
+        box.onclick = () => selectDesign(cfg.id, cfg.title);
+
+        const photoTag = photoDataUrl
+            ? `<img src="${photoDataUrl}" alt="Photo" class="f-photo show">`
+            : `<img src="" alt="" class="f-photo">`;
+
+        box.innerHTML = `
+            <div class="pair-top-tag">
+                <span>${escapeHtml(cfg.title)}</span>
+                <span class="pair-badge">${isSel ? 'Selected' : 'Tap to Select'}</span>
+            </div>
+            <div class="pair-grid">
+                <!-- FRONT -->
+                <div class="vc-face ${cfg.cls}">
+                    <div class="f-row">
+                        <div class="f-brand-side">
+                            <div class="f-logo-wrap">
+                                <img src="favicon.jpg" alt="Logo" class="f-logo-img">
+                                <div class="f-brand-name">${escapeHtml(d.brand)}</div>
+                            </div>
+                            <div class="f-brand-sub">${escapeHtml(d.sub)}</div>
+                            <div class="f-tag">${escapeHtml(d.tag)}</div>
+                        </div>
+                        <div class="f-divider"></div>
+                        <div class="f-person-side">
+                            ${photoTag}
+                            <div class="f-name">${escapeHtml(d.name)}</div>
+                            <div class="f-role">${escapeHtml(d.role)}</div>
+                            <div class="qr-chip">
+                                <div class="qr-4" aria-hidden="true">
+                                    <span></span><span class="e"></span><span></span><span></span>
+                                    <span></span><span></span><span class="e"></span><span></span>
+                                    <span class="e"></span><span></span><span></span><span></span>
+                                    <span></span><span class="e"></span><span></span><span></span>
+                                </div>
+                                <span>Scan Me</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BACK -->
+                <div class="vc-face ${cfg.cls}">
+                    <div class="b-wrap">
+                        <div class="b-top">
+                            <div class="b-title">Connect With Me</div>
+                            <div class="b-right-brand">${escapeHtml(d.brand)}</div>
+                        </div>
+                        <div class="b-mid">
+                            <div class="b-list">
+                                <div class="b-item">📞 ${escapeHtml(d.phone)}</div>
+                                <div class="b-item">✉️ ${escapeHtml(d.email)}</div>
+                                <div class="b-item">🌐 ${escapeHtml(d.web)}</div>
+                                <div class="b-item">📍 ${escapeHtml(d.loc)}</div>
+                            </div>
+                            <div class="b-qr">
+                                <div class="qr-4" aria-hidden="true">
+                                    <span></span><span></span><span class="e"></span><span></span>
+                                    <span></span><span class="e"></span><span></span><span></span>
+                                    <span class="e"></span><span></span><span></span><span></span>
+                                    <span></span><span></span><span class="e"></span><span></span>
+                                </div>
+                                <small>SCAN</small>
+                            </div>
+                        </div>
+                        <div class="b-foot">
+                            <span>Made with ${escapeHtml(d.brand)}</span>
+                            <span>${escapeHtml(d.web)}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        gallery.appendChild(box);
+    });
 }
 
-function handlePhotoUpload(e) {
+function selectDesign(id, title) {
+    selectedDesignId = id;
+    document.getElementById('statusMsg').textContent = `Selected Design: ${title}`;
+    renderAllCards();
+}
+
+function onPhotoSelect(e) {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = function(ev) {
-        uploadedPhotoDataUrl = ev.target.result;
-        const img = document.getElementById('vcPhoto');
-        img.src = uploadedPhotoDataUrl;
-        img.classList.add('has-photo');
+    reader.onload = ev => {
+        photoDataUrl = ev.target.result;
+        renderAllCards();
     };
     reader.readAsDataURL(file);
 }
 
-function downloadCardPNG() {
-    const canvas = document.createElement('canvas');
-    const w = 1050, h = 600;
-    canvas.width = w;
-    canvas.height = h;
-    const ctx = canvas.getContext('2d');
-
-    const palettes = {
-        't-cyber':   { bg1: '#030b1c', bg2: '#071b3b', accent: '#38bdf8', text: '#ffffff', sub: '#bae6fd' },
-        't-gold':    { bg1: '#120e05', bg2: '#261d09', accent: '#facc15', text: '#ffffff', sub: '#fef08a' },
-        't-purple':  { bg1: '#130726', bg2: '#250e47', accent: '#c084fc', text: '#ffffff', sub: '#e9d5ff' },
-        't-green':   { bg1: '#041a0d', bg2: '#093319', accent: '#4ade80', text: '#ffffff', sub: '#bbf7d0' },
-        't-magenta': { bg1: '#210618', bg2: '#3d0b2d', accent: '#f472b6', text: '#ffffff', sub: '#fbcfe8' },
-        't-clean':   { bg1: '#ffffff', bg2: '#dbeafe', accent: '#1877F2', text: '#081b33', sub: '#334155' }
-    };
-    const pal = palettes[currentThemeClass] || palettes['t-cyber'];
-
-    const grad = ctx.createLinearGradient(0, 0, w, h);
-    grad.addColorStop(0, pal.bg1);
-    grad.addColorStop(1, pal.bg2);
+function drawSingleCardCanvas(ctx, x, y, w, h, cfg, d, side) {
+    const grad = ctx.createLinearGradient(x, y, x + w, y + h);
+    grad.addColorStop(0, cfg.bg1);
+    grad.addColorStop(1, cfg.bg2);
     ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, w, h);
+    ctx.fillRect(x, y, w, h);
 
-    ctx.fillStyle = pal.accent;
+    ctx.fillStyle = cfg.accent;
     ctx.globalAlpha = 0.16;
     ctx.beginPath();
-    ctx.arc(w - 90, h - 70, 230, 0, Math.PI * 2);
+    ctx.arc(x + w - 70, y + h - 55, 190, 0, Math.PI * 2);
     ctx.fill();
     ctx.globalAlpha = 1;
 
-    const name = document.getElementById('inpName').value.trim() || 'Your Name';
-    const role = document.getElementById('inpRole').value.trim() || 'Designation';
-    const brand = document.getElementById('inpBrand').value.trim() || 'SEAOX';
-    const sub = document.getElementById('inpSub').value.trim() || 'DIGITAL SOLUTIONS';
-    const phone = document.getElementById('inpPhone').value.trim() || '+91 9473991699';
-    const email = document.getElementById('inpEmail').value.trim() || 'seaoxseaox@gmail.com';
-    const web = document.getElementById('inpWeb').value.trim() || 'www.seaox.in';
-    const loc = document.getElementById('inpLoc').value.trim() || 'India';
-    const tag = document.getElementById('inpTagline').value.trim() || 'Innovate • Build • Grow';
-
     ctx.textBaseline = 'top';
-    if (currentSide === 'front') {
-        ctx.fillStyle = pal.accent;
-        ctx.font = '900 66px Inter, sans-serif';
-        ctx.fillText(brand, 65, 115);
+    if (side === 'front') {
+        ctx.fillStyle = cfg.accent;
+        ctx.font = '900 58px Inter, sans-serif';
+        ctx.fillText(d.brand, x + 52, y + 95);
 
-        ctx.fillStyle = pal.sub;
-        ctx.font = '700 24px Inter, sans-serif';
-        ctx.fillText(sub.toUpperCase(), 68, 195);
+        ctx.fillStyle = cfg.sub;
+        ctx.font = '700 20px Inter, sans-serif';
+        ctx.fillText(d.sub.toUpperCase(), x + 54, y + 168);
 
-        ctx.fillStyle = pal.text;
-        ctx.font = 'italic 500 24px Inter, sans-serif';
-        ctx.fillText(tag, 68, 250);
+        ctx.fillStyle = cfg.fg;
+        ctx.font = 'italic 500 21px Inter, sans-serif';
+        ctx.fillText(d.tag, x + 54, y + 215);
 
-        ctx.strokeStyle = pal.accent;
-        ctx.globalAlpha = 0.4;
+        ctx.strokeStyle = cfg.accent;
+        ctx.globalAlpha = 0.35;
         ctx.lineWidth = 3;
         ctx.beginPath();
-        ctx.moveTo(w / 2 + 20, 90);
-        ctx.lineTo(w / 2 + 20, h - 90);
+        ctx.moveTo(x + w * 0.52, y + 70);
+        ctx.lineTo(x + w * 0.52, y + h - 70);
         ctx.stroke();
         ctx.globalAlpha = 1;
 
         ctx.textAlign = 'right';
-        ctx.fillStyle = pal.text;
-        ctx.font = '900 44px Inter, sans-serif';
-        ctx.fillText(name, w - 65, 155);
+        ctx.fillStyle = cfg.fg;
+        ctx.font = '900 38px Inter, sans-serif';
+        ctx.fillText(d.name, x + w - 52, y + 130);
 
-        ctx.fillStyle = pal.accent;
-        ctx.font = '700 26px Inter, sans-serif';
-        ctx.fillText(role, w - 65, 215);
+        ctx.fillStyle = cfg.accent;
+        ctx.font = '700 23px Inter, sans-serif';
+        ctx.fillText(d.role, x + w - 52, y + 182);
 
-        ctx.fillStyle = pal.sub;
-        ctx.font = '600 22px Inter, sans-serif';
-        ctx.fillText(`${phone}  •  ${web}`, w - 65, 275);
+        ctx.fillStyle = cfg.sub;
+        ctx.font = '600 19px Inter, sans-serif';
+        ctx.fillText(d.phone, x + w - 52, y + 230);
         ctx.textAlign = 'left';
     } else {
-        ctx.fillStyle = pal.accent;
-        ctx.font = '900 44px Inter, sans-serif';
-        ctx.fillText(`Connect With ${brand}`, 65, 80);
+        ctx.fillStyle = cfg.accent;
+        ctx.font = '900 38px Inter, sans-serif';
+        ctx.fillText('Connect With Me', x + 52, y + 65);
 
-        ctx.fillStyle = pal.text;
-        ctx.font = '600 30px Inter, sans-serif';
-        ctx.fillText(`📞  ${phone}`, 65, 175);
-        ctx.fillText(`✉️  ${email}`, 65, 235);
-        ctx.fillText(`🌐  ${web}`, 65, 295);
-        ctx.fillText(`📍  ${loc}`, 65, 355);
+        ctx.fillStyle = cfg.fg;
+        ctx.font = '600 26px Inter, sans-serif';
+        ctx.fillText(`📞  ${d.phone}`, x + 52, y + 148);
+        ctx.fillText(`✉️  ${d.email}`, x + 52, y + 198);
+        ctx.fillText(`🌐  ${d.web}`, x + 52, y + 248);
+        ctx.fillText(`📍  ${d.loc}`, x + 52, y + 298);
 
-        ctx.fillStyle = pal.sub;
-        ctx.font = '700 22px Inter, sans-serif';
-        ctx.fillText(`Made with ${brand} • seaox.in`, 65, h - 75);
+        ctx.fillStyle = cfg.sub;
+        ctx.font = '700 19px Inter, sans-serif';
+        ctx.fillText(`Made with ${d.brand} • ${d.web}`, x + 52, y + h - 62);
     }
+}
+
+function downloadSelectedPairPNG() {
+    const cfg = cardDesigns.find(c => c.id === selectedDesignId) || cardDesigns[0];
+    const d = getFormData();
+    const cw = 980, ch = 560, gap = 36;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = cw * 2 + gap;
+    canvas.height = ch;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#eef4fc';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    drawSingleCardCanvas(ctx, 0, 0, cw, ch, cfg, d, 'front');
+    drawSingleCardCanvas(ctx, cw + gap, 0, cw, ch, cfg, d, 'back');
 
     const link = document.createElement('a');
-    link.download = `${name.toLowerCase().replace(/\s+/g, '-')}-${currentSide}-card.png`;
+    link.download = `${d.name.toLowerCase().replace(/\s+/g, '-')}-${cfg.id}-front-back.png`;
     link.href = canvas.toDataURL('image/png');
     link.click();
-    document.getElementById('cardStatus').textContent = `${currentSide.toUpperCase()} PNG downloaded!`;
+    document.getElementById('statusMsg').textContent = `Downloaded ${cfg.title} (Front + Back PNG)!`;
 }
 
-function shareOnWhatsApp() {
-    const name = document.getElementById('inpName').value.trim();
-    const role = document.getElementById('inpRole').value.trim();
-    const brand = document.getElementById('inpBrand').value.trim();
-    const phone = document.getElementById('inpPhone').value.trim();
-    const email = document.getElementById('inpEmail').value.trim();
-    const web = document.getElementById('inpWeb').value.trim();
-    const loc = document.getElementById('inpLoc').value.trim();
-
-    const text = `*${name}*\n${role} — ${brand}\n\n📞 ${phone}\n✉️ ${email}\n🌐 ${web}\n📍 ${loc}\n\nCreated with SEAOX (seaox.in)`;
-    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+function shareDetailsWhatsApp() {
+    const d = getFormData();
+    const msg = `*${d.name}*\n${d.role} — ${d.brand}\n\n📞 ${d.phone}\n✉️ ${d.email}\n🌐 ${d.web}\n📍 ${d.loc}\n\nCreated with SEAOX (seaox.in)`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
 }
+
+renderAllCards();
 </script>
 </body>
 </html>
