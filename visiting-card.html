@@ -1,463 +1,496 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Visiting Card Studio — SEAOX</title>
-<link rel="icon" type="image/jpeg" href="favicon.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,sans-serif;background:#eef4fc;color:#0f172a;padding:16px 14px 44px;display:flex;flex-direction:column;align-items:center;min-height:100vh}
-.wrap{width:100%;max-width:780px;display:flex;flex-direction:column;gap:16px}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visiting Card Studio (Front + Back)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.45;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 860px) {
+      .container { grid-template-columns: 380px 1fr; align-items: start; }
+    }
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    h1 { font-size: 20px; margin-bottom: 6px; }
+    .sub-desc { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .form-group { margin-bottom: 12px; }
+    label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #334155;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="url"] {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+    }
+    input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+    .hint { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-secondary { background: #e2e8f0; color: #0f172a; }
+    .btn-secondary:hover { background: #cbd5e1; }
 
-/* TOP BAR */
-.top-bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.back-link{display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:#fff;color:#0f172a;border:1px solid #cbd5e1;padding:8px 13px;border-radius:999px;font-size:13px;font-weight:700;box-shadow:0 2px 8px rgba(15,23,42,.06)}
-.back-link:active{transform:scale(.97)}
-.brand-pill{display:inline-flex;align-items:center;gap:8px;background:#fff;padding:6px 12px;border-radius:999px;border:1px solid #dbeafe;font-size:12px;font-weight:800;color:#1877F2}
-.brand-pill img{width:22px;height:22px;border-radius:50%;object-fit:cover}
+    .edition-box { margin-bottom: 18px; }
+    .edition-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .edition-title { font-size: 14px; font-weight: 700; }
+    .select-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: var(--accent-dark);
+      border: 1px solid #bfdbfe;
+    }
+    .cards-stack { display: grid; gap: 12px; }
+    .vc-card {
+      border-radius: 14px;
+      padding: 18px 20px;
+      min-height: 158px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .vc-card.selected { border-color: var(--accent); transform: translateY(-1px); }
 
-/* HEADER & FORM CARD */
-.panel{background:#fff;border-radius:20px;padding:16px;border:1px solid #dbeafe;box-shadow:0 8px 24px rgba(15,23,42,.06)}
-.panel h1{font-size:21px;font-weight:900;color:#081b33;letter-spacing:-.4px}
-.panel p{font-size:12.5px;color:#475569;margin-top:4px;line-height:1.45}
+    .theme-pink {
+      background: linear-gradient(125deg, #4a0e2e 0%, #701a47 55%, #3b0724 100%);
+      color: #ffffff;
+    }
+    .theme-green {
+      background: linear-gradient(125deg, #092616 0%, #144529 55%, #061a0f 100%);
+      color: #ffffff;
+    }
+    .theme-white {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #cbd5e1;
+    }
 
-.sec-label{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#475569;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.form-grid{display:grid;grid-template-columns:1fr;gap:10px}
-@media(min-width:520px){.form-grid{grid-template-columns:1fr 1fr 1fr}}
-.upload-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
-@media(min-width:520px){.upload-grid{grid-template-columns:1fr 1fr}}
-.field{display:flex;flex-direction:column;gap:4px}
-.field label{font-size:10.5px;font-weight:800;color:#334155;text-transform:uppercase;letter-spacing:.4px}
-.field input{width:100%;padding:9px 11px;border-radius:10px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-family:Inter,sans-serif;font-size:13px;outline:none}
-.field input:focus{border-color:#1877F2;background:#fff}
+    .brand-left { display: flex; align-items: center; gap: 12px; }
+    .custom-logo-img {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: rgba(255,255,255,0.14);
+      display: none;
+    }
+    .custom-logo-img.visible { display: block; }
+    .brand-name { font-size: 18px; font-weight: 800; }
+    .brand-sub { font-size: 11px; letter-spacing: 0.08em; opacity: 0.85; text-transform: uppercase; margin-top: 2px; }
+    .brand-tag { font-size: 12px; font-style: italic; opacity: 0.9; margin-top: 4px; }
 
-.action-bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.btn-dl,.btn-wa{flex:1;min-width:160px;border:0;border-radius:12px;padding:11px 14px;font-family:Inter,sans-serif;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.16s ease}
-.btn-dl{background:linear-gradient(135deg,#1877F2,#0ea5e9);color:#fff;box-shadow:0 6px 16px rgba(24,119,242,.25)}
-.btn-wa{background:linear-gradient(135deg,#25D366,#16a34a);color:#fff;box-shadow:0 6px 16px rgba(22,163,74,.24)}
-.btn-dl:active,.btn-wa:active{transform:scale(.97)}
-.status-bar{font-size:12px;font-weight:700;color:#0369a1;margin-top:8px;min-height:16px}
+    .right-col { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+    .person-name { font-size: 15px; font-weight: 700; }
+    .person-role { font-size: 12px; opacity: 0.85; }
+    .qr-box {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 10px;
+      padding: 6px 8px;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .qr-box.visible { display: inline-flex; }
+    .qr-box img { width: 34px; height: 34px; object-fit: contain; }
 
-/* PAIRED FRONT + BACK CARD ROWS */
-.cards-list{display:flex;flex-direction:column;gap:14px}
-.card-pair-box{background:#fff;border-radius:18px;padding:10px;border:2px solid #e2e8f0;box-shadow:0 6px 18px rgba(15,23,42,.06);cursor:pointer;transition:.2s ease}
-.card-pair-box:hover{border-color:#93c5fd}
-.card-pair-box.selected{border-color:#1877F2;box-shadow:0 10px 24px rgba(24,119,242,.18)}
-.pair-top-tag{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 8px;font-size:11px;font-weight:800;color:#475569}
-.pair-badge{background:#eff6ff;color:#1877F2;padding:2px 9px;border-radius:999px;font-size:10.5px}
-.card-pair-box.selected .pair-badge{background:#1877F2;color:#fff}
-
-.pair-grid{display:grid;grid-template-columns:1fr;gap:10px}
-@media(min-width:600px){.pair-grid{grid-template-columns:1fr 1fr}}
-
-/* SINGLE CARD FACE */
-.vc-face{aspect-ratio:1.75 / 1;border-radius:12px;position:relative;overflow:hidden;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between}
-
-/* 6 DISTINCT STYLES */
-.s-cyber{background:radial-gradient(circle at 75% 30%,rgba(14,165,233,.36),transparent 55%),linear-gradient(125deg,#020817 0%,#061a3a 58%,#030e24 100%);color:#fff}
-.s-gold{background:radial-gradient(circle at 75% 30%,rgba(250,204,21,.28),transparent 55%),linear-gradient(125deg,#120d04 0%,#291e07 58%,#0d0902 100%);color:#fff}
-.s-purple{background:radial-gradient(circle at 75% 28%,rgba(168,85,247,.36),transparent 55%),linear-gradient(125deg,#140626 0%,#280c4c 58%,#0c0318 100%);color:#fff}
-.s-green{background:radial-gradient(circle at 75% 30%,rgba(34,197,94,.34),transparent 55%),linear-gradient(125deg,#041a0c 0%,#093619 58%,#021208 100%);color:#fff}
-.s-magenta{background:radial-gradient(circle at 75% 30%,rgba(236,72,153,.36),transparent 55%),linear-gradient(125deg,#210517 0%,#420a2e 58%,#14020e 100%);color:#fff}
-.s-white{background:linear-gradient(135deg,#ffffff 0%,#f0f7ff 62%,#dbeafe 100%);color:#081b33;border:1px solid #cbd5e1}
-
-/* FRONT FACE LAYOUT */
-.f-row{display:flex;align-items:center;justify-content:space-between;height:100%;gap:10px;position:relative;z-index:2}
-.f-brand-side{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;flex:1;min-width:0}
-.f-logo-wrap{display:flex;align-items:center;gap:7px}
-.f-logo-img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.35)}
-.f-brand-name{font-size:18px;font-weight:900;letter-spacing:.5px;line-height:1}
-.s-cyber .f-brand-name{color:#38bdf8}
-.s-gold .f-brand-name{color:#facc15}
-.s-purple .f-brand-name{color:#d8b4fe}
-.s-green .f-brand-name{color:#4ade80}
-.s-magenta .f-brand-name{color:#f9a8d4}
-.s-white .f-brand-name{color:#0b3b5c}
-.f-brand-sub{font-size:9px;font-weight:700;letter-spacing:.6px;opacity:.85;margin-top:2px}
-.f-tag{font-size:9.5px;font-style:italic;opacity:.82;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-
-.f-divider{width:1.5px;height:76%;background:currentColor;opacity:.22}
-
-.f-person-side{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;text-align:right;gap:3px;min-width:106px}
-.f-photo{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid currentColor;display:none}
-.f-photo.show{display:block}
-.f-name{font-size:13px;font-weight:900;line-height:1.15}
-.f-role{font-size:9.5px;font-weight:700;opacity:.85;line-height:1.2}
-.qr-chip{margin-top:3px;background:#fff;color:#0f172a;padding:3px 5px;border-radius:6px;display:inline-flex;align-items:center;gap:4px;font-size:8px;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,.2)}
-.qr-4{display:grid;grid-template-columns:repeat(4,3.5px);gap:1.2px}
-.qr-4 span{width:3.5px;height:3.5px;background:#0f172a;display:block}
-.qr-4 span.e{background:transparent}
-.qr-img-mini{width:18px;height:18px;object-fit:contain;border-radius:2px;display:block}
-
-/* BACK FACE LAYOUT (NO WATERMARK) */
-.b-wrap{display:flex;flex-direction:column;justify-content:center;gap:14px;height:100%;position:relative;z-index:2}
-.b-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.b-title{font-size:12px;font-weight:900}
-.b-right-brand{font-size:10.5px;font-weight:800;opacity:.9}
-.b-mid{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.b-list{display:flex;flex-direction:column;gap:4.5px;font-size:10px;font-weight:600;min-width:0;flex:1}
-.b-item{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.b-qr{background:#fff;color:#0f172a;padding:5px;border-radius:7px;display:flex;flex-direction:column;align-items:center;gap:2px;flex-shrink:0}
-.b-qr img{width:40px;height:40px;object-fit:contain;display:block}
-.b-qr small{font-size:7.5px;font-weight:800}
-</style>
+    .back-grid { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .contact-lines { display: flex; flex-direction: column; gap: 5px; font-size: 13px; }
+    .contact-row { display: flex; align-items: center; gap: 8px; }
+    .contact-row.hidden-field { display: none; }
+    .back-company { font-size: 13px; font-weight: 700; opacity: 0.9; align-self: flex-start; }
+  </style>
 </head>
 <body>
-<div class="wrap">
-    <div class="top-bar">
-        <a href="index.html" class="back-link">← Back to SEAOX</a>
-        <div class="brand-pill"><img src="favicon.jpg" alt="SEAOX"> SEAOX Card Studio</div>
-    </div>
-
-    <!-- INPUT & ACTIONS -->
+  <div class="container">
     <div class="panel">
-        <h1>Visiting Card Studio (Front + Back)</h1>
-        <p>Apni details aur QR code file upload karo — sabhi cards mein live update hoga. Kisi bhi card pair par tap karke select karo aur PNG download karo.</p>
+      <h1>Visiting Card Studio</h1>
+      <p class="sub-desc">Jo field khali chhodenge ya "none" likhenge, woh card par nahi dikhega. Type karte hi purana sample text hat jayega.</p>
 
-        <div class="sec-label" style="margin-top:14px"><span>Enter Your Details</span></div>
-        <div class="form-grid">
-            <div class="field">
-                <label for="inName">Name</label>
-                <input type="text" id="inName" value="Satyam Kashyap" oninput="renderAllCards()">
-            </div>
-            <div class="field">
-                <label for="inRole">Designation</label>
-                <input type="text" id="inRole" value="CEO & Founder" oninput="renderAllCards()">
-            </div>
-            <div class="field">
-                <label for="inBrand">Brand / Company</label>
-                <input type="text" id="inBrand" value="SEAOX" oninput="renderAllCards()">
-            </div>
-            <div class="field">
-                <label for="inSub">Subtitle</label>
-                <input type="text" id="inSub" value="DIGITAL SOLUTIONS" oninput="renderAllCards()">
-            </div>
-            <div class="field">
-                <label for="inTag">Tagline</label>
-                <input type="text" id="inTag" value="Innovate • Build • Grow" oninput="renderAllCards()">
-            </div>
-            <div class="field">
-                <label for="inPhone">Phone / WhatsApp</label>
-                <input type="text" id="inPhone" value="+91 9473991699" oninput="renderAllCards()">
-            </div>
-            <div class="field">
-                <label for="inEmail">Email</label>
-                <input type="email" id="inEmail" value="seaoxseaox@gmail.com" oninput="renderAllCards()">
-            </div>
-            <div class="field">
-                <label for="inWeb">Website</label>
-                <input type="text" id="inWeb" value="www.seaox.in" oninput="renderAllCards()">
-            </div>
-            <div class="field">
-                <label for="inLoc">Location</label>
-                <input type="text" id="inLoc" value="Amethi & Lucknow, UP, India" oninput="renderAllCards()">
-            </div>
-        </div>
+      <div class="form-group">
+        <label for="inp-name">Name</label>
+        <input type="text" id="inp-name" data-sample="Golu Kashyap" value="Golu Kashyap" placeholder="Apna naam likhein" />
+      </div>
 
-        <div class="upload-grid">
-            <div class="field">
-                <label for="inPhoto">Profile Photo (Optional)</label>
-                <input type="file" id="inPhoto" accept="image/*" onchange="onPhotoSelect(event)">
-            </div>
-            <div class="field">
-                <label for="inQr">Scan Me QR Code Image</label>
-                <input type="file" id="inQr" accept="image/*" onchange="onQrSelect(event)">
-            </div>
-        </div>
+      <div class="form-group">
+        <label for="inp-role">Designation (Optional)</label>
+        <input type="text" id="inp-role" data-sample="Owner" value="Owner" placeholder="Jaise: Owner, Manager (optional)" />
+      </div>
 
-        <div class="action-bar">
-            <button type="button" class="btn-dl" onclick="downloadSelectedPairPNG()">⬇️ Download Selected (Front + Back PNG)</button>
-            <button type="button" class="btn-wa" onclick="shareDetailsWhatsApp()">💬 Share on WhatsApp</button>
-        </div>
-        <div class="status-bar" id="statusMsg">Selected Design: Cyber Blue Edition</div>
+      <div class="form-group">
+        <label for="inp-company">Brand / Company</label>
+        <input type="text" id="inp-company" data-sample="Master Enterprise" value="Master Enterprise" placeholder="Business / Company ka naam" />
+      </div>
+
+      <div class="form-group">
+        <label for="inp-subtitle">Subtitle (Optional)</label>
+        <input type="text" id="inp-subtitle" data-sample="" value="" placeholder="Optional subtitle (khali chhod sakte hain)" />
+      </div>
+
+      <div class="form-group">
+        <label for="inp-tagline">Tagline (Optional)</label>
+        <input type="text" id="inp-tagline" data-sample="" value="" placeholder="Optional tagline (khali chhod sakte hain)" />
+      </div>
+
+      <div class="form-group">
+        <label for="inp-phone">Phone / WhatsApp (Optional)</label>
+        <input type="tel" id="inp-phone" data-sample="9012702064" value="9012702064" placeholder="Phone number (optional)" />
+      </div>
+
+      <div class="form-group">
+        <label for="inp-email">Email (Optional)</label>
+        <input type="email" id="inp-email" data-sample="" value="" placeholder="Email (optional — na ho toh khali ya none chhod dein)" />
+        <div class="hint">Agar email na ho toh blank ya "none" likhein — card par nahi dikhega.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="inp-website">Website (Optional)</label>
+        <input type="text" id="inp-website" data-sample="" value="" placeholder="Website (optional — na ho toh khali ya none chhod dein)" />
+        <div class="hint">Agar website na ho toh blank ya "none" likhein — card par nahi dikhega.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="inp-location">Location (Optional)</label>
+        <input type="text" id="inp-location" data-sample="Amethi, UP" value="Amethi, UP" placeholder="City / Address (optional)" />
+      </div>
+
+      <div class="form-group">
+        <label for="inp-logo">Apna Logo Upload Karein (Optional)</label>
+        <input type="file" id="inp-logo" accept="image/*" />
+        <div class="hint">Koi default brand logo nahi lagaya gaya hai; apna logo upload karna chahein toh karein.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="inp-qr">QR Code Image Upload Karein (Optional)</label>
+        <input type="file" id="inp-qr" accept="image/*" />
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-secondary" id="btn-clear-all">Sab Khali Karein</button>
+      </div>
     </div>
 
-    <!-- PAIRED FRONT + BACK CARDS GALLERY -->
-    <div class="cards-list" id="cardsGallery"></div>
-</div>
-
-<script>
-const cardDesigns = [
-    { id: 'cyber',   title: 'Cyber Blue Edition',   cls: 's-cyber',   bg1: '#020817', bg2: '#061a3a', accent: '#38bdf8', fg: '#ffffff', sub: '#bae6fd' },
-    { id: 'gold',    title: 'Luxury Gold Edition',  cls: 's-gold',    bg1: '#120d04', bg2: '#291e07', accent: '#facc15', fg: '#ffffff', sub: '#fef08a' },
-    { id: 'purple',  title: 'Neon Purple Edition',  cls: 's-purple',  bg1: '#140626', bg2: '#280c4c', accent: '#c084fc', fg: '#ffffff', sub: '#e9d5ff' },
-    { id: 'green',   title: 'Emerald Green Edition',cls: 's-green',   bg1: '#041a0c', bg2: '#093619', accent: '#4ade80', fg: '#ffffff', sub: '#bbf7d0' },
-    { id: 'magenta', title: 'Vibrant Pink Edition', cls: 's-magenta', bg1: '#210517', bg2: '#420a2e', accent: '#f472b6', fg: '#ffffff', sub: '#fbcfe8' },
-    { id: 'white',   title: 'Clean White Edition',  cls: 's-white',   bg1: '#ffffff', bg2: '#dbeafe', accent: '#1877F2', fg: '#081b33', sub: '#334155' }
-];
-
-let selectedDesignId = 'cyber';
-let photoDataUrl = '';
-let qrDataUrl = '';
-let qrLoadedImage = null;
-
-function getFormData() {
-    return {
-        name:  document.getElementById('inName').value.trim()  || 'Your Name',
-        role:  document.getElementById('inRole').value.trim()  || 'Designation',
-        brand: document.getElementById('inBrand').value.trim() || 'SEAOX',
-        sub:   document.getElementById('inSub').value.trim()   || 'DIGITAL SOLUTIONS',
-        tag:   document.getElementById('inTag').value.trim()   || 'Innovate • Build • Grow',
-        phone: document.getElementById('inPhone').value.trim() || '+91 9473991699',
-        email: document.getElementById('inEmail').value.trim() || 'seaoxseaox@gmail.com',
-        web:   document.getElementById('inWeb').value.trim()   || 'www.seaox.in',
-        loc:   document.getElementById('inLoc').value.trim()   || 'India'
-    };
-}
-
-function escapeHtml(str) {
-    return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-}
-
-function defaultMiniQrHtml() {
-    return `<div class="qr-4" aria-hidden="true">
-        <span></span><span class="e"></span><span></span><span></span>
-        <span></span><span></span><span class="e"></span><span></span>
-        <span class="e"></span><span></span><span></span><span></span>
-        <span></span><span class="e"></span><span></span><span></span>
-    </div>`;
-}
-
-function renderAllCards() {
-    const d = getFormData();
-    const gallery = document.getElementById('cardsGallery');
-    gallery.innerHTML = '';
-
-    cardDesigns.forEach(cfg => {
-        const isSel = cfg.id === selectedDesignId;
-        const box = document.createElement('div');
-        box.className = 'card-pair-box' + (isSel ? ' selected' : '');
-        box.onclick = () => selectDesign(cfg.id, cfg.title);
-
-        const photoTag = photoDataUrl
-            ? `<img src="${photoDataUrl}" alt="Photo" class="f-photo show">`
-            : `<img src="" alt="" class="f-photo">`;
-
-        const frontQrGraphic = qrDataUrl
-            ? `<img src="${qrDataUrl}" alt="QR Code" class="qr-img-mini">`
-            : defaultMiniQrHtml();
-
-        const backQrGraphic = qrDataUrl
-            ? `<img src="${qrDataUrl}" alt="QR Code">`
-            : defaultMiniQrHtml();
-
-        box.innerHTML = `
-            <div class="pair-top-tag">
-                <span>${escapeHtml(cfg.title)}</span>
-                <span class="pair-badge">${isSel ? 'Selected' : 'Tap to Select'}</span>
+    <div>
+      <div class="panel edition-box">
+        <div class="edition-head">
+          <span class="edition-title">Vibrant Pink Edition</span>
+          <span class="select-pill">Tap to Select</span>
+        </div>
+        <div class="cards-stack">
+          <div class="vc-card theme-pink selected" data-theme="pink">
+            <div class="brand-left">
+              <img class="custom-logo-img" alt="Logo" />
+              <div>
+                <div class="brand-name out-company"></div>
+                <div class="brand-sub out-subtitle"></div>
+                <div class="brand-tag out-tagline"></div>
+              </div>
             </div>
-            <div class="pair-grid">
-                <!-- FRONT -->
-                <div class="vc-face ${cfg.cls}">
-                    <div class="f-row">
-                        <div class="f-brand-side">
-                            <div class="f-logo-wrap">
-                                <img src="favicon.jpg" alt="Logo" class="f-logo-img">
-                                <div class="f-brand-name">${escapeHtml(d.brand)}</div>
-                            </div>
-                            <div class="f-brand-sub">${escapeHtml(d.sub)}</div>
-                            <div class="f-tag">${escapeHtml(d.tag)}</div>
-                        </div>
-                        <div class="f-divider"></div>
-                        <div class="f-person-side">
-                            ${photoTag}
-                            <div class="f-name">${escapeHtml(d.name)}</div>
-                            <div class="f-role">${escapeHtml(d.role)}</div>
-                            <div class="qr-chip">
-                                ${frontQrGraphic}
-                                <span>Scan Me</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- BACK -->
-                <div class="vc-face ${cfg.cls}">
-                    <div class="b-wrap">
-                        <div class="b-top">
-                            <div class="b-title">Connect With Me</div>
-                            <div class="b-right-brand">${escapeHtml(d.brand)}</div>
-                        </div>
-                        <div class="b-mid">
-                            <div class="b-list">
-                                <div class="b-item">📞 ${escapeHtml(d.phone)}</div>
-                                <div class="b-item">✉️ ${escapeHtml(d.email)}</div>
-                                <div class="b-item">🌐 ${escapeHtml(d.web)}</div>
-                                <div class="b-item">📍 ${escapeHtml(d.loc)}</div>
-                            </div>
-                            <div class="b-qr">
-                                ${backQrGraphic}
-                                <small>SCAN</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="right-col">
+              <div class="person-name out-name"></div>
+              <div class="person-role out-role"></div>
+              <div class="qr-box">
+                <img alt="QR" />
+                <span>SCAN</span>
+              </div>
             </div>
-        `;
-        gallery.appendChild(box);
-    });
-}
+          </div>
 
-function selectDesign(id, title) {
-    selectedDesignId = id;
-    document.getElementById('statusMsg').textContent = `Selected Design: ${title}`;
-    renderAllCards();
-}
+          <div class="vc-card theme-pink" data-theme="pink-back">
+            <div class="back-grid">
+              <div class="contact-lines">
+                <div class="contact-row row-phone">📞 <span class="out-phone"></span></div>
+                <div class="contact-row row-email">✉️ <span class="out-email"></span></div>
+                <div class="contact-row row-website">🌐 <span class="out-website"></span></div>
+                <div class="contact-row row-location">📍 <span class="out-location"></span></div>
+              </div>
+              <div class="back-company out-company"></div>
+            </div>
+          </div>
+        </div>
+      </div>
 
-function onPhotoSelect(e) {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = ev => {
-        photoDataUrl = ev.target.result;
-        renderAllCards();
+      <div class="panel edition-box">
+        <div class="edition-head">
+          <span class="edition-title">Deep Green Edition</span>
+          <span class="select-pill">Tap to Select</span>
+        </div>
+        <div class="cards-stack">
+          <div class="vc-card theme-green" data-theme="green">
+            <div class="brand-left">
+              <img class="custom-logo-img" alt="Logo" />
+              <div>
+                <div class="brand-name out-company"></div>
+                <div class="brand-sub out-subtitle"></div>
+                <div class="brand-tag out-tagline"></div>
+              </div>
+            </div>
+            <div class="right-col">
+              <div class="person-name out-name"></div>
+              <div class="person-role out-role"></div>
+              <div class="qr-box">
+                <img alt="QR" />
+                <span>SCAN</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="vc-card theme-green" data-theme="green-back">
+            <div class="back-grid">
+              <div class="contact-lines">
+                <div class="contact-row row-phone">📞 <span class="out-phone"></span></div>
+                <div class="contact-row row-email">✉️ <span class="out-email"></span></div>
+                <div class="contact-row row-website">🌐 <span class="out-website"></span></div>
+                <div class="contact-row row-location">📍 <span class="out-location"></span></div>
+              </div>
+              <div class="back-company out-company"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel edition-box">
+        <div class="edition-head">
+          <span class="edition-title">Clean White Edition</span>
+          <span class="select-pill">Tap to Select</span>
+        </div>
+        <div class="cards-stack">
+          <div class="vc-card theme-white" data-theme="white">
+            <div class="brand-left">
+              <img class="custom-logo-img" alt="Logo" />
+              <div>
+                <div class="brand-name out-company"></div>
+                <div class="brand-sub out-subtitle"></div>
+                <div class="brand-tag out-tagline"></div>
+              </div>
+            </div>
+            <div class="right-col">
+              <div class="person-name out-name"></div>
+              <div class="person-role out-role"></div>
+              <div class="qr-box">
+                <img alt="QR" />
+                <span>SCAN</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="vc-card theme-white" data-theme="white-back">
+            <div class="back-grid">
+              <div class="contact-lines">
+                <div class="contact-row row-phone">📞 <span class="out-phone"></span></div>
+                <div class="contact-row row-email">✉️ <span class="out-email"></span></div>
+                <div class="contact-row row-website">🌐 <span class="out-website"></span></div>
+                <div class="contact-row row-location">📍 <span class="out-location"></span></div>
+              </div>
+              <div class="back-company out-company"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Treat empty string or words like "none", "n/a", "na", "nil", "-" as intentionally omitted
+    function cleanOptionalValue(val) {
+      const trimmed = (val || "").trim();
+      if (!trimmed) return "";
+      const lower = trimmed.toLowerCase();
+      if (["none", "n/a", "na", "nil", "null", "-"].includes(lower)) return "";
+      return trimmed;
+    }
+
+    const fields = {
+      name: document.getElementById("inp-name"),
+      role: document.getElementById("inp-role"),
+      company: document.getElementById("inp-company"),
+      subtitle: document.getElementById("inp-subtitle"),
+      tagline: document.getElementById("inp-tagline"),
+      phone: document.getElementById("inp-phone"),
+      email: document.getElementById("inp-email"),
+      website: document.getElementById("inp-website"),
+      location: document.getElementById("inp-location"),
     };
-    reader.readAsDataURL(file);
-}
 
-function onQrSelect(e) {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = ev => {
-        qrDataUrl = ev.target.result;
-        const img = new Image();
-        img.onload = () => {
-            qrLoadedImage = img;
-            renderAllCards();
-            document.getElementById('statusMsg').textContent = 'Custom QR code uploaded!';
-        };
-        img.src = qrDataUrl;
-    };
-    reader.readAsDataURL(file);
-}
-
-function drawQrOnCanvas(ctx, x, y, size) {
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(x, y, size, size);
-    if (qrLoadedImage) {
-        const pad = 6;
-        ctx.drawImage(qrLoadedImage, x + pad, y + pad, size - pad * 2, size - pad * 2);
-    } else {
-        ctx.fillStyle = '#0f172a';
-        const cell = size / 6;
-        const pattern = [
-            [1,1,0,0,1,1],
-            [1,0,1,0,0,1],
-            [0,1,1,1,0,0],
-            [0,0,1,1,1,0],
-            [1,0,0,1,1,1],
-            [1,1,0,0,1,1]
-        ];
-        for (let r = 0; r < 6; r++) {
-            for (let c = 0; c < 6; c++) {
-                if (pattern[r][c]) {
-                    ctx.fillRect(x + c * cell + 2, y + r * cell + 2, cell - 4, cell - 4);
-                }
-            }
+    // As soon as user starts typing into a prefilled sample field, clear the leftover sample text cleanly
+    Object.values(fields).forEach((input) => {
+      input.dataset.pristine = "true";
+      input.addEventListener("keydown", (e) => {
+        if (
+          input.dataset.pristine === "true" &&
+          !e.ctrlKey && !e.metaKey && !e.altKey &&
+          e.key.length === 1
+        ) {
+          input.value = "";
+          input.dataset.pristine = "false";
         }
+      });
+      input.addEventListener("input", () => {
+        input.dataset.pristine = "false";
+        renderCards();
+      });
+    });
+
+    function setTextAll(selector, text) {
+      document.querySelectorAll(selector).forEach((el) => {
+        el.textContent = text;
+        el.style.display = text ? "" : "none";
+      });
     }
-}
 
-function drawSingleCardCanvas(ctx, x, y, w, h, cfg, d, side) {
-    const grad = ctx.createLinearGradient(x, y, x + w, y + h);
-    grad.addColorStop(0, cfg.bg1);
-    grad.addColorStop(1, cfg.bg2);
-    ctx.fillStyle = grad;
-    ctx.fillRect(x, y, w, h);
-
-    ctx.fillStyle = cfg.accent;
-    ctx.globalAlpha = 0.16;
-    ctx.beginPath();
-    ctx.arc(x + w - 70, y + h - 55, 190, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.globalAlpha = 1;
-
-    ctx.textBaseline = 'top';
-    if (side === 'front') {
-        ctx.fillStyle = cfg.accent;
-        ctx.font = '900 58px Inter, sans-serif';
-        ctx.fillText(d.brand, x + 52, y + 95);
-
-        ctx.fillStyle = cfg.sub;
-        ctx.font = '700 20px Inter, sans-serif';
-        ctx.fillText(d.sub.toUpperCase(), x + 54, y + 168);
-
-        ctx.fillStyle = cfg.fg;
-        ctx.font = 'italic 500 21px Inter, sans-serif';
-        ctx.fillText(d.tag, x + 54, y + 215);
-
-        ctx.strokeStyle = cfg.accent;
-        ctx.globalAlpha = 0.35;
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(x + w * 0.52, y + 70);
-        ctx.lineTo(x + w * 0.52, y + h - 70);
-        ctx.stroke();
-        ctx.globalAlpha = 1;
-
-        ctx.textAlign = 'right';
-        ctx.fillStyle = cfg.fg;
-        ctx.font = '900 38px Inter, sans-serif';
-        ctx.fillText(d.name, x + w - 52, y + 115);
-
-        ctx.fillStyle = cfg.accent;
-        ctx.font = '700 23px Inter, sans-serif';
-        ctx.fillText(d.role, x + w - 52, y + 166);
-
-        drawQrOnCanvas(ctx, x + w - 162, y + 225, 110);
-        ctx.fillStyle = cfg.sub;
-        ctx.font = '700 18px Inter, sans-serif';
-        ctx.fillText('Scan Me', x + w - 52, y + 342);
-        ctx.textAlign = 'left';
-    } else {
-        ctx.fillStyle = cfg.accent;
-        ctx.font = '900 38px Inter, sans-serif';
-        ctx.fillText('Connect With Me', x + 52, y + 75);
-
-        ctx.fillStyle = cfg.fg;
-        ctx.font = '600 26px Inter, sans-serif';
-        ctx.fillText(`📞  ${d.phone}`, x + 52, y + 162);
-        ctx.fillText(`✉️  ${d.email}`, x + 52, y + 216);
-        ctx.fillText(`🌐  ${d.web}`, x + 52, y + 270);
-        ctx.fillText(`📍  ${d.loc}`, x + 52, y + 324);
-
-        drawQrOnCanvas(ctx, x + w - 212, y + 195, 160);
+    function setRowVisibility(rowSelector, spanSelector, rawVal) {
+      const cleaned = cleanOptionalValue(rawVal);
+      document.querySelectorAll(spanSelector).forEach((el) => {
+        el.textContent = cleaned;
+      });
+      document.querySelectorAll(rowSelector).forEach((row) => {
+        if (cleaned) {
+          row.classList.remove("hidden-field");
+        } else {
+          row.classList.add("hidden-field");
+        }
+      });
     }
-}
 
-function downloadSelectedPairPNG() {
-    const cfg = cardDesigns.find(c => c.id === selectedDesignId) || cardDesigns[0];
-    const d = getFormData();
-    const cw = 980, ch = 560, gap = 36;
+    function renderCards() {
+      const company = cleanOptionalValue(fields.company.value);
+      const name = cleanOptionalValue(fields.name.value);
+      const role = cleanOptionalValue(fields.role.value);
+      const subtitle = cleanOptionalValue(fields.subtitle.value);
+      const tagline = cleanOptionalValue(fields.tagline.value);
 
-    const canvas = document.createElement('canvas');
-    canvas.width = cw * 2 + gap;
-    canvas.height = ch;
-    const ctx = canvas.getContext('2d');
+      setTextAll(".out-company", company);
+      setTextAll(".out-name", name);
+      setTextAll(".out-role", role);
+      setTextAll(".out-subtitle", subtitle);
+      setTextAll(".out-tagline", tagline);
 
-    ctx.fillStyle = '#eef4fc';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+      setRowVisibility(".row-phone", ".out-phone", fields.phone.value);
+      setRowVisibility(".row-email", ".out-email", fields.email.value);
+      setRowVisibility(".row-website", ".out-website", fields.website.value);
+      setRowVisibility(".row-location", ".out-location", fields.location.value);
+    }
 
-    drawSingleCardCanvas(ctx, 0, 0, cw, ch, cfg, d, 'front');
-    drawSingleCardCanvas(ctx, cw + gap, 0, cw, ch, cfg, d, 'back');
+    document.getElementById("inp-logo").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      const imgs = document.querySelectorAll(".custom-logo-img");
+      if (!file) {
+        imgs.forEach((img) => {
+          img.removeAttribute("src");
+          img.classList.remove("visible");
+        });
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        imgs.forEach((img) => {
+          img.src = ev.target.result;
+          img.classList.add("visible");
+        });
+      };
+      reader.readAsDataURL(file);
+    });
 
-    const link = document.createElement('a');
-    link.download = `${d.name.toLowerCase().replace(/\s+/g, '-')}-${cfg.id}-front-back.png`;
-    link.href = canvas.toDataURL('image/png');
-    link.click();
-    document.getElementById('statusMsg').textContent = `Downloaded ${cfg.title} (Front + Back PNG)!`;
-}
+    document.getElementById("inp-qr").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      const boxes = document.querySelectorAll(".qr-box");
+      if (!file) {
+        boxes.forEach((box) => box.classList.remove("visible"));
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        boxes.forEach((box) => {
+          const img = box.querySelector("img");
+          if (img) img.src = ev.target.result;
+          box.classList.add("visible");
+        });
+      };
+      reader.readAsDataURL(file);
+    });
 
-function shareDetailsWhatsApp() {
-    const d = getFormData();
-    const msg = `*${d.name}*\n${d.role} — ${d.brand}\n\n📞 ${d.phone}\n✉️ ${d.email}\n🌐 ${d.web}\n📍 ${d.loc}`;
-    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-}
+    document.getElementById("btn-clear-all").addEventListener("click", () => {
+      Object.values(fields).forEach((input) => {
+        input.value = "";
+        input.dataset.pristine = "false";
+      });
+      document.getElementById("inp-logo").value = "";
+      document.getElementById("inp-qr").value = "";
+      document.querySelectorAll(".custom-logo-img").forEach((img) => {
+        img.removeAttribute("src");
+        img.classList.remove("visible");
+      });
+      document.querySelectorAll(".qr-box").forEach((box) => box.classList.remove("visible"));
+      renderCards();
+    });
 
-renderAllCards();
-</script>
+    document.querySelectorAll(".vc-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".vc-card").forEach((c) => c.classList.remove("selected"));
+        card.classList.add("selected");
+      });
+    });
+
+    renderCards();
+  </script>
 </body>
 </html>
