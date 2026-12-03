@@ -26,6 +26,8 @@ body{font-family:Inter,sans-serif;background:#eef4fc;color:#0f172a;padding:16px 
 .sec-label{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#475569;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .form-grid{display:grid;grid-template-columns:1fr;gap:10px}
 @media(min-width:520px){.form-grid{grid-template-columns:1fr 1fr 1fr}}
+.upload-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+@media(min-width:520px){.upload-grid{grid-template-columns:1fr 1fr}}
 .field{display:flex;flex-direction:column;gap:4px}
 .field label{font-size:10.5px;font-weight:800;color:#334155;text-transform:uppercase;letter-spacing:.4px}
 .field input{width:100%;padding:9px 11px;border-radius:10px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-family:Inter,sans-serif;font-size:13px;outline:none}
@@ -38,7 +40,7 @@ body{font-family:Inter,sans-serif;background:#eef4fc;color:#0f172a;padding:16px 
 .btn-dl:active,.btn-wa:active{transform:scale(.97)}
 .status-bar{font-size:12px;font-weight:700;color:#0369a1;margin-top:8px;min-height:16px}
 
-/* PAIRED FRONT + BACK CARD ROWS (IMAGE STYLE) */
+/* PAIRED FRONT + BACK CARD ROWS */
 .cards-list{display:flex;flex-direction:column;gap:14px}
 .card-pair-box{background:#fff;border-radius:18px;padding:10px;border:2px solid #e2e8f0;box-shadow:0 6px 18px rgba(15,23,42,.06);cursor:pointer;transition:.2s ease}
 .card-pair-box:hover{border-color:#93c5fd}
@@ -87,18 +89,19 @@ body{font-family:Inter,sans-serif;background:#eef4fc;color:#0f172a;padding:16px 
 .qr-4{display:grid;grid-template-columns:repeat(4,3.5px);gap:1.2px}
 .qr-4 span{width:3.5px;height:3.5px;background:#0f172a;display:block}
 .qr-4 span.e{background:transparent}
+.qr-img-mini{width:18px;height:18px;object-fit:contain;border-radius:2px;display:block}
 
-/* BACK FACE LAYOUT */
-.b-wrap{display:flex;flex-direction:column;justify-content:space-between;height:100%;position:relative;z-index:2}
+/* BACK FACE LAYOUT (NO WATERMARK) */
+.b-wrap{display:flex;flex-direction:column;justify-content:center;gap:14px;height:100%;position:relative;z-index:2}
 .b-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.b-title{font-size:11.5px;font-weight:900}
-.b-right-brand{font-size:10px;font-weight:800;opacity:.85}
+.b-title{font-size:12px;font-weight:900}
+.b-right-brand{font-size:10.5px;font-weight:800;opacity:.9}
 .b-mid{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.b-list{display:flex;flex-direction:column;gap:3.5px;font-size:9.5px;font-weight:600;min-width:0;flex:1}
+.b-list{display:flex;flex-direction:column;gap:4.5px;font-size:10px;font-weight:600;min-width:0;flex:1}
 .b-item{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .b-qr{background:#fff;color:#0f172a;padding:5px;border-radius:7px;display:flex;flex-direction:column;align-items:center;gap:2px;flex-shrink:0}
+.b-qr img{width:40px;height:40px;object-fit:contain;display:block}
 .b-qr small{font-size:7.5px;font-weight:800}
-.b-foot{display:flex;align-items:center;justify-content:space-between;font-size:8.5px;font-weight:700;opacity:.82;border-top:1px solid currentColor;padding-top:4px}
 </style>
 </head>
 <body>
@@ -111,7 +114,7 @@ body{font-family:Inter,sans-serif;background:#eef4fc;color:#0f172a;padding:16px 
     <!-- INPUT & ACTIONS -->
     <div class="panel">
         <h1>Visiting Card Studio (Front + Back)</h1>
-        <p>Apni details bharo — neeche diye gaye sabhi Front + Back cards mein live update hoga. Kisi bhi card pair par tap karke select karo aur PNG download karo.</p>
+        <p>Apni details aur QR code file upload karo — sabhi cards mein live update hoga. Kisi bhi card pair par tap karke select karo aur PNG download karo.</p>
 
         <div class="sec-label" style="margin-top:14px"><span>Enter Your Details</span></div>
         <div class="form-grid">
@@ -153,16 +156,22 @@ body{font-family:Inter,sans-serif;background:#eef4fc;color:#0f172a;padding:16px 
             </div>
         </div>
 
-        <div class="field" style="margin-top:10px">
-            <label for="inPhoto">Profile Photo (Optional)</label>
-            <input type="file" id="inPhoto" accept="image/*" onchange="onPhotoSelect(event)">
+        <div class="upload-grid">
+            <div class="field">
+                <label for="inPhoto">Profile Photo (Optional)</label>
+                <input type="file" id="inPhoto" accept="image/*" onchange="onPhotoSelect(event)">
+            </div>
+            <div class="field">
+                <label for="inQr">Scan Me QR Code Image</label>
+                <input type="file" id="inQr" accept="image/*" onchange="onQrSelect(event)">
+            </div>
         </div>
 
         <div class="action-bar">
             <button type="button" class="btn-dl" onclick="downloadSelectedPairPNG()">⬇️ Download Selected (Front + Back PNG)</button>
             <button type="button" class="btn-wa" onclick="shareDetailsWhatsApp()">💬 Share on WhatsApp</button>
         </div>
-        <div class="status-bar" id="statusMsg">Selected Design: Cyber Blue</div>
+        <div class="status-bar" id="statusMsg">Selected Design: Cyber Blue Edition</div>
     </div>
 
     <!-- PAIRED FRONT + BACK CARDS GALLERY -->
@@ -181,6 +190,8 @@ const cardDesigns = [
 
 let selectedDesignId = 'cyber';
 let photoDataUrl = '';
+let qrDataUrl = '';
+let qrLoadedImage = null;
 
 function getFormData() {
     return {
@@ -200,6 +211,15 @@ function escapeHtml(str) {
     return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
 }
 
+function defaultMiniQrHtml() {
+    return `<div class="qr-4" aria-hidden="true">
+        <span></span><span class="e"></span><span></span><span></span>
+        <span></span><span></span><span class="e"></span><span></span>
+        <span class="e"></span><span></span><span></span><span></span>
+        <span></span><span class="e"></span><span></span><span></span>
+    </div>`;
+}
+
 function renderAllCards() {
     const d = getFormData();
     const gallery = document.getElementById('cardsGallery');
@@ -214,6 +234,14 @@ function renderAllCards() {
         const photoTag = photoDataUrl
             ? `<img src="${photoDataUrl}" alt="Photo" class="f-photo show">`
             : `<img src="" alt="" class="f-photo">`;
+
+        const frontQrGraphic = qrDataUrl
+            ? `<img src="${qrDataUrl}" alt="QR Code" class="qr-img-mini">`
+            : defaultMiniQrHtml();
+
+        const backQrGraphic = qrDataUrl
+            ? `<img src="${qrDataUrl}" alt="QR Code">`
+            : defaultMiniQrHtml();
 
         box.innerHTML = `
             <div class="pair-top-tag">
@@ -238,12 +266,7 @@ function renderAllCards() {
                             <div class="f-name">${escapeHtml(d.name)}</div>
                             <div class="f-role">${escapeHtml(d.role)}</div>
                             <div class="qr-chip">
-                                <div class="qr-4" aria-hidden="true">
-                                    <span></span><span class="e"></span><span></span><span></span>
-                                    <span></span><span></span><span class="e"></span><span></span>
-                                    <span class="e"></span><span></span><span></span><span></span>
-                                    <span></span><span class="e"></span><span></span><span></span>
-                                </div>
+                                ${frontQrGraphic}
                                 <span>Scan Me</span>
                             </div>
                         </div>
@@ -265,18 +288,9 @@ function renderAllCards() {
                                 <div class="b-item">📍 ${escapeHtml(d.loc)}</div>
                             </div>
                             <div class="b-qr">
-                                <div class="qr-4" aria-hidden="true">
-                                    <span></span><span></span><span class="e"></span><span></span>
-                                    <span></span><span class="e"></span><span></span><span></span>
-                                    <span class="e"></span><span></span><span></span><span></span>
-                                    <span></span><span></span><span class="e"></span><span></span>
-                                </div>
+                                ${backQrGraphic}
                                 <small>SCAN</small>
                             </div>
-                        </div>
-                        <div class="b-foot">
-                            <span>Made with ${escapeHtml(d.brand)}</span>
-                            <span>${escapeHtml(d.web)}</span>
                         </div>
                     </div>
                 </div>
@@ -301,6 +315,50 @@ function onPhotoSelect(e) {
         renderAllCards();
     };
     reader.readAsDataURL(file);
+}
+
+function onQrSelect(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+        qrDataUrl = ev.target.result;
+        const img = new Image();
+        img.onload = () => {
+            qrLoadedImage = img;
+            renderAllCards();
+            document.getElementById('statusMsg').textContent = 'Custom QR code uploaded!';
+        };
+        img.src = qrDataUrl;
+    };
+    reader.readAsDataURL(file);
+}
+
+function drawQrOnCanvas(ctx, x, y, size) {
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(x, y, size, size);
+    if (qrLoadedImage) {
+        const pad = 6;
+        ctx.drawImage(qrLoadedImage, x + pad, y + pad, size - pad * 2, size - pad * 2);
+    } else {
+        ctx.fillStyle = '#0f172a';
+        const cell = size / 6;
+        const pattern = [
+            [1,1,0,0,1,1],
+            [1,0,1,0,0,1],
+            [0,1,1,1,0,0],
+            [0,0,1,1,1,0],
+            [1,0,0,1,1,1],
+            [1,1,0,0,1,1]
+        ];
+        for (let r = 0; r < 6; r++) {
+            for (let c = 0; c < 6; c++) {
+                if (pattern[r][c]) {
+                    ctx.fillRect(x + c * cell + 2, y + r * cell + 2, cell - 4, cell - 4);
+                }
+            }
+        }
+    }
 }
 
 function drawSingleCardCanvas(ctx, x, y, w, h, cfg, d, side) {
@@ -343,31 +401,30 @@ function drawSingleCardCanvas(ctx, x, y, w, h, cfg, d, side) {
         ctx.textAlign = 'right';
         ctx.fillStyle = cfg.fg;
         ctx.font = '900 38px Inter, sans-serif';
-        ctx.fillText(d.name, x + w - 52, y + 130);
+        ctx.fillText(d.name, x + w - 52, y + 115);
 
         ctx.fillStyle = cfg.accent;
         ctx.font = '700 23px Inter, sans-serif';
-        ctx.fillText(d.role, x + w - 52, y + 182);
+        ctx.fillText(d.role, x + w - 52, y + 166);
 
+        drawQrOnCanvas(ctx, x + w - 162, y + 225, 110);
         ctx.fillStyle = cfg.sub;
-        ctx.font = '600 19px Inter, sans-serif';
-        ctx.fillText(d.phone, x + w - 52, y + 230);
+        ctx.font = '700 18px Inter, sans-serif';
+        ctx.fillText('Scan Me', x + w - 52, y + 342);
         ctx.textAlign = 'left';
     } else {
         ctx.fillStyle = cfg.accent;
         ctx.font = '900 38px Inter, sans-serif';
-        ctx.fillText('Connect With Me', x + 52, y + 65);
+        ctx.fillText('Connect With Me', x + 52, y + 75);
 
         ctx.fillStyle = cfg.fg;
         ctx.font = '600 26px Inter, sans-serif';
-        ctx.fillText(`📞  ${d.phone}`, x + 52, y + 148);
-        ctx.fillText(`✉️  ${d.email}`, x + 52, y + 198);
-        ctx.fillText(`🌐  ${d.web}`, x + 52, y + 248);
-        ctx.fillText(`📍  ${d.loc}`, x + 52, y + 298);
+        ctx.fillText(`📞  ${d.phone}`, x + 52, y + 162);
+        ctx.fillText(`✉️  ${d.email}`, x + 52, y + 216);
+        ctx.fillText(`🌐  ${d.web}`, x + 52, y + 270);
+        ctx.fillText(`📍  ${d.loc}`, x + 52, y + 324);
 
-        ctx.fillStyle = cfg.sub;
-        ctx.font = '700 19px Inter, sans-serif';
-        ctx.fillText(`Made with ${d.brand} • ${d.web}`, x + 52, y + h - 62);
+        drawQrOnCanvas(ctx, x + w - 212, y + 195, 160);
     }
 }
 
@@ -396,7 +453,7 @@ function downloadSelectedPairPNG() {
 
 function shareDetailsWhatsApp() {
     const d = getFormData();
-    const msg = `*${d.name}*\n${d.role} — ${d.brand}\n\n📞 ${d.phone}\n✉️ ${d.email}\n🌐 ${d.web}\n📍 ${d.loc}\n\nCreated with SEAOX (seaox.in)`;
+    const msg = `*${d.name}*\n${d.role} — ${d.brand}\n\n📞 ${d.phone}\n✉️ ${d.email}\n🌐 ${d.web}\n📍 ${d.loc}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
 }
 
