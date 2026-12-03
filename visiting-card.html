@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>360° 3D Visiting Card Studio (100 Fonts + 100% Photo Creative)</title>
+  <title>360° 3D Visiting Card Studio (100 Stylish Fonts + 100% Photo Creative)</title>
   <style>
     :root {
       --bg: #e9eef5;
@@ -15,15 +15,20 @@
       --accent: #2563eb;
       --accent-dark: #1d4ed8;
       --pink: #db2777;
-      --card-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --card-font: "Playfair Display", Georgia, serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      touch-action: pan-y;
+    }
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       padding: 14px;
       line-height: 1.45;
+      touch-action: pan-y;
+      overflow-x: hidden;
     }
 
     .top-bar {
@@ -88,6 +93,7 @@
       border-radius: 18px;
       padding: 16px;
       box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
+      min-width: 0;
     }
 
     .field { margin-bottom: 10px; }
@@ -174,8 +180,11 @@
       align-items: center;
       gap: 14px;
       user-select: none;
-      touch-action: none;
-      overflow: auto;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+      overflow-x: auto;
+      overflow-y: visible;
+      width: 100%;
     }
 
     .scene {
@@ -187,6 +196,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      touch-action: pan-y;
     }
     .scene:active { cursor: grabbing; }
 
@@ -573,7 +583,7 @@
         </div>
 
         <div class="field">
-          <label for="inp-font">100 Card Font Styles</label>
+          <label for="inp-font">100 Stylish Text Fonts</label>
           <select id="inp-font"></select>
         </div>
 
@@ -635,7 +645,7 @@
 
       <div class="creative-controls">
         <div class="hint-box">
-          <strong>Creativity 100% Photo Size:</strong> Jo photo upload karoge, 360° card uske exact pixel size/ratio mein banega aur ghumega.
+          <strong>Creativity 100% Photo Size:</strong> Jo photo upload karoge, 360° card uske exact pixel size/ratio mein banega aur ghumega. Upar-neeche scroll smoothly chalega.
         </div>
 
         <div class="field">
@@ -875,54 +885,53 @@
       ["t26", "26. Royal Gold"]
     ];
 
-    const FONT_FAMILIES = [
-      "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-      "Georgia, 'Times New Roman', serif",
-      "'Trebuchet MS', 'Segoe UI', sans-serif",
-      "'Courier New', Courier, monospace",
-      "Impact, 'Arial Black', sans-serif",
-      "'Lucida Sans Unicode', 'Lucida Grande', sans-serif",
-      "Palatino, 'Palatino Linotype', 'Book Antiqua', serif",
-      "Garamond, 'Times New Roman', serif",
-      "Verdana, Geneva, sans-serif",
-      "Tahoma, Geneva, sans-serif",
-      "'Arial Narrow', Arial, sans-serif",
-      "'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif",
-      "Cambria, Cochin, Georgia, Times, 'Times New Roman', serif",
-      "Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace",
-      "'Comic Sans MS', 'Chalkboard SE', cursive"
+    const STYLISH_FAMILIES = [
+      ["Playfair Luxury", "'Playfair Display', 'Didot', 'Bodoni MT', Georgia, serif"],
+      ["Royal Script", "'Brush Script MT', 'Lucida Handwriting', 'Segoe Script', cursive"],
+      ["Chancery Calligraphy", "'Apple Chancery', 'URW Chancery L', 'Monotype Corsiva', cursive"],
+      ["Vintage Typewriter", "'American Typewriter', 'Courier New', Courier, monospace"],
+      ["Poster Impact", "Impact, 'Arial Black', 'Haettenschweiler', sans-serif"],
+      ["Copperplate Engrave", "'Copperplate', 'Palatino Linotype', 'Book Antiqua', serif"],
+      ["Papyrus Artisan", "'Papyrus', 'Herculanum', fantasy"],
+      ["Comic Pop", "'Comic Sans MS', 'Chalkboard SE', 'Marker Felt', cursive"],
+      ["Didone Fashion", "'Bodoni MT', 'Didot', 'Times New Roman', serif"],
+      ["Rockwell Slab", "'Rockwell', 'Clarendon', 'Courier New', serif"],
+      ["Futura Geometric", "'Futura', 'Century Gothic', 'Trebuchet MS', sans-serif"],
+      ["Garamond Classic", "'Garamond', 'Baskerville', Georgia, serif"],
+      ["Baskerville Editorial", "'Baskerville', 'Hoefler Text', Georgia, serif"],
+      ["Century Gothic", "'Century Gothic', 'Avant Garde', 'Trebuchet MS', sans-serif"],
+      ["Lucida Handwriting", "'Lucida Handwriting', 'Brush Script MT', cursive"],
+      ["Segoe Script", "'Segoe Script', 'Lucida Handwriting', cursive"],
+      ["Bradley Hand", "'Bradley Hand', 'Comic Sans MS', cursive"],
+      ["Marker Felt", "'Marker Felt', 'Comic Sans MS', Impact, cursive"],
+      ["Luminari Fantasy", "'Luminari', 'Papyrus', fantasy"],
+      ["Trattatello Script", "'Trattatello', 'Apple Chancery', cursive"],
+      ["Snell Roundhand", "'Snell Roundhand', 'Brush Script MT', cursive"],
+      ["Hoefler Text", "'Hoefler Text', 'Baskerville', Georgia, serif"],
+      ["Optima Modern", "'Optima', 'Candara', 'Trebuchet MS', sans-serif"],
+      ["Candara Clean", "'Candara', 'Optima', 'Segoe UI', sans-serif"],
+      ["Monaco Code", "'Monaco', 'Consolas', 'Courier New', monospace"]
     ];
 
-    const FONT_STYLES_MAP = [
-      ["normal", "400", "0em", "none"],
-      ["normal", "700", "0em", "none"],
-      ["normal", "800", "0em", "none"],
-      ["normal", "900", "0.02em", "none"],
-      ["italic", "400", "0em", "none"],
-      ["italic", "700", "0em", "none"],
-      ["italic", "800", "0.02em", "none"],
-      ["normal", "600", "0.06em", "none"],
-      ["normal", "800", "0.08em", "uppercase"],
-      ["normal", "700", "0.12em", "uppercase"],
-      ["normal", "500", "-0.02em", "none"],
-      ["normal", "800", "-0.02em", "none"],
-      ["italic", "600", "0.05em", "capitalize"],
-      ["normal", "700", "0.04em", "capitalize"],
-      ["normal", "900", "0.06em", "none"]
+    const STYLISH_FINISHES = [
+      ["italic", "700", "0.03em", "none", "Royal Italic"],
+      ["normal", "900", "0.09em", "uppercase", "Bold Caps"],
+      ["italic", "600", "0.05em", "capitalize", "Script Flair"],
+      ["normal", "800", "0.14em", "uppercase", "Wide Luxury"]
     ];
 
     const FONTS_100 = [];
     for (let i = 1; i <= 100; i++) {
-      const fam = FONT_FAMILIES[(i - 1) % FONT_FAMILIES.length];
-      const st = FONT_STYLES_MAP[(i - 1) % FONT_STYLES_MAP.length];
+      const famObj = STYLISH_FAMILIES[(i - 1) % STYLISH_FAMILIES.length];
+      const finObj = STYLISH_FINISHES[Math.floor((i - 1) / STYLISH_FAMILIES.length) % STYLISH_FINISHES.length];
       FONTS_100.push({
         id: "f" + String(i).padStart(3, "0"),
-        name: `${i}. ${fam.split(",")[0].replace(/['"]/g, "")} (${st[1] === "900" ? "Black" : st[1] === "800" ? "ExtraBold" : st[1] === "700" ? "Bold" : st[1] === "600" ? "SemiBold" : "Regular"}${st[0] === "italic" ? " Italic" : ""})`,
-        family: fam,
-        style: st[0],
-        weight: st[1],
-        spacing: st[2],
-        transform: st[3]
+        name: `${i}. ${famObj[0]} — ${finObj[4]}`,
+        family: famObj[1],
+        style: finObj[0],
+        weight: finObj[1],
+        spacing: finObj[2],
+        transform: finObj[3]
       });
     }
 
@@ -981,7 +990,7 @@
     const state = {
       mode: "360",
       theme: "t31",
-      fontId: "f003",
+      fontId: "f002",
       name: "", role: "", company: "", subtitle: "", tagline: "",
       phone: "", email: "", website: "", location: "",
       logoDataUrl: "", qrDataUrl: "",
@@ -1042,6 +1051,8 @@
       opt.value = f.id;
       opt.textContent = f.name;
       opt.style.fontFamily = f.family;
+      opt.style.fontStyle = f.style;
+      opt.style.fontWeight = f.weight;
       fontSel.appendChild(opt);
     });
     fontSel.value = state.fontId;
@@ -1263,8 +1274,8 @@
       syncInputs();
     });
 
-    // Shared 3D Rotation Controller
-    let ry = 0, rx = 0, drag = false, sx = 0, sy = 0, spin = false, raf = null;
+    // Shared 3D Rotation Controller (Horizontal 360° drag allowed; vertical touch scrolls page naturally)
+    let ry = 0, rx = 0, drag = false, sx = 0, sy = 0, lockAxis = null, spin = false, raf = null;
     const cards3d = [
       document.getElementById("card-3d-maker"),
       document.getElementById("card-3d-creative")
@@ -1312,17 +1323,44 @@
     ["scene-maker", "scene-creative"].forEach((sceneId) => {
       const sc = document.getElementById(sceneId);
       sc.addEventListener("pointerdown", (e) => {
-        stopSpin(); drag = true; sx = e.clientX; sy = e.clientY;
-        sc.setPointerCapture(e.pointerId);
+        if (e.pointerType === "mouse") {
+          stopSpin();
+          drag = true;
+          lockAxis = "3d";
+          sx = e.clientX;
+          sy = e.clientY;
+        } else {
+          sx = e.clientX;
+          sy = e.clientY;
+          lockAxis = null;
+          drag = false;
+        }
       });
       sc.addEventListener("pointermove", (e) => {
-        if (!drag) return;
-        ry += (e.clientX - sx) * 0.65;
-        rx = Math.max(-24, Math.min(24, rx - (e.clientY - sy) * 0.35));
-        sx = e.clientX; sy = e.clientY;
+        const dx = e.clientX - sx;
+        const dy = e.clientY - sy;
+
+        if (e.pointerType !== "mouse" && !lockAxis) {
+          if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+          if (Math.abs(dx) > Math.abs(dy) * 1.15) {
+            lockAxis = "3d";
+            drag = true;
+            stopSpin();
+          } else {
+            lockAxis = "scroll";
+            return;
+          }
+        }
+
+        if (!drag || lockAxis !== "3d") return;
+        ry += dx * 0.65;
+        rx = Math.max(-24, Math.min(24, rx - dy * 0.35));
+        sx = e.clientX;
+        sy = e.clientY;
         applyRotAll(false);
       });
-      sc.addEventListener("pointerup", () => { drag = false; });
+      sc.addEventListener("pointerup", () => { drag = false; lockAxis = null; });
+      sc.addEventListener("pointercancel", () => { drag = false; lockAxis = null; });
     });
 
     function roundRect(ctx, x, y, w, h, r) {
@@ -1475,8 +1513,9 @@
 <title>${(state.company || state.name || "360 Card").replace(/</g, "&lt;")}</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:${f.family};background:radial-gradient(circle at top,#1e293b,#090d16);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;user-select:none;touch-action:none;overflow:auto}
-.scene{width:${state.creativeWidth || 420}px;height:${state.creativeHeight || 248}px;perspective:1400px;cursor:grab;flex-shrink:0}
+html,body{touch-action:pan-y}
+body{font-family:${f.family};background:radial-gradient(circle at top,#1e293b,#090d16);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;user-select:none;overflow-x:auto}
+.scene{width:${state.creativeWidth || 420}px;height:${state.creativeHeight || 248}px;perspective:1400px;cursor:grab;flex-shrink:0;touch-action:pan-y}
 .card{width:100%;height:100%;position:relative;transform-style:preserve-3d}
 .slab{position:absolute;inset:0;border-radius:16px;background:linear-gradient(135deg,#cbd5e1,#64748b,#334155);pointer-events:none}
 .face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 24px 48px rgba(0,0,0,.55)}
@@ -1556,15 +1595,28 @@ if(D.mode==="creative"){
   if(D.logoDataUrl){const l=document.getElementById("lg");l.src=D.logoDataUrl;l.classList.add("show");}
   if(D.qrDataUrl){const q=document.getElementById("qri");q.src=D.qrDataUrl;q.classList.add("show");document.getElementById("qrb").classList.add("show");}
 }
-let ry=0,rx=0,drag=false,sx=0,sy=0,sp=false,raf=null;
+let ry=0,rx=0,drag=false,sx=0,sy=0,lockAxis=null,sp=false,raf=null;
 const sc=document.getElementById("sc"),cd=document.getElementById("cd");
 function upd(sm){cd.style.transition=sm?"transform .5s ease":"none";cd.style.transform="rotateX("+rx+"deg) rotateY("+ry+"deg)";}
 function setA(y,x){sp=false;ry=y;rx=x;upd(true);}
 function loop(){if(!sp)return;ry=(ry+1)%360;upd(false);raf=requestAnimationFrame(loop);}
 function toggleSp(){sp=!sp;if(sp)loop();else cancelAnimationFrame(raf);}
-sc.addEventListener("pointerdown",e=>{sp=false;drag=true;sx=e.clientX;sy=e.clientY;sc.setPointerCapture(e.pointerId);});
-sc.addEventListener("pointermove",e=>{if(!drag)return;ry+=(e.clientX-sx)*.65;rx=Math.max(-24,Math.min(24,rx-(e.clientY-sy)*.35));sx=e.clientX;sy=e.clientY;upd(false);});
-sc.addEventListener("pointerup",()=>drag=false);
+sc.addEventListener("pointerdown",e=>{
+  if(e.pointerType==="mouse"){sp=false;drag=true;lockAxis="3d";sx=e.clientX;sy=e.clientY;}
+  else{sx=e.clientX;sy=e.clientY;lockAxis=null;drag=false;}
+});
+sc.addEventListener("pointermove",e=>{
+  const dx=e.clientX-sx,dy=e.clientY-sy;
+  if(e.pointerType!=="mouse"&&!lockAxis){
+    if(Math.abs(dx)<8&&Math.abs(dy)<8)return;
+    if(Math.abs(dx)>Math.abs(dy)*1.15){lockAxis="3d";drag=true;sp=false;}
+    else{lockAxis="scroll";return;}
+  }
+  if(!drag||lockAxis!=="3d")return;
+  ry+=dx*.65;rx=Math.max(-24,Math.min(24,rx-dy*.35));sx=e.clientX;sy=e.clientY;upd(false);
+});
+sc.addEventListener("pointerup",()=>{drag=false;lockAxis=null;});
+sc.addEventListener("pointercancel",()=>{drag=false;lockAxis=null;});
 <\/script>
 </body></html>`;
 
