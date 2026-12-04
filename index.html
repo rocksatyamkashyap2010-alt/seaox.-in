@@ -172,7 +172,7 @@ body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 96px;disp
 .home-bot-label span{display:block;font-size:11px;color:#64748b;font-weight:600}
 .home-bot-go{width:28px;height:28px;border-radius:50%;background:#1877F2;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
 
-/* ================= BOTTOM SECTION ON HOME PAGE (FAQ + 1. STARTUP + 2. SMALL BUSINESS + SINGLE REVIEW) ================= */
+/* ================= BOTTOM SECTION ON HOME PAGE ================= */
 .faq-white-section{margin-top:18px;background:#ffffff;border-radius:26px;padding:22px 16px 20px;box-shadow:0 12px 30px rgba(11,59,92,.08);border:1px solid #e2e8f0}
 .faq-head-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
 .faq-title-wrap h2{font-size:18px;font-weight:900;color:#081b33;line-height:1.25}
@@ -205,7 +205,119 @@ body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 96px;disp
 .faq-a-body{padding:0 14px 14px 46px;font-size:13px;line-height:1.58;color:#334155;font-weight:500;opacity:0;transform:translateY(-4px);transition:opacity .25s ease .05s,transform .25s ease .05s}
 .faq-item.open .faq-a-body{opacity:1;transform:translateY(0)}
 
-/* 1. STARTUP BUSINESS & 2. SMALL BUSINESS AT BOTTOM OF HOME PAGE */
+/* ================= DELIVER PRODUCTS 10X + SCROLL PERCENTAGE TOOL CARDS AT BOTTOM ================= */
+.mvp-showcase-block{margin-top:18px;padding-top:16px;border-top:1.5px dashed #cbd5e1;display:flex;flex-direction:column;gap:14px}
+.mvp-hero-header{text-align:center;padding:4px 4px 2px}
+.mvp-hero-title{font-size:24px;line-height:1.16;font-weight:900;color:#0f172a;letter-spacing:-.4px;margin-bottom:8px}
+.mvp-hero-sub{font-size:13px;line-height:1.48;color:#334155;font-weight:500}
+
+.tech-category-card{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(180deg,#f7f9ff 0%,#ffffff 100%);
+  border:1.5px solid #e6ecff;
+  border-radius:20px;
+  padding:18px 16px 14px;
+  box-shadow:0 8px 22px rgba(37,99,235,.05);
+}
+.tech-watermark-num{
+  position:absolute;
+  right:8px;
+  bottom:-14px;
+  font-size:88px;
+  font-weight:900;
+  line-height:1;
+  color:rgba(148,163,184,.14);
+  pointer-events:none;
+  user-select:none;
+}
+.tech-cat-kicker{
+  font-size:10.5px;
+  font-weight:800;
+  letter-spacing:2.4px;
+  text-transform:uppercase;
+  color:#94a3b8;
+  margin-bottom:6px;
+}
+.tech-cat-heading{
+  font-size:21px;
+  line-height:1.16;
+  font-weight:900;
+  color:#0f172a;
+  margin-bottom:14px;
+  max-width:260px;
+}
+.tech-tool-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:13px 0;
+  border-top:1px solid #eef2f7;
+  position:relative;
+  z-index:1;
+}
+.tech-tool-row:first-of-type{
+  border-top:0;
+  padding-top:4px;
+}
+.tech-tool-left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0;
+}
+.tech-tool-icon{
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  background:#ffffff;
+  border:1px solid #e2e8f0;
+  box-shadow:0 3px 10px rgba(15,23,42,.05);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  font-size:18px;
+  font-weight:900;
+}
+.tech-tool-name{
+  font-size:15px;
+  font-weight:800;
+  color:#0f172a;
+  line-height:1.25;
+}
+.tech-tool-meta{
+  font-size:12px;
+  color:#64748b;
+  font-weight:500;
+  margin-top:2px;
+}
+.tech-pct-ring{
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  flex-shrink:0;
+  background:conic-gradient(#1d6fe8 calc(var(--tool-pct, 0) * 1%), #dce7f8 0);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:4.5px;
+}
+.tech-pct-inner{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  background:#f8faff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:12.5px;
+  font-weight:800;
+  color:#1d6fe8;
+}
+
+/* 1. STARTUP BUSINESS & 2. SMALL BUSINESS AT PAGE BOTTOM */
 .bottom-business-block{margin-top:16px;padding-top:14px;border-top:1.5px dashed #cbd5e1;display:flex;flex-direction:column;gap:11px}
 .bottom-biz-card{background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:16px;padding:14px 15px}
 .bottom-biz-num{font-size:16px;font-weight:900;color:#1877F2;line-height:1.1;margin-bottom:4px}
@@ -518,7 +630,7 @@ body.ai-chat-open .scroll-pct-fab,body.reviews-screen-open .scroll-pct-fab,body.
 .ai-support{flex-shrink:0;text-align:center;padding:8px;background:#fff;color:#777;font-size:12px;padding-bottom:max(8px,env(safe-area-inset-bottom));z-index:2}
 .ai-support a{color:#0ea5e9;font-weight:700;text-decoration:none}
 body.ai-chat-open{overflow:hidden}
-@media(prefers-reduced-motion:reduce){.home-bot-avatar img,.ai-chat-header img,.ai-thinking-dots span,.orb-ring-outer,.laptop-360,.nav-border-wrap,.home-badge,.home-badge::before,.scroll-pct-fab,.single-review-box{transition:none;animation:none}}
+@media(prefers-reduced-motion:reduce){.home-bot-avatar img,.ai-chat-header img,.ai-thinking-dots span,.orb-ring-outer,.laptop-360,.nav-border-wrap,.home-badge,.home-badge::before,.scroll-pct-fab,.single-review-box,.tech-pct-ring{transition:none;animation:none}}
 </style>
 </head>
 <body>
@@ -636,7 +748,7 @@ body.ai-chat-open{overflow:hidden}
             </div>
         </div>
 
-        <!-- BOTTOM SECTION ON HOME PAGE: FAQ + 1. STARTUP BUSINESS + 2. SMALL BUSINESS + SINGLE REVIEW -->
+        <!-- BOTTOM SECTION ON HOME PAGE -->
         <section class="faq-white-section" id="homeBottomSection" aria-label="SEAOX Bottom Updates">
             <div class="faq-head-row">
                 <div class="faq-title-wrap">
@@ -650,6 +762,198 @@ body.ai-chat-open{overflow:hidden}
             </div>
 
             <div class="faq-list" id="faqAccordionList"></div>
+
+            <!-- DELIVER PRODUCTS 10X + SCROLL PERCENTAGE TOOL CARDS AT BOTTOM -->
+            <div class="mvp-showcase-block" id="mvpScrollShowcase">
+                <div class="mvp-hero-header">
+                    <h2 class="mvp-hero-title">Deliver Products 10X Faster with Smarter Development</h2>
+                    <p class="mvp-hero-sub">Launch Your Minimum Viable Product in 15 Days with AI-Driven Expertise</p>
+                </div>
+
+                <!-- 01 · PRODUCTIVITY -->
+                <div class="tech-category-card">
+                    <div class="tech-watermark-num">01</div>
+                    <div class="tech-cat-kicker">01 &nbsp;·&nbsp; PRODUCTIVITY</div>
+                    <h3 class="tech-cat-heading">AI Productivity Tools</h3>
+
+                    <div class="tech-tool-row">
+                        <div class="tech-tool-left">
+                            <div class="tech-tool-icon" style="color:#0f172a;">✳</div>
+                            <div>
+                                <div class="tech-tool-name">ChatGPT</div>
+                                <div class="tech-tool-meta">OpenAI · General</div>
+                            </div>
+                        </div>
+                        <div class="tech-pct-ring" data-target-pct="89" style="--tool-pct:0;">
+                            <div class="tech-pct-inner">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="tech-tool-row">
+                        <div class="tech-tool-left">
+                            <div class="tech-tool-icon" style="background:#ea580c;color:#fff;border-color:#ea580c;">✳</div>
+                            <div>
+                                <div class="tech-tool-name">Claude</div>
+                                <div class="tech-tool-meta">Anthropic · Reasoning</div>
+                            </div>
+                        </div>
+                        <div class="tech-pct-ring" data-target-pct="84" style="--tool-pct:0;">
+                            <div class="tech-pct-inner">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="tech-tool-row">
+                        <div class="tech-tool-left">
+                            <div class="tech-tool-icon" style="color:#2563eb;">✦</div>
+                            <div>
+                                <div class="tech-tool-name">Gemini</div>
+                                <div class="tech-tool-meta">Google · Multimodal</div>
+                            </div>
+                        </div>
+                        <div class="tech-pct-ring" data-target-pct="88" style="--tool-pct:0;">
+                            <div class="tech-pct-inner">0%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 02 · AUTOMATION -->
+                <div class="tech-category-card">
+                    <div class="tech-watermark-num">02</div>
+                    <div class="tech-cat-kicker">02 &nbsp;·&nbsp; AUTOMATION</div>
+                    <h3 class="tech-cat-heading">AI Automation Tools</h3>
+
+                    <div class="tech-tool-row">
+                        <div class="tech-tool-left">
+                            <div class="tech-tool-icon" style="background:#ff4f00;color:#fff;border-color:#ff4f00;font-size:11px;">zapier</div>
+                            <div>
+                                <div class="tech-tool-name">Zapier AI</div>
+                                <div class="tech-tool-meta">No-code · Actions</div>
+                            </div>
+                        </div>
+                        <div class="tech-pct-ring" data-target-pct="87" style="--tool-pct:0;">
+                            <div class="tech-pct-inner">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="tech-tool-row">
+                        <div class="tech-tool-left">
+                            <div class="tech-tool-icon" style="color:#ea4b71;font-size:13px;">n8n</div>
+                            <div>
+                                <div class="tech-tool-name">n8n</div>
+                                <div class="tech-tool-meta">Open-source · Flows</div>
+                            </div>
+                        </div>
+                        <div class="tech-pct-ring" data-target-pct="79" style="--tool-pct:0;">
+                            <div class="tech-pct-inner">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="tech-tool-row">
+                        <div class="tech-tool-left">
+                            <div class="tech-tool-icon" style="background:#0f172a;color:#4ade80;border-color:#0f172a;font-size:13px;">🦜🔗</div>
+                            <div>
+                                <div class="tech-tool-name">LangChain</div>
+                                <div class="tech-tool-meta">Agents · CrewAI</div>
+                            </div>
+                        </div>
+                        <div class="tech-pct-ring" data-target-pct="81" style="--tool-pct:0;">
+                            <div class="tech-pct-inner">0%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 03 · CODING -->
+                <div class="tech-category-card">
+                    <div class="tech-watermark-num">03</div>
+                    <div class="tech-cat-kicker">03 &nbsp;·&nbsp; CODING</div>
+                    <h3 class="tech-cat-heading">AI-Powered Coding Assistants</h3>
+
+                    <div class="tech-tool-row">
+                        <div class="tech-tool-left">
+                            <div class="tech-tool-icon" style="background:#111827;color:#fff;border-color:#111827;">⬢</div>
+                            <div>
+                                <div class="tech-tool-name">Cursor AI</div>
+                                <div class="tech-tool-meta">IDE · Multi-model</div>
+                            </div>
+                        </div>
+                        <div class="tech-pct-ring" data-target-pct="92" style="--tool-pct:0;">
+                            <div class="tech-pct-inner">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="tech-tool-row">
+                        <div class="tech-tool-left">
+                            <div class="tech-tool-icon" style="color:#0f172a;">🐙</div>
+                            <div>
+                                <div class="tech-tool-name">Copilot</div>
+                                <div class="tech-tool-meta">GitHub · VS Code</div>
+                            </div>
+                        </div>
+                        <div class="tech-pct-ring" data-target-pct="86" style="--tool-pct:0;">
+                            <div class="tech-pct-inner">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="tech-tool-row">
+                        <div class="tech-tool-left">
+                            <div class="tech-tool-icon" style="background:#ea580c;color:#fff;border-color:#ea580c;">✳</div>
+                            <div>
+                                <div class="tech-tool-name">Claude Code</div>
+                                <div class="tech-tool-meta">Anthropic · Terminal</div>
+                            </div>
+                        </div>
+                        <div class="tech-pct-ring" data-target-pct="89" style="--tool-pct:0;">
+                            <div class="tech-pct-inner">0%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 04 · AGENTS -->
+                <div class="tech-category-card">
+                    <div class="tech-watermark-num">04</div>
+                    <div class="tech-cat-kicker">04 &nbsp;·&nbsp; AGENTS</div>
+                    <h3 class="tech-cat-heading">Agents for MVPs</h3>
+
+                    <div class="tech-tool-row">
+                        <div class="tech-tool-left">
+                            <div class="tech-tool-icon" style="background:#0f172a;color:#fff;border-color:#0f1727;">⚡</div>
+                            <div>
+                                <div class="tech-tool-name">Bolt</div>
+                                <div class="tech-tool-meta">StackBlitz · Fullstack</div>
+                            </div>
+                        </div>
+                        <div class="tech-pct-ring" data-target-pct="85" style="--tool-pct:0;">
+                            <div class="tech-pct-inner">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="tech-tool-row">
+                        <div class="tech-tool-left">
+                            <div class="tech-tool-icon" style="background:#090d16;color:#fff;border-color:#090d16;font-size:13px;">▲</div>
+                            <div>
+                                <div class="tech-tool-name">Vercel v0</div>
+                                <div class="tech-tool-meta">UI · Deploy</div>
+                            </div>
+                        </div>
+                        <div class="tech-pct-ring" data-target-pct="83" style="--tool-pct:0;">
+                            <div class="tech-pct-inner">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="tech-tool-row">
+                        <div class="tech-tool-left">
+                            <div class="tech-tool-icon" style="color:#ec4899;">♥</div>
+                            <div>
+                                <div class="tech-tool-name">Lovable AI</div>
+                                <div class="tech-tool-meta">GPT Engineer · SaaS</div>
+                            </div>
+                        </div>
+                        <div class="tech-pct-ring" data-target-pct="84" style="--tool-pct:0;">
+                            <div class="tech-pct-inner">0%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
             <!-- 1. STARTUP BUSINESS & 2. SMALL BUSINESS AT PAGE BOTTOM -->
             <div class="bottom-business-block">
@@ -665,7 +969,7 @@ body.ai-chat-open{overflow:hidden}
                 </div>
             </div>
 
-            <!-- SINGLE REVIEW DISPLAY AT BOTTOM (ONE APPEARS, PREVIOUS IS REMOVED) -->
+            <!-- SINGLE REVIEW DISPLAY AT BOTTOM (ONE APPEARS, PREVIOUS REMOVES) -->
             <div class="bottom-single-review-wrap" id="bottomSingleReviewSection">
                 <div class="single-rev-header">
                     <h3>User Review</h3>
@@ -1040,6 +1344,60 @@ const featurePrompts={
     }
 };
 
+/* ================= SCROLL-TRIGGERED PERCENTAGE RING ANIMATION AT BOTTOM ================= */
+function animateSingleRing(ringEl) {
+    if (!ringEl || ringEl.dataset.pctAnimated === '1') return;
+    ringEl.dataset.pctAnimated = '1';
+    const target = Math.max(0, Math.min(100, Number(ringEl.dataset.targetPct || 0)));
+    const labelEl = ringEl.querySelector('.tech-pct-inner');
+    const duration = 900;
+    const startTime = performance.now();
+
+    function frame(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(eased * target);
+        ringEl.style.setProperty('--tool-pct', (eased * target).toFixed(1));
+        if (labelEl) labelEl.textContent = `${current}%`;
+        if (progress < 1) {
+            requestAnimationFrame(frame);
+        } else {
+            ringEl.style.setProperty('--tool-pct', String(target));
+            if (labelEl) labelEl.textContent = `${target}%`;
+        }
+    }
+    requestAnimationFrame(frame);
+}
+
+let toolRingObserver = null;
+function initToolPercentageScrollAnimation() {
+    const rings = document.querySelectorAll('.tech-pct-ring');
+    if (!rings.length) return;
+    if (!('IntersectionObserver' in window)) {
+        rings.forEach(animateSingleRing);
+        return;
+    }
+    if (toolRingObserver) toolRingObserver.disconnect();
+    toolRingObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                animateSingleRing(entry.target);
+                toolRingObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.25 });
+
+    rings.forEach((ring) => {
+        const rect = ring.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
+            animateSingleRing(ring);
+        } else {
+            toolRingObserver.observe(ring);
+        }
+    });
+}
+
 /* ================= ANIMATED PERCENTAGE SCROLL BUTTON (RIGHT IN -> LEFT OUT AT TOP) ================= */
 const scrollPctFab = document.getElementById('scrollPctFab');
 const scrollPctRing = document.getElementById('scrollPctRing');
@@ -1267,6 +1625,7 @@ function setFaqLang(lang) {
 }
 
 renderFaqList(false);
+initToolPercentageScrollAnimation();
 
 /* GET IN TOUCH (LAPTOP CLICK) LOGIC */
 let selectedSendChannel = 'email';
@@ -1465,6 +1824,7 @@ function switchPage(page){
         navTools.classList.remove('active-tab');
         navHome.classList.add('active-tab');
         observeFaqItems();
+        initToolPercentageScrollAnimation();
     }
     window.scrollTo({top:0,behavior:'smooth'});
     setTimeout(updateScrollPercentageFab, 120);
