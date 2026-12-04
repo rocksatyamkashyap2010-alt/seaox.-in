@@ -137,6 +137,17 @@
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
 
+    .font-preview-box {
+      margin-top: 6px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      font-size: 15px;
+      color: #0f172a;
+      transition: all 0.2s ease;
+    }
+
     .hint-box {
       background: #fdf2f8;
       border: 1px solid #fbcfe8;
@@ -183,6 +194,16 @@
     .btn-emerald:hover { background: #047857; }
     .btn-light { background: #e2e8f0; color: #0f172a; }
     .btn-light:hover { background: #cbd5e1; }
+    .btn-save-size { background: #16a34a; color: #fff; }
+    .btn-save-size:hover { background: #15803d; }
+
+    .size-saved-msg {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #15803d;
+      font-weight: 700;
+      min-height: 16px;
+    }
 
     /* Mode Visibility */
     .maker-controls { display: block; }
@@ -290,12 +311,16 @@
         0 5px 10px rgba(0, 0, 0, 0.28);
     }
 
-    /* Creative Balanced Real-Look Card + Touch Pan/Adjust */
+    /* Creative Balanced Real-Look Card + Touch Pan/Adjust + Saved Custom Size */
     .creative-scene {
       width: 100%;
       max-width: 440px;
       height: 256px;
       border-radius: 16px;
+      transition: width 0.25s ease, height 0.25s ease;
+    }
+    .creative-scene.has-custom-size {
+      max-width: 100%;
     }
     .creative-scene .card-face,
     .creative-scene .card-slab {
@@ -613,6 +638,7 @@
         <div class="field">
           <label for="inp-font">150 Stylish Text Fonts</label>
           <select id="inp-font"></select>
+          <div class="font-preview-box" id="selected-font-preview">SEAOX — Stylish Font Preview</div>
         </div>
 
         <div class="field">
@@ -673,7 +699,7 @@
 
       <div class="creative-controls">
         <div class="hint-box">
-          <strong>Touch Adjust Mode:</strong> Neeche <em>Adjust Photo (Up/Down)</em> chuno aur 360° card par touch karke photo ko upar-neeche set karo, ya <em>Rotate 360°</em> se card ghumao.
+          <strong>Touch Adjust Mode:</strong> Neeche <em>Adjust Photo (Up/Down)</em> chuno aur 360° card par touch karke photo ko upar-neeche set karo, ya <em>Rotate 360°</em> se card ghumao. Size set karne ke baad <em>Save Card Size</em> dabao.
         </div>
 
         <div class="tool-toggle-row">
@@ -701,9 +727,11 @@
           <input type="range" id="inp-img-scale" min="60" max="180" value="100" />
         </div>
 
-        <div class="btn-row" style="margin-top:4px; margin-bottom:10px;">
+        <div class="btn-row" style="margin-top:4px; margin-bottom:6px;">
+          <button type="button" class="btn-save-size" id="btn-save-card-size">Save Card Size</button>
           <button type="button" class="btn-light" id="btn-reset-img">Reset Photo Position</button>
         </div>
+        <div class="size-saved-msg" id="size-saved-msg"></div>
       </div>
 
       <div class="btn-row">
@@ -848,7 +876,7 @@
       </div>
 
       <!-- Mode 3: Creativity — 360° Card with Touch Image Pan & Size -->
-      <div class="stage-creative">
+      <div class="stage-creative" id="stage-creative">
         <div class="scene creative-scene" id="scene-creative">
           <div class="card-3d" id="card-3d-creative">
             <div class="card-slab" style="transform: translateZ(4px);"></div>
@@ -1047,6 +1075,8 @@
       creativeFrontUrl: "", creativeBackUrl: "",
       imgOffsetY: 0,
       imgScale: 100,
+      savedCardWidth: null,
+      savedCardHeight: null,
       creativeTouchMode: "adjust" // "adjust" | "rotate"
     };
 
@@ -1086,6 +1116,7 @@
 
     const themeSel = document.getElementById("inp-theme");
     const fontSel = document.getElementById("inp-font");
+    const fontPreviewEl = document.getElementById("selected-font-preview");
     const gridEl = document.getElementById("design-grid");
 
     DESIGNS.forEach(([cls, label], idx) => {
@@ -1204,6 +1235,65 @@
     const imgScaleRange = document.getElementById("inp-img-scale");
     const valImgY = document.getElementById("val-img-y");
     const valImgScale = document.getElementById("val-img-scale");
+    const sizeSavedMsg = document.getElementById("size-saved-msg");
+    const sceneCreativeEl = document.getElementById("scene-creative");
+    const stageCreativeEl = document.getElementById("stage-creative");
+
+    function applySavedCreativeCardSize() {
+      if (!sceneCreativeEl) return;
+      if (state.savedCardWidth && state.savedCardHeight) {
+        const maxStageW = Math.max(180, (stageCreativeEl ? stageCreativeEl.clientWidth : 460) - 32);
+        const clampedW = Math.min(state.savedCardWidth, maxStageW, 440);
+        const ratio = state.savedCardWidth / state.savedCardHeight;
+        let clampedH = Math.round(clampedW / ratio);
+        if (clampedH > 340) {
+          clampedH = 340;
+        }
+        sceneCreativeEl.classList.add("has-custom-size");
+        sceneCreativeEl.style.width = `${Math.round(clampedW)}px`;
+        sceneCreativeEl.style.height = `${Math.round(clampedH)}px`;
+      } else {
+        sceneCreativeEl.classList.remove("has-custom-size");
+        sceneCreativeEl.style.width = "";
+        sceneCreativeEl.style.height = "";
+      }
+    }
+
+    function saveCardSizeFromPhoto() {
+      const fImg = document.getElementById("img-creative-front");
+      const bImg = document.getElementById("img-creative-back");
+      const activeImg = (fImg && fImg.classList.contains("has-photo") && fImg.naturalWidth)
+        ? fImg
+        : ((bImg && bImg.classList.contains("has-photo") && bImg.naturalWidth) ? bImg : null);
+
+      const scaleFactor = (state.imgScale || 100) / 100;
+      const maxStageW = Math.max(180, (stageCreativeEl ? stageCreativeEl.clientWidth : 460) - 32);
+      const maxCardW = Math.min(maxStageW, 440);
+
+      let ratio = 440 / 256;
+      if (activeImg && activeImg.naturalWidth && activeImg.naturalHeight) {
+        ratio = activeImg.naturalWidth / activeImg.naturalHeight;
+      }
+
+      let targetW = Math.round(280 * scaleFactor);
+      targetW = Math.max(180, Math.min(targetW, maxCardW));
+      let targetH = Math.round(targetW / ratio);
+
+      if (targetH > 340) {
+        targetH = 340;
+        targetW = Math.min(maxCardW, Math.round(targetH * ratio));
+      }
+
+      state.savedCardWidth = targetW;
+      state.savedCardHeight = targetH;
+      applySavedCreativeCardSize();
+
+      if (sizeSavedMsg) {
+        sizeSavedMsg.textContent = `Card Size Saved: ${targetW}px × ${targetH}px`;
+      }
+    }
+
+    document.getElementById("btn-save-card-size").addEventListener("click", saveCardSizeFromPhoto);
 
     function applyCreativePhotoTransform() {
       const scFactor = (state.imgScale || 100) / 100;
@@ -1211,8 +1301,16 @@
       const tr = `translateY(${yPos}px) scale(${scFactor})`;
       const fImg = document.getElementById("img-creative-front");
       const bImg = document.getElementById("img-creative-back");
-      if (fImg) fImg.style.transform = tr;
-      if (bImg) bImg.style.transform = tr;
+      if (fImg) {
+        fImg.style.transform = tr;
+        fImg.style.maxWidth = "100%";
+        fImg.style.maxHeight = "100%";
+      }
+      if (bImg) {
+        bImg.style.transform = tr;
+        bImg.style.maxWidth = "100%";
+        bImg.style.maxHeight = "100%";
+      }
       if (valImgY) valImgY.textContent = String(yPos);
       if (valImgScale) valImgScale.textContent = String(state.imgScale);
       if (imgYRange) imgYRange.value = String(yPos);
@@ -1231,6 +1329,10 @@
     document.getElementById("btn-reset-img").addEventListener("click", () => {
       state.imgOffsetY = 0;
       state.imgScale = 100;
+      state.savedCardWidth = null;
+      state.savedCardHeight = null;
+      if (sizeSavedMsg) sizeSavedMsg.textContent = "";
+      applySavedCreativeCardSize();
       applyCreativePhotoTransform();
     });
 
@@ -1254,6 +1356,7 @@
         bImg.classList.remove("has-photo");
       }
 
+      applySavedCreativeCardSize();
       applyCreativePhotoTransform();
     }
 
@@ -1263,6 +1366,15 @@
       fontSel.style.fontFamily = f.family;
       fontSel.style.fontStyle = f.style;
       fontSel.style.fontWeight = f.weight;
+      if (fontPreviewEl) {
+        const sampleText = state.company || state.name || "SEAOX";
+        fontPreviewEl.textContent = `${f.name} — ${sampleText}`;
+        fontPreviewEl.style.fontFamily = f.family;
+        fontPreviewEl.style.fontStyle = f.style;
+        fontPreviewEl.style.fontWeight = f.weight;
+        fontPreviewEl.style.letterSpacing = f.spacing;
+        fontPreviewEl.style.textTransform = f.transform;
+      }
       document.querySelectorAll(".styled-face, .normal-front-only").forEach((el) => {
         el.style.fontFamily = f.family;
         el.style.fontStyle = f.style;
@@ -1352,6 +1464,9 @@
       state.creativeBackUrl = "";
       state.imgOffsetY = 0;
       state.imgScale = 100;
+      state.savedCardWidth = null;
+      state.savedCardHeight = null;
+      if (sizeSavedMsg) sizeSavedMsg.textContent = "";
       syncInputs();
     });
 
@@ -1493,7 +1608,8 @@
     }
 
     document.getElementById("btn-dl-photo").addEventListener("click", async () => {
-      const cw = 640, ch = 360;
+      const cw = state.savedCardWidth ? Math.round(state.savedCardWidth * 1.6) : 640;
+      const ch = state.savedCardHeight ? Math.round(state.savedCardHeight * 1.6) : 360;
       const canvas = document.createElement("canvas");
       canvas.width = cw;
       canvas.height = ch;
@@ -1675,7 +1791,12 @@ button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255
 const D=${payload};
 const f1=document.getElementById("f1"),f2=document.getElementById("f2");
 const pf=document.getElementById("pf"),pb=document.getElementById("pb");
+const scBox=document.getElementById("sc");
 if(D.mode==="creative"){
+  if(D.savedCardWidth&&D.savedCardHeight){
+    scBox.style.width=Math.min(D.savedCardWidth,440)+"px";
+    scBox.style.height=Math.min(D.savedCardHeight,340)+"px";
+  }
   f1.className="face front photo";
   f2.className="face back photo";
   document.querySelectorAll("#f1 .inner,#f2 .inner").forEach(e=>e.style.display="none");
@@ -1737,7 +1858,8 @@ sc.addEventListener("pointercancel",()=>{drag=false;lockAxis=null;});
         mode: state.mode === "creative" ? "creative" : "360",
         theme: state.theme, fontId: state.fontId, name: state.name, role: state.role, company: state.company,
         subtitle: state.subtitle, tagline: state.tagline, phone: state.phone,
-        email: state.email, website: state.website, location: state.location
+        email: state.email, website: state.website, location: state.location,
+        savedCardWidth: state.savedCardWidth, savedCardHeight: state.savedCardHeight
       };
       const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(shareObj))));
       const shareUrl = `${location.origin}${location.pathname}#card=${encoded}`;
