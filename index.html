@@ -9,7 +9,7 @@
 <style>
 @property --angle { syntax:"<angle>"; initial-value:0deg; inherits:false; }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 92px;display:flex;flex-direction:column;align-items:center;min-height:100vh;overflow-x:hidden}
+body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 96px;display:flex;flex-direction:column;align-items:center;min-height:100vh;overflow-x:hidden}
 .app-container{width:100%;max-width:500px}
 
 /* SHARED TOP HEADER + GLOSSY SOCIAL ORB ICONS */
@@ -139,95 +139,22 @@ body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 92px;disp
 .why-copy h2 span{color:#1877F2}
 .why-copy p{font-size:12.5px;line-height:1.5;color:#334155;font-weight:500}
 
-/* TRUE 3D Rotating SEAOX Laptop (Clickable to open Get in Touch screen) */
+/* TRUE 3D Rotating SEAOX Laptop */
 .laptop-stage{width:154px;height:136px;flex-shrink:0;display:flex;align-items:center;justify-content:center;perspective:950px;position:relative;cursor:pointer;border-radius:18px;transition:transform .18s ease,background .18s ease}
 .laptop-stage:hover{background:rgba(24,119,242,.06)}
 .laptop-stage:active{transform:scale(.95)}
-.laptop-360{
-  width:118px;
-  height:92px;
-  position:relative;
-  transform-style:preserve-3d;
-  animation:laptopSpin3D 8.5s linear infinite;
-}
-@keyframes laptopSpin3D{
-  0%{transform:rotateX(12deg) rotateY(0deg)}
-  100%{transform:rotateX(12deg) rotateY(360deg)}
-}
-.laptop-lid-3d{
-  position:absolute;
-  top:2px;
-  left:4px;
-  width:110px;
-  height:70px;
-  transform-origin:bottom center;
-  transform:rotateX(-10deg) translateZ(6px);
-  transform-style:preserve-3d;
-}
-.laptop-screen{
-  position:absolute;
-  inset:0;
-  background:linear-gradient(145deg,#ffffff,#e6f3ff);
-  border:3px solid #1e293b;
-  border-radius:8px 8px 3px 3px;
-  box-shadow:0 8px 18px rgba(11,59,92,.28);
-  backface-visibility:hidden;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:4px;
-  overflow:hidden;
-}
+.laptop-360{width:118px;height:92px;position:relative;transform-style:preserve-3d;animation:laptopSpin3D 8.5s linear infinite}
+@keyframes laptopSpin3D{0%{transform:rotateX(12deg) rotateY(0deg)}100%{transform:rotateX(12deg) rotateY(360deg)}}
+.laptop-lid-3d{position:absolute;top:2px;left:4px;width:110px;height:70px;transform-origin:bottom center;transform:rotateX(-10deg) translateZ(6px);transform-style:preserve-3d}
+.laptop-screen{position:absolute;inset:0;background:linear-gradient(145deg,#ffffff,#e6f3ff);border:3px solid #1e293b;border-radius:8px 8px 3px 3px;box-shadow:0 8px 18px rgba(11,59,92,.28);backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;overflow:hidden}
 .laptop-screen::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at top right,rgba(56,189,248,.28),transparent 65%)}
 .laptop-screen-logo{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid #38bdf8;box-shadow:0 0 10px rgba(56,189,248,.6);position:relative;z-index:1}
 .laptop-screen-text{height:14px;width:auto;object-fit:contain;position:relative;z-index:1}
-.laptop-lid-back{
-  position:absolute;
-  inset:0;
-  background:linear-gradient(145deg,#334155,#0f172a);
-  border:2px solid #475569;
-  border-radius:8px 8px 3px 3px;
-  transform:rotateY(180deg);
-  backface-visibility:hidden;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:3px;
-}
+.laptop-lid-back{position:absolute;inset:0;background:linear-gradient(145deg,#334155,#0f172a);border:2px solid #475569;border-radius:8px 8px 3px 3px;transform:rotateY(180deg);backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 .laptop-lid-back span{font-size:10px;font-weight:900;letter-spacing:1.4px;color:#7dd3fc}
-.laptop-base{
-  position:absolute;
-  bottom:4px;
-  left:-4px;
-  width:126px;
-  height:14px;
-  background:linear-gradient(180deg,#cbd5e1 0%,#64748b 65%,#1e293b 100%);
-  border:1px solid rgba(255,255,255,.5);
-  border-radius:3px 3px 9px 9px;
-  transform:translateZ(10px) rotateX(68deg);
-  transform-origin:top center;
-  box-shadow:0 10px 16px rgba(15,23,42,.35);
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  padding:2px 8px;
-}
-.laptop-keys{
-  width:88%;
-  height:5px;
-  border-radius:2px;
-  background:repeating-linear-gradient(90deg,#0f172a 0px,#0f172a 4px,#475569 4px,#475569 5px);
-  margin-bottom:1.5px;
-}
-.laptop-trackpad{
-  width:28%;
-  height:3.5px;
-  border-radius:2px;
-  background:rgba(15,23,42,.35);
-}
+.laptop-base{position:absolute;bottom:4px;left:-4px;width:126px;height:14px;background:linear-gradient(180deg,#cbd5e1 0%,#64748b 65%,#1e293b 100%);border:1px solid rgba(255,255,255,.5);border-radius:3px 3px 9px 9px;transform:translateZ(10px) rotateX(68deg);transform-origin:top center;box-shadow:0 10px 16px rgba(15,23,42,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 8px}
+.laptop-keys{width:88%;height:5px;border-radius:2px;background:repeating-linear-gradient(90deg,#0f172a 0px,#0f172a 4px,#475569 4px,#475569 5px);margin-bottom:1.5px}
+.laptop-trackpad{width:28%;height:3.5px;border-radius:2px;background:rgba(15,23,42,.35)}
 .float-chip{position:absolute;width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.92);border:1px solid #bae6fd;color:#1877F2;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(24,119,242,.15)}
 .chip-cloud{top:4px;left:6px}
 .chip-code{top:44px;left:0}
@@ -245,7 +172,7 @@ body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 92px;disp
 .home-bot-label span{display:block;font-size:11px;color:#64748b;font-weight:600}
 .home-bot-go{width:28px;height:28px;border-radius:50%;background:#1877F2;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
 
-/* ================= WHITE FAQ SECTION AT BOTTOM OF HOME PAGE ================= */
+/* ================= BOTTOM SECTION ON HOME PAGE (FAQ + 1. STARTUP + 2. SMALL BUSINESS + SINGLE REVIEW) ================= */
 .faq-white-section{margin-top:18px;background:#ffffff;border-radius:26px;padding:22px 16px 20px;box-shadow:0 12px 30px rgba(11,59,92,.08);border:1px solid #e2e8f0}
 .faq-head-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
 .faq-title-wrap h2{font-size:18px;font-weight:900;color:#081b33;line-height:1.25}
@@ -278,8 +205,114 @@ body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 92px;disp
 .faq-a-body{padding:0 14px 14px 46px;font-size:13px;line-height:1.58;color:#334155;font-weight:500;opacity:0;transform:translateY(-4px);transition:opacity .25s ease .05s,transform .25s ease .05s}
 .faq-item.open .faq-a-body{opacity:1;transform:translateY(0)}
 
+/* 1. STARTUP BUSINESS & 2. SMALL BUSINESS AT BOTTOM OF HOME PAGE */
+.bottom-business-block{margin-top:16px;padding-top:14px;border-top:1.5px dashed #cbd5e1;display:flex;flex-direction:column;gap:11px}
+.bottom-biz-card{background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:16px;padding:14px 15px}
+.bottom-biz-num{font-size:16px;font-weight:900;color:#1877F2;line-height:1.1;margin-bottom:4px}
+.bottom-biz-title{font-size:17px;font-weight:900;color:#081b33;line-height:1.25;margin-bottom:6px}
+.bottom-biz-desc{font-size:13px;line-height:1.56;color:#334155;font-weight:500}
+
+/* SINGLE-REVIEW ROTATOR AT BOTTOM (ONE REVIEW AT A TIME, REPLACES PREVIOUS) */
+.bottom-single-review-wrap{margin-top:16px;padding-top:14px;border-top:1.5px dashed #cbd5e1;display:flex;flex-direction:column;gap:10px}
+.single-rev-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.single-rev-header h3{font-size:16px;font-weight:900;color:#081b33}
+.single-rev-controls{display:inline-flex;align-items:center;gap:6px}
+.single-rev-btn{border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;font-family:Inter,sans-serif;font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:999px;cursor:pointer;transition:background .16s ease,transform .14s ease}
+.single-rev-btn:active{transform:scale(.95);background:#eff6ff}
+.single-review-box{
+  background:#f8fafc;
+  border:1.5px solid #dbeafe;
+  border-radius:16px;
+  padding:14px 15px;
+  cursor:pointer;
+  opacity:1;
+  transform:translateX(0);
+  transition:opacity .22s ease,transform .26s cubic-bezier(.22,1,.36,1);
+}
+.single-review-box.swapping{
+  opacity:0;
+  transform:translateX(24px);
+}
+.single-rev-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+.single-rev-user{display:flex;align-items:center;gap:9px;min-width:0}
+.single-rev-avatar{width:32px;height:32px;border-radius:50%;background:#1877F2;color:#ffffff;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.single-rev-name{font-size:13.5px;font-weight:800;color:#0f172a}
+.single-rev-stars{color:#f59e0b;font-size:13px;letter-spacing:1px;flex-shrink:0}
+.single-rev-quote{font-size:13px;line-height:1.55;color:#334155;font-weight:500}
+.single-rev-foot{margin-top:8px;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#64748b;font-weight:700}
+
 .faq-contact-foot{margin-top:14px;padding:11px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12.5px;font-weight:700;color:#0f172a}
 .faq-contact-foot a{color:#1877F2;text-decoration:none;font-weight:800}
+
+/* ================= ANIMATED PERCENTAGE SCROLL BUTTON (RIGHT IN -> LEFT OUT AT TOP) ================= */
+.scroll-pct-fab{
+  position:fixed;
+  right:16px;
+  bottom:82px;
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  border:0;
+  background:transparent;
+  padding:0;
+  cursor:pointer;
+  z-index:2400;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  pointer-events:none;
+  transform:translateX(110px) scale(.85);
+  transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .28s ease;
+  box-shadow:0 8px 22px rgba(24,119,242,.28);
+}
+.scroll-pct-fab.from-top-left{
+  transform:translateX(-110px) scale(.85);
+  opacity:0;
+  pointer-events:none;
+}
+.scroll-pct-fab.visible{
+  opacity:1;
+  pointer-events:auto;
+  transform:translateX(0) scale(1);
+}
+.scroll-pct-fab:active{
+  transform:translateX(0) scale(.92);
+}
+.scroll-pct-ring{
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  background:conic-gradient(#1877F2 calc(var(--pct, 0) * 1%), #dbeafe 0);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:4px;
+}
+.scroll-pct-core{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  background:#ffffff;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  line-height:1;
+  box-shadow:inset 0 1px 3px rgba(15,23,42,.08);
+}
+.scroll-pct-arrow{
+  font-size:11px;
+  font-weight:900;
+  color:#1877F2;
+  margin-bottom:1px;
+}
+.scroll-pct-num{
+  font-size:11.5px;
+  font-weight:900;
+  color:#081b33;
+  letter-spacing:-.3px;
+}
 
 /* ================= TOOLS TAB ================= */
 .slider-container{width:100%;overflow:hidden;border-radius:20px;position:relative;margin-bottom:20px;box-shadow:0 8px 20px #0000001a;background:#FFD700}
@@ -332,6 +365,7 @@ body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 92px;disp
 .nav-tab-btn:active{transform:scale(.96)}
 .nav-tab-btn.active-tab{background:linear-gradient(135deg,#38bdf8,#1877F2);color:#ffffff;box-shadow:0 3px 10px rgba(24,119,242,.28)}
 body.ai-chat-open .bottom-nav-bar,body.reviews-screen-open .bottom-nav-bar,body.git-screen-open .bottom-nav-bar{display:none}
+body.ai-chat-open .scroll-pct-fab,body.reviews-screen-open .scroll-pct-fab,body.git-screen-open .scroll-pct-fab{opacity:0!important;pointer-events:none!important}
 
 /* ================= GET IN TOUCH (LAPTOP CLICK) SCREEN ================= */
 .git-screen-overlay{display:none;position:fixed;inset:0;width:100%;height:100%;background:linear-gradient(180deg,#061633 0%,#0b2859 55%,#0f3775 100%);z-index:2900;flex-direction:column;opacity:0;transform:scale(.97);transition:opacity .24s ease,transform .24s ease}
@@ -484,7 +518,7 @@ body.ai-chat-open .bottom-nav-bar,body.reviews-screen-open .bottom-nav-bar,body.
 .ai-support{flex-shrink:0;text-align:center;padding:8px;background:#fff;color:#777;font-size:12px;padding-bottom:max(8px,env(safe-area-inset-bottom));z-index:2}
 .ai-support a{color:#0ea5e9;font-weight:700;text-decoration:none}
 body.ai-chat-open{overflow:hidden}
-@media(prefers-reduced-motion:reduce){.home-bot-avatar img,.ai-chat-header img,.ai-thinking-dots span,.orb-ring-outer,.laptop-360,.nav-border-wrap,.home-badge,.home-badge::before{animation:none}.modal-overlay,.modal-content,.about-modal-content,.feature-prompt-box,.reviews-white-screen,.real-review-item,.git-screen-overlay,.faq-item,.faq-chevron,.faq-a-wrap,.faq-a-body,.faq-list{transition:none;animation:none}}
+@media(prefers-reduced-motion:reduce){.home-bot-avatar img,.ai-chat-header img,.ai-thinking-dots span,.orb-ring-outer,.laptop-360,.nav-border-wrap,.home-badge,.home-badge::before,.scroll-pct-fab,.single-review-box{transition:none;animation:none}}
 </style>
 </head>
 <body>
@@ -526,7 +560,7 @@ body.ai-chat-open{overflow:hidden}
                     </div>
                 </div>
 
-                <button type="button" class="trust-strip" onclick="openReviewsScreen()" aria-label="Read user reviews">
+                <button type="button" class="trust-strip" onclick="handleReviewClickToBottom()" aria-label="Scroll to bottom and view review">
                     <div class="avatar-group">
                         <div class="avatar-dot">SK</div>
                         <div class="avatar-dot">AP</div>
@@ -602,8 +636,8 @@ body.ai-chat-open{overflow:hidden}
             </div>
         </div>
 
-        <!-- WHITE BACKGROUND FAQ SECTION (NO LANGUAGE SELECTED INITIALLY) -->
-        <section class="faq-white-section" aria-label="SEAOX Frequently Asked Questions">
+        <!-- BOTTOM SECTION ON HOME PAGE: FAQ + 1. STARTUP BUSINESS + 2. SMALL BUSINESS + SINGLE REVIEW -->
+        <section class="faq-white-section" id="homeBottomSection" aria-label="SEAOX Bottom Updates">
             <div class="faq-head-row">
                 <div class="faq-title-wrap">
                     <h2 id="faqSectionHeading">SEAOX – Frequently Asked Questions (FAQ)</h2>
@@ -616,6 +650,45 @@ body.ai-chat-open{overflow:hidden}
             </div>
 
             <div class="faq-list" id="faqAccordionList"></div>
+
+            <!-- 1. STARTUP BUSINESS & 2. SMALL BUSINESS AT PAGE BOTTOM -->
+            <div class="bottom-business-block">
+                <div class="bottom-biz-card">
+                    <div class="bottom-biz-num">1.</div>
+                    <div class="bottom-biz-title">Startup Business</div>
+                    <p class="bottom-biz-desc">Have a focused budget and lean resources? We help early-stage startups launch faster with practical digital tools, clean web/app solutions, and dependable guidance to turn ideas into real products.</p>
+                </div>
+                <div class="bottom-biz-card">
+                    <div class="bottom-biz-num">2.</div>
+                    <div class="bottom-biz-title">Small Business</div>
+                    <p class="bottom-biz-desc">Small businesses need speed, trust, and everyday convenience without heavy overhead. At SEAOX, we support local shops, traders, and service providers with ready-to-use digital utilities, invoices, QR tools, and custom solutions that save time and strengthen their brand presence.</p>
+                </div>
+            </div>
+
+            <!-- SINGLE REVIEW DISPLAY AT BOTTOM (ONE APPEARS, PREVIOUS IS REMOVED) -->
+            <div class="bottom-single-review-wrap" id="bottomSingleReviewSection">
+                <div class="single-rev-header">
+                    <h3>User Review</h3>
+                    <div class="single-rev-controls">
+                        <button type="button" class="single-rev-btn" onclick="stepSingleReview(-1)">‹ Prev</button>
+                        <button type="button" class="single-rev-btn" onclick="stepSingleReview(1)">Next ›</button>
+                    </div>
+                </div>
+                <div class="single-review-box" id="singleReviewBox" onclick="stepSingleReview(1)" role="button" tabindex="0" aria-label="Tap to view next review">
+                    <div class="single-rev-top">
+                        <div class="single-rev-user">
+                            <div class="single-rev-avatar" id="singleRevAvatar">SK</div>
+                            <span class="single-rev-name" id="singleRevName">Satyam Kashyap</span>
+                        </div>
+                        <span class="single-rev-stars" id="singleRevStars">★★★★★</span>
+                    </div>
+                    <p class="single-rev-quote" id="singleRevQuote">"SEAOX represents a fresh approach to digital technology. I really appreciate its vision of making useful digital tools accessible to everyone."</p>
+                    <div class="single-rev-foot">
+                        <span id="singleRevCounter">Review 1 of 3</span>
+                        <span>Tap for next review →</span>
+                    </div>
+                </div>
+            </div>
 
             <div class="faq-contact-foot">
                 <span>📩 Contact:</span>
@@ -691,6 +764,16 @@ body.ai-chat-open{overflow:hidden}
         </div>
     </div>
 </div>
+
+<!-- ANIMATED PERCENTAGE SCROLL BUTTON (RIGHT IN -> LEFT OUT AT TOP) -->
+<button type="button" id="scrollPctFab" class="scroll-pct-fab" onclick="scrollToTopSmooth()" aria-label="Scroll percentage and back to top">
+    <div class="scroll-pct-ring" id="scrollPctRing" style="--pct:0;">
+        <div class="scroll-pct-core">
+            <span class="scroll-pct-arrow">↑</span>
+            <span class="scroll-pct-num" id="scrollPctNum">0%</span>
+        </div>
+    </div>
+</button>
 
 <!-- GET IN TOUCH SCREEN (OPENS ON LAPTOP CLICK) -->
 <section id="getInTouchScreen" class="git-screen-overlay" aria-label="Get in Touch">
@@ -809,90 +892,6 @@ body.ai-chat-open{overflow:hidden}
                     <span class="real-review-stars">★★★★★</span>
                 </div>
                 <p class="real-review-quote">"I like the idea behind SEAOX. Having multiple useful digital tools in one place makes everyday tasks easier."</p>
-            </article>
-
-            <article class="real-review-item">
-                <div class="real-review-head">
-                    <div class="real-review-user">
-                        <div class="real-review-avatar">VS</div>
-                        <div class="real-review-name-row">
-                            <span class="real-review-name">4. Virendra Singh</span>
-                            <span class="real-review-badge">Verified</span>
-                        </div>
-                    </div>
-                    <span class="real-review-stars">★★★★☆</span>
-                </div>
-                <p class="real-review-quote">"SEAOX is working towards making technology more accessible. Its simple approach and digital vision are impressive."</p>
-            </article>
-
-            <article class="real-review-item">
-                <div class="real-review-head">
-                    <div class="real-review-user">
-                        <div class="real-review-avatar">AK</div>
-                        <div class="real-review-name-row">
-                            <span class="real-review-name">5. Ashok Kumar</span>
-                            <span class="real-review-badge">Verified</span>
-                        </div>
-                    </div>
-                    <span class="real-review-stars">★★★☆☆</span>
-                </div>
-                <p class="real-review-quote">"An interesting technology platform with a focus on affordability and convenience. Looking forward to seeing more innovations from SEAOX."</p>
-            </article>
-
-            <article class="real-review-item">
-                <div class="real-review-head">
-                    <div class="real-review-user">
-                        <div class="real-review-avatar">RT</div>
-                        <div class="real-review-name-row">
-                            <span class="real-review-name">6. Rajan Tiwari</span>
-                            <span class="real-review-badge">Verified</span>
-                        </div>
-                    </div>
-                    <span class="real-review-stars">★★★★★</span>
-                </div>
-                <p class="real-review-quote">"What I like about SEAOX is its focus on practical digital solutions. A promising initiative for people and businesses."</p>
-            </article>
-
-            <article class="real-review-item">
-                <div class="real-review-head">
-                    <div class="real-review-user">
-                        <div class="real-review-avatar">SA</div>
-                        <div class="real-review-name-row">
-                            <span class="real-review-name">7. Subhash Agrahri</span>
-                            <span class="real-review-badge">Verified</span>
-                        </div>
-                    </div>
-                    <span class="real-review-stars">★★★★☆</span>
-                </div>
-                <p class="real-review-quote">"SEAOX brings together useful digital services with a simple approach. Its vision of helping everyone through technology is inspiring."</p>
-            </article>
-
-            <article class="real-review-item">
-                <div class="real-review-head">
-                    <div class="real-review-user">
-                        <div class="real-review-avatar">RS</div>
-                        <div class="real-review-name-row">
-                            <span class="real-review-name">8. Rajnish Singh</span>
-                            <span class="real-review-badge">Verified</span>
-                        </div>
-                    </div>
-                    <span class="real-review-stars">★★★☆☆</span>
-                </div>
-                <p class="real-review-quote">"A modern digital platform with an interesting vision. SEAOX has the potential to make everyday digital work easier."</p>
-            </article>
-
-            <article class="real-review-item">
-                <div class="real-review-head">
-                    <div class="real-review-user">
-                        <div class="real-review-avatar">SC</div>
-                        <div class="real-review-name-row">
-                            <span class="real-review-name">9. Shivraj Chaoudhry</span>
-                            <span class="real-review-badge">Verified</span>
-                        </div>
-                    </div>
-                    <span class="real-review-stars">★★★★☆</span>
-                </div>
-                <p class="real-review-quote">"I appreciate SEAOX's commitment to building accessible digital solutions. Looking forward to its future growth and innovations."</p>
             </article>
         </div>
     </div>
@@ -1040,6 +1039,111 @@ const featurePrompts={
         text:'Technology should be accessible to everyone. SEAOX creates simple, user-friendly digital solutions for students, professionals, creators, businesses, and everyday users.'
     }
 };
+
+/* ================= ANIMATED PERCENTAGE SCROLL BUTTON (RIGHT IN -> LEFT OUT AT TOP) ================= */
+const scrollPctFab = document.getElementById('scrollPctFab');
+const scrollPctRing = document.getElementById('scrollPctRing');
+const scrollPctNum = document.getElementById('scrollPctNum');
+let animatedPctValue = 0;
+let targetPctValue = 0;
+let pctRafId = null;
+
+function stepAnimatedPercentage() {
+    animatedPctValue += (targetPctValue - animatedPctValue) * 0.22;
+    if (Math.abs(targetPctValue - animatedPctValue) < 0.4) {
+        animatedPctValue = targetPctValue;
+    }
+    const rounded = Math.round(animatedPctValue);
+    scrollPctRing.style.setProperty('--pct', animatedPctValue.toFixed(1));
+    scrollPctNum.textContent = `${rounded}%`;
+
+    if (Math.abs(targetPctValue - animatedPctValue) >= 0.4) {
+        pctRafId = requestAnimationFrame(stepAnimatedPercentage);
+    } else {
+        pctRafId = null;
+    }
+}
+
+function updateScrollPercentageFab() {
+    const scrollTop = window.scrollY || window.pageYOffset || 0;
+    const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    targetPctValue = Math.max(0, Math.min(100, (scrollTop / docHeight) * 100));
+
+    if (!pctRafId) {
+        pctRafId = requestAnimationFrame(stepAnimatedPercentage);
+    }
+
+    if (scrollTop <= 24) {
+        scrollPctFab.classList.remove('visible');
+        scrollPctFab.classList.add('from-top-left');
+    } else if (scrollTop + window.innerHeight >= document.documentElement.scrollHeight - 40 || scrollTop > 90) {
+        scrollPctFab.classList.remove('from-top-left');
+        scrollPctFab.classList.add('visible');
+    }
+}
+
+function scrollToTopSmooth() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+window.addEventListener('scroll', updateScrollPercentageFab, { passive: true });
+window.addEventListener('resize', updateScrollPercentageFab);
+
+/* ================= SINGLE REVIEW AT BOTTOM (ONE APPEARS, PREVIOUS REMOVES) ================= */
+const singleReviewItems = [
+    {
+        avatar: 'SK',
+        name: 'Satyam Kashyap',
+        stars: '★★★★★',
+        quote: '"SEAOX represents a fresh approach to digital technology. I really appreciate its vision of making useful digital tools accessible to everyone."'
+    },
+    {
+        avatar: 'AP',
+        name: 'Ankesh Pushpendra',
+        stars: '★★★★☆',
+        quote: '"SEAOX offers a clean and simple digital experience. Its focus on innovation and user convenience makes it an interesting platform."'
+    },
+    {
+        avatar: 'RK',
+        name: 'Risabh Kuswaha',
+        stars: '★★★★★',
+        quote: '"I like the idea behind SEAOX. Having multiple useful digital tools in one place makes everyday tasks easier."'
+    }
+];
+
+let activeSingleRevIdx = 0;
+let singleRevSwapTimer = null;
+
+function applySingleReviewContent(idx) {
+    const item = singleReviewItems[idx];
+    if (!item) return;
+    document.getElementById('singleRevAvatar').textContent = item.avatar;
+    document.getElementById('singleRevName').textContent = item.name;
+    document.getElementById('singleRevStars').textContent = item.stars;
+    document.getElementById('singleRevQuote').textContent = item.quote;
+    document.getElementById('singleRevCounter').textContent = `Review ${idx + 1} of ${singleReviewItems.length}`;
+}
+
+function stepSingleReview(delta) {
+    const box = document.getElementById('singleReviewBox');
+    activeSingleRevIdx = (activeSingleRevIdx + delta + singleReviewItems.length) % singleReviewItems.length;
+    if (!box) {
+        applySingleReviewContent(activeSingleRevIdx);
+        return;
+    }
+    clearTimeout(singleRevSwapTimer);
+    box.classList.add('swapping');
+    singleRevSwapTimer = setTimeout(() => {
+        applySingleReviewContent(activeSingleRevIdx);
+        box.classList.remove('swapping');
+    }, 180);
+}
+
+function handleReviewClickToBottom() {
+    applySingleReviewContent(activeSingleRevIdx);
+    const bottomTarget = document.documentElement.scrollHeight;
+    window.scrollTo({ top: bottomTarget, behavior: 'smooth' });
+}
 
 /* ================= HOME PAGE BILINGUAL FAQ (NO DEFAULT SELECTION) ================= */
 const faqDataByLang = {
@@ -1363,6 +1467,7 @@ function switchPage(page){
         observeFaqItems();
     }
     window.scrollTo({top:0,behavior:'smooth'});
+    setTimeout(updateScrollPercentageFab, 120);
 }
 
 const track=document.getElementById('sliderTrack');
