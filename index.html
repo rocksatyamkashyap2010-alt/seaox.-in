@@ -178,15 +178,7 @@ body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 96px;disp
 .faq-title-wrap h2{font-size:18px;font-weight:900;color:#081b33;line-height:1.25}
 .faq-title-wrap p{font-size:12px;color:#64748b;font-weight:500;margin-top:3px}
 
-.faq-lang-switch{display:inline-flex;align-items:center;gap:4px;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:999px;padding:3px;flex-shrink:0}
-.faq-lang-btn{border:0;background:transparent;color:#475569;font-family:Inter,sans-serif;font-size:11.5px;font-weight:800;padding:6px 12px;border-radius:999px;cursor:pointer;transition:background .22s ease,color .22s ease,box-shadow .22s ease,transform .15s ease}
-.faq-lang-btn:active{transform:scale(.96)}
-.faq-lang-btn.active{background:#1877F2;color:#ffffff;box-shadow:0 3px 8px rgba(24,119,242,.3)}
-
 .faq-list{display:flex;flex-direction:column;gap:10px}
-.faq-list.faq-reveal{animation:faqListEnter .38s cubic-bezier(.22,1,.36,1)}
-@keyframes faqListEnter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-
 .faq-item{background:#ffffff;border:1.5px solid #e2e8f0;border-radius:16px;overflow:hidden;opacity:0;transform:translateY(18px);transition:opacity .42s cubic-bezier(.22,1,.36,1),transform .42s cubic-bezier(.22,1,.36,1),border-color .22s ease,box-shadow .22s ease}
 .faq-item.in-view{opacity:1;transform:translateY(0)}
 .faq-item.open{border-color:#93c5fd;box-shadow:0 6px 18px rgba(24,119,242,.09)}
@@ -317,33 +309,30 @@ body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 96px;disp
   color:#1d6fe8;
 }
 
-/* 1. STARTUP BUSINESS & 2. SMALL BUSINESS AT PAGE BOTTOM */
+/* 1. STARTUP, 2. SMALL, 3. ENTERPRISE, 4. AGENCY BUSINESS AT PAGE BOTTOM */
 .bottom-business-block{margin-top:16px;padding-top:14px;border-top:1.5px dashed #cbd5e1;display:flex;flex-direction:column;gap:11px}
 .bottom-biz-card{background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:16px;padding:14px 15px}
 .bottom-biz-num{font-size:16px;font-weight:900;color:#1877F2;line-height:1.1;margin-bottom:4px}
 .bottom-biz-title{font-size:17px;font-weight:900;color:#081b33;line-height:1.25;margin-bottom:6px}
 .bottom-biz-desc{font-size:13px;line-height:1.56;color:#334155;font-weight:500}
 
-/* SINGLE-REVIEW ROTATOR AT BOTTOM (ONE REVIEW AT A TIME, REPLACES PREVIOUS) */
+/* AUTO-SLIDING SINGLE-REVIEW AT BOTTOM (NO BUTTONS, ONE APPEARS AND REPLACES PREVIOUS) */
 .bottom-single-review-wrap{margin-top:16px;padding-top:14px;border-top:1.5px dashed #cbd5e1;display:flex;flex-direction:column;gap:10px}
 .single-rev-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .single-rev-header h3{font-size:16px;font-weight:900;color:#081b33}
-.single-rev-controls{display:inline-flex;align-items:center;gap:6px}
-.single-rev-btn{border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;font-family:Inter,sans-serif;font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:999px;cursor:pointer;transition:background .16s ease,transform .14s ease}
-.single-rev-btn:active{transform:scale(.95);background:#eff6ff}
+.single-rev-auto-tag{font-size:11px;font-weight:700;color:#1877F2;background:#eff6ff;padding:4px 9px;border-radius:999px}
 .single-review-box{
   background:#f8fafc;
   border:1.5px solid #dbeafe;
   border-radius:16px;
   padding:14px 15px;
-  cursor:pointer;
   opacity:1;
   transform:translateX(0);
-  transition:opacity .22s ease,transform .26s cubic-bezier(.22,1,.36,1);
+  transition:opacity .26s ease,transform .32s cubic-bezier(.22,1,.36,1);
 }
 .single-review-box.swapping{
   opacity:0;
-  transform:translateX(24px);
+  transform:translateX(-28px);
 }
 .single-rev-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
 .single-rev-user{display:flex;align-items:center;gap:9px;min-width:0}
@@ -355,76 +344,6 @@ body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 96px;disp
 
 .faq-contact-foot{margin-top:14px;padding:11px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12.5px;font-weight:700;color:#0f172a}
 .faq-contact-foot a{color:#1877F2;text-decoration:none;font-weight:800}
-
-/* ================= ANIMATED PERCENTAGE SCROLL BUTTON (RIGHT IN -> LEFT OUT AT TOP) ================= */
-.scroll-pct-fab{
-  position:fixed;
-  right:16px;
-  bottom:82px;
-  width:56px;
-  height:56px;
-  border-radius:50%;
-  border:0;
-  background:transparent;
-  padding:0;
-  cursor:pointer;
-  z-index:2400;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  opacity:0;
-  pointer-events:none;
-  transform:translateX(110px) scale(.85);
-  transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .28s ease;
-  box-shadow:0 8px 22px rgba(24,119,242,.28);
-}
-.scroll-pct-fab.from-top-left{
-  transform:translateX(-110px) scale(.85);
-  opacity:0;
-  pointer-events:none;
-}
-.scroll-pct-fab.visible{
-  opacity:1;
-  pointer-events:auto;
-  transform:translateX(0) scale(1);
-}
-.scroll-pct-fab:active{
-  transform:translateX(0) scale(.92);
-}
-.scroll-pct-ring{
-  width:56px;
-  height:56px;
-  border-radius:50%;
-  background:conic-gradient(#1877F2 calc(var(--pct, 0) * 1%), #dbeafe 0);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:4px;
-}
-.scroll-pct-core{
-  width:100%;
-  height:100%;
-  border-radius:50%;
-  background:#ffffff;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  line-height:1;
-  box-shadow:inset 0 1px 3px rgba(15,23,42,.08);
-}
-.scroll-pct-arrow{
-  font-size:11px;
-  font-weight:900;
-  color:#1877F2;
-  margin-bottom:1px;
-}
-.scroll-pct-num{
-  font-size:11.5px;
-  font-weight:900;
-  color:#081b33;
-  letter-spacing:-.3px;
-}
 
 /* ================= TOOLS TAB ================= */
 .slider-container{width:100%;overflow:hidden;border-radius:20px;position:relative;margin-bottom:20px;box-shadow:0 8px 20px #0000001a;background:#FFD700}
@@ -477,7 +396,6 @@ body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 96px;disp
 .nav-tab-btn:active{transform:scale(.96)}
 .nav-tab-btn.active-tab{background:linear-gradient(135deg,#38bdf8,#1877F2);color:#ffffff;box-shadow:0 3px 10px rgba(24,119,242,.28)}
 body.ai-chat-open .bottom-nav-bar,body.reviews-screen-open .bottom-nav-bar,body.git-screen-open .bottom-nav-bar{display:none}
-body.ai-chat-open .scroll-pct-fab,body.reviews-screen-open .scroll-pct-fab,body.git-screen-open .scroll-pct-fab{opacity:0!important;pointer-events:none!important}
 
 /* ================= GET IN TOUCH (LAPTOP CLICK) SCREEN ================= */
 .git-screen-overlay{display:none;position:fixed;inset:0;width:100%;height:100%;background:linear-gradient(180deg,#061633 0%,#0b2859 55%,#0f3775 100%);z-index:2900;flex-direction:column;opacity:0;transform:scale(.97);transition:opacity .24s ease,transform .24s ease}
@@ -630,7 +548,7 @@ body.ai-chat-open .scroll-pct-fab,body.reviews-screen-open .scroll-pct-fab,body.
 .ai-support{flex-shrink:0;text-align:center;padding:8px;background:#fff;color:#777;font-size:12px;padding-bottom:max(8px,env(safe-area-inset-bottom));z-index:2}
 .ai-support a{color:#0ea5e9;font-weight:700;text-decoration:none}
 body.ai-chat-open{overflow:hidden}
-@media(prefers-reduced-motion:reduce){.home-bot-avatar img,.ai-chat-header img,.ai-thinking-dots span,.orb-ring-outer,.laptop-360,.nav-border-wrap,.home-badge,.home-badge::before,.scroll-pct-fab,.single-review-box,.tech-pct-ring{transition:none;animation:none}}
+@media(prefers-reduced-motion:reduce){.home-bot-avatar img,.ai-chat-header img,.ai-thinking-dots span,.orb-ring-outer,.laptop-360,.nav-border-wrap,.home-badge,.home-badge::before,.single-review-box,.tech-pct-ring{transition:none;animation:none}}
 </style>
 </head>
 <body>
@@ -753,11 +671,7 @@ body.ai-chat-open{overflow:hidden}
             <div class="faq-head-row">
                 <div class="faq-title-wrap">
                     <h2 id="faqSectionHeading">SEAOX – Frequently Asked Questions (FAQ)</h2>
-                    <p id="faqSectionSub">Select Hindi or English to view questions</p>
-                </div>
-                <div class="faq-lang-switch" role="group" aria-label="FAQ Language Switch">
-                    <button type="button" class="faq-lang-btn" id="btnFaqHi" onclick="setFaqLang('hi')">Hindi</button>
-                    <button type="button" class="faq-lang-btn" id="btnFaqEn" onclick="setFaqLang('en')">English</button>
+                    <p id="faqSectionSub">Tap on any question to view the answer</p>
                 </div>
             </div>
 
@@ -955,7 +869,7 @@ body.ai-chat-open{overflow:hidden}
                 </div>
             </div>
 
-            <!-- 1. STARTUP BUSINESS & 2. SMALL BUSINESS AT PAGE BOTTOM -->
+            <!-- 1. STARTUP, 2. SMALL, 3. ENTERPRISE, 4. AGENCY BUSINESS AT PAGE BOTTOM -->
             <div class="bottom-business-block">
                 <div class="bottom-biz-card">
                     <div class="bottom-biz-num">1.</div>
@@ -967,18 +881,25 @@ body.ai-chat-open{overflow:hidden}
                     <div class="bottom-biz-title">Small Business</div>
                     <p class="bottom-biz-desc">Small businesses need speed, trust, and everyday convenience without heavy overhead. At SEAOX, we support local shops, traders, and service providers with ready-to-use digital utilities, invoices, QR tools, and custom solutions that save time and strengthen their brand presence.</p>
                 </div>
+                <div class="bottom-biz-card">
+                    <div class="bottom-biz-num">3.</div>
+                    <div class="bottom-biz-title">Enterprise Business</div>
+                    <p class="bottom-biz-desc">We help enterprise-level businesses enhance their business reach and streamline processes with innovative technology.</p>
+                </div>
+                <div class="bottom-biz-card">
+                    <div class="bottom-biz-num">4.</div>
+                    <div class="bottom-biz-title">Agency Business</div>
+                    <p class="bottom-biz-desc">Enhance the offering of your Agency business by leveraging our development expertise and trending technologies.</p>
+                </div>
             </div>
 
-            <!-- SINGLE REVIEW DISPLAY AT BOTTOM (ONE APPEARS, PREVIOUS REMOVES) -->
+            <!-- AUTO-SLIDING 9 REVIEWS AT BOTTOM (NO BUTTONS, ONE APPEARS AND REPLACES PREVIOUS) -->
             <div class="bottom-single-review-wrap" id="bottomSingleReviewSection">
                 <div class="single-rev-header">
                     <h3>User Review</h3>
-                    <div class="single-rev-controls">
-                        <button type="button" class="single-rev-btn" onclick="stepSingleReview(-1)">‹ Prev</button>
-                        <button type="button" class="single-rev-btn" onclick="stepSingleReview(1)">Next ›</button>
-                    </div>
+                    <span class="single-rev-auto-tag">Auto Slide</span>
                 </div>
-                <div class="single-review-box" id="singleReviewBox" onclick="stepSingleReview(1)" role="button" tabindex="0" aria-label="Tap to view next review">
+                <div class="single-review-box" id="singleReviewBox" aria-live="polite">
                     <div class="single-rev-top">
                         <div class="single-rev-user">
                             <div class="single-rev-avatar" id="singleRevAvatar">SK</div>
@@ -988,8 +909,8 @@ body.ai-chat-open{overflow:hidden}
                     </div>
                     <p class="single-rev-quote" id="singleRevQuote">"SEAOX represents a fresh approach to digital technology. I really appreciate its vision of making useful digital tools accessible to everyone."</p>
                     <div class="single-rev-foot">
-                        <span id="singleRevCounter">Review 1 of 3</span>
-                        <span>Tap for next review →</span>
+                        <span id="singleRevCounter">Review 1 of 9</span>
+                        <span>4.4 / 5.0</span>
                     </div>
                 </div>
             </div>
@@ -1068,16 +989,6 @@ body.ai-chat-open{overflow:hidden}
         </div>
     </div>
 </div>
-
-<!-- ANIMATED PERCENTAGE SCROLL BUTTON (RIGHT IN -> LEFT OUT AT TOP) -->
-<button type="button" id="scrollPctFab" class="scroll-pct-fab" onclick="scrollToTopSmooth()" aria-label="Scroll percentage and back to top">
-    <div class="scroll-pct-ring" id="scrollPctRing" style="--pct:0;">
-        <div class="scroll-pct-core">
-            <span class="scroll-pct-arrow">↑</span>
-            <span class="scroll-pct-num" id="scrollPctNum">0%</span>
-        </div>
-    </div>
-</button>
 
 <!-- GET IN TOUCH SCREEN (OPENS ON LAPTOP CLICK) -->
 <section id="getInTouchScreen" class="git-screen-overlay" aria-label="Get in Touch">
@@ -1398,56 +1309,7 @@ function initToolPercentageScrollAnimation() {
     });
 }
 
-/* ================= ANIMATED PERCENTAGE SCROLL BUTTON (RIGHT IN -> LEFT OUT AT TOP) ================= */
-const scrollPctFab = document.getElementById('scrollPctFab');
-const scrollPctRing = document.getElementById('scrollPctRing');
-const scrollPctNum = document.getElementById('scrollPctNum');
-let animatedPctValue = 0;
-let targetPctValue = 0;
-let pctRafId = null;
-
-function stepAnimatedPercentage() {
-    animatedPctValue += (targetPctValue - animatedPctValue) * 0.22;
-    if (Math.abs(targetPctValue - animatedPctValue) < 0.4) {
-        animatedPctValue = targetPctValue;
-    }
-    const rounded = Math.round(animatedPctValue);
-    scrollPctRing.style.setProperty('--pct', animatedPctValue.toFixed(1));
-    scrollPctNum.textContent = `${rounded}%`;
-
-    if (Math.abs(targetPctValue - animatedPctValue) >= 0.4) {
-        pctRafId = requestAnimationFrame(stepAnimatedPercentage);
-    } else {
-        pctRafId = null;
-    }
-}
-
-function updateScrollPercentageFab() {
-    const scrollTop = window.scrollY || window.pageYOffset || 0;
-    const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    targetPctValue = Math.max(0, Math.min(100, (scrollTop / docHeight) * 100));
-
-    if (!pctRafId) {
-        pctRafId = requestAnimationFrame(stepAnimatedPercentage);
-    }
-
-    if (scrollTop <= 24) {
-        scrollPctFab.classList.remove('visible');
-        scrollPctFab.classList.add('from-top-left');
-    } else if (scrollTop + window.innerHeight >= document.documentElement.scrollHeight - 40 || scrollTop > 90) {
-        scrollPctFab.classList.remove('from-top-left');
-        scrollPctFab.classList.add('visible');
-    }
-}
-
-function scrollToTopSmooth() {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-window.addEventListener('scroll', updateScrollPercentageFab, { passive: true });
-window.addEventListener('resize', updateScrollPercentageFab);
-
-/* ================= SINGLE REVIEW AT BOTTOM (ONE APPEARS, PREVIOUS REMOVES) ================= */
+/* ================= AUTO-SLIDING 9 REVIEWS AT BOTTOM (NO BUTTONS) ================= */
 const singleReviewItems = [
     {
         avatar: 'SK',
@@ -1466,6 +1328,42 @@ const singleReviewItems = [
         name: 'Risabh Kuswaha',
         stars: '★★★★★',
         quote: '"I like the idea behind SEAOX. Having multiple useful digital tools in one place makes everyday tasks easier."'
+    },
+    {
+        avatar: 'VS',
+        name: 'Vikash Sharma',
+        stars: '★★★★☆',
+        quote: '"Fast loading tools and clean interface. Very helpful for quick daily work without extra steps."'
+    },
+    {
+        avatar: 'PM',
+        name: 'Pooja Mishra',
+        stars: '★★★★★',
+        quote: '"The PDF and image tools work smoothly on mobile and save a lot of time for everyday tasks."'
+    },
+    {
+        avatar: 'AK',
+        name: 'Aman Verma',
+        stars: '★★★★☆',
+        quote: '"Practical digital utilities and helpful project support. Great experience using SEAOX."'
+    },
+    {
+        avatar: 'NS',
+        name: 'Neha Singh',
+        stars: '★★★★★',
+        quote: '"Simple, clear, and reliable platform with useful tools gathered in one convenient place."'
+    },
+    {
+        avatar: 'RG',
+        name: 'Rahul Gupta',
+        stars: '★★★★☆',
+        quote: '"Smooth performance and easy-to-use features for both personal and business requirements."'
+    },
+    {
+        avatar: 'DT',
+        name: 'Deepak Tiwari',
+        stars: '★★★★★',
+        quote: '"Innovative approach with helpful tools and responsive support whenever we need assistance."'
     }
 ];
 
@@ -1482,9 +1380,9 @@ function applySingleReviewContent(idx) {
     document.getElementById('singleRevCounter').textContent = `Review ${idx + 1} of ${singleReviewItems.length}`;
 }
 
-function stepSingleReview(delta) {
+function autoSlideSingleReview() {
     const box = document.getElementById('singleReviewBox');
-    activeSingleRevIdx = (activeSingleRevIdx + delta + singleReviewItems.length) % singleReviewItems.length;
+    activeSingleRevIdx = (activeSingleRevIdx + 1) % singleReviewItems.length;
     if (!box) {
         applySingleReviewContent(activeSingleRevIdx);
         return;
@@ -1494,52 +1392,31 @@ function stepSingleReview(delta) {
     singleRevSwapTimer = setTimeout(() => {
         applySingleReviewContent(activeSingleRevIdx);
         box.classList.remove('swapping');
-    }, 180);
+    }, 220);
 }
 
+applySingleReviewContent(0);
+setInterval(autoSlideSingleReview, 3500);
+
 function handleReviewClickToBottom() {
-    applySingleReviewContent(activeSingleRevIdx);
     const bottomTarget = document.documentElement.scrollHeight;
     window.scrollTo({ top: bottomTarget, behavior: 'smooth' });
 }
 
-/* ================= HOME PAGE BILINGUAL FAQ (NO DEFAULT SELECTION) ================= */
-const faqDataByLang = {
-    hi: {
-        heading: 'SEAOX – Frequently Asked Questions (FAQ)',
-        sub: 'Jawab dekhne ke liye kisi bhi sawal par tap karein',
-        items: [
-            { q: 'Kya SEAOX ke tools free hain?', a: 'Haan! SEAOX par kai online tools bilkul free hain. Aap bina kisi subscription ke unka use kar sakte hain.' },
-            { q: 'Kya SEAOX par website banwa sakte hain?', a: 'Haan! Hum business, portfolio, personal aur professional websites banane ki service dete hain. Ye paid service hai.' },
-            { q: 'Kya SEAOX mobile par kaam karta hai?', a: 'Haan! SEAOX ki website mobile, tablet aur computer par use ki ja sakti hai.' },
-            { q: 'Kya SEAOX se Android app banwa sakte hain?', a: 'Haan! Hum Android applications develop karte hain. Aap apni requirement share karke project discuss kar sakte hain.' },
-            { q: 'Kya SEAOX iOS apps bhi banata hai?', a: 'Haan! iPhone aur iPad ke liye bhi app development ki suvidha available hai.' },
-            { q: 'Kya SEAOX par design banwana free hai?', a: 'Haan! SEAOX kuch design services free provide karta hai. Custom aur advanced requirements ke liye charges ho sakte hain.' },
-            { q: 'Kya SEAOX software develop karta hai?', a: 'Haan! Hum business aur personal requirements ke according custom software development ki service dete hain.' },
-            { q: 'Kya SEAOX par PDF tools available hain?', a: 'Haan! Aap PDF se jude kai useful online tools ka use kar sakte hain, jaise PDF protection aur PDF creation.' },
-            { q: 'Kya SEAOX se customer support mil sakta hai?', a: 'Haan! Aap apni problem ya query email ke through hamari team tak pahuncha sakte hain.' },
-            { q: 'Kya SEAOX par custom project banwane ke liye contact kar sakte hain?', a: 'Haan! Aap website, app ya software ka idea share kar sakte hain. Hamari team aapki requirement aur project par baat karegi.' }
-        ]
-    },
-    en: {
-        heading: 'SEAOX – Frequently Asked Questions (FAQ)',
-        sub: 'Tap on any question to view the answer',
-        items: [
-            { q: 'Are SEAOX tools free to use?', a: 'Yes! Many SEAOX online tools are completely free to use. You can access them without any subscription.' },
-            { q: 'Can I get a website developed by SEAOX?', a: 'Yes! We develop business, portfolio, personal, and professional websites. Website development is a paid service.' },
-            { q: 'Does SEAOX work on mobile devices?', a: 'Yes! You can access the SEAOX website on smartphones, tablets, and computers.' },
-            { q: 'Can SEAOX develop Android applications?', a: 'Yes! We develop Android applications based on your requirements. Contact our team to discuss your project.' },
-            { q: 'Does SEAOX develop iOS applications?', a: 'Yes! We also offer app development services for iPhones and iPads.' },
-            { q: 'Are design services free on SEAOX?', a: 'Yes! Some design services are free. Custom and advanced design requirements may involve additional charges.' },
-            { q: 'Does SEAOX provide software development services?', a: 'Yes! We develop custom software according to your business and personal requirements.' },
-            { q: 'Does SEAOX offer PDF tools?', a: 'Yes! SEAOX provides useful PDF tools, including PDF protection and PDF creation.' },
-            { q: 'Can I get customer support from SEAOX?', a: 'Yes! You can contact our team by email for questions, assistance, and support.' },
-            { q: 'Can I contact SEAOX for a custom project?', a: 'Yes! You can share your ideas for a website, app, or software. Our team will discuss your requirements.' }
-        ]
-    }
-};
+/* ================= HOME PAGE ENGLISH-ONLY FAQ ================= */
+const englishFaqItems = [
+    { q: 'Are SEAOX tools free to use?', a: 'Yes! Many SEAOX online tools are completely free to use. You can access them without any subscription.' },
+    { q: 'Can I get a website developed by SEAOX?', a: 'Yes! We develop business, portfolio, personal, and professional websites. Website development is a paid service.' },
+    { q: 'Does SEAOX work on mobile devices?', a: 'Yes! You can access the SEAOX website on smartphones, tablets, and computers.' },
+    { q: 'Can SEAOX develop Android applications?', a: 'Yes! We develop Android applications based on your requirements. Contact our team to discuss your project.' },
+    { q: 'Does SEAOX develop iOS applications?', a: 'Yes! We also offer app development services for iPhones and iPads.' },
+    { q: 'Are design services free on SEAOX?', a: 'Yes! Some design services are free. Custom and advanced design requirements may involve additional charges.' },
+    { q: 'Does SEAOX provide software development services?', a: 'Yes! We develop custom software according to your business and personal requirements.' },
+    { q: 'Does SEAOX offer PDF tools?', a: 'Yes! SEAOX provides useful PDF tools, including PDF protection and PDF creation.' },
+    { q: 'Can I get customer support from SEAOX?', a: 'Yes! You can contact our team by email for questions, assistance, and support.' },
+    { q: 'Can I contact SEAOX for a custom project?', a: 'Yes! You can share your ideas for a website, app, or software. Our team will discuss your requirements.' }
+];
 
-let currentFaqLang = null;
 let openFaqIndex = -1;
 let faqScrollObserver = null;
 
@@ -1564,24 +1441,10 @@ function observeFaqItems() {
     });
 }
 
-function renderFaqList(animateList) {
+function renderEnglishFaqList() {
     const listEl = document.getElementById('faqAccordionList');
-    if (!currentFaqLang) {
-        listEl.innerHTML = '';
-        return;
-    }
-    const pack = faqDataByLang[currentFaqLang];
-    document.getElementById('faqSectionHeading').textContent = pack.heading;
-    document.getElementById('faqSectionSub').textContent = pack.sub;
-
-    listEl.classList.remove('faq-reveal');
-    if (animateList) {
-        void listEl.offsetWidth;
-        listEl.classList.add('faq-reveal');
-    }
-
     listEl.innerHTML = '';
-    pack.items.forEach((item, index) => {
+    englishFaqItems.forEach((item, index) => {
         const isOpen = openFaqIndex === index;
         const card = document.createElement('div');
         card.className = 'faq-item' + (isOpen ? ' open' : '');
@@ -1601,7 +1464,6 @@ function renderFaqList(animateList) {
         `;
         listEl.appendChild(card);
     });
-
     observeFaqItems();
 }
 
@@ -1616,15 +1478,7 @@ function toggleFaqItem(idx) {
     });
 }
 
-function setFaqLang(lang) {
-    currentFaqLang = (lang === 'en') ? 'en' : 'hi';
-    openFaqIndex = -1;
-    document.getElementById('btnFaqHi').classList.toggle('active', currentFaqLang === 'hi');
-    document.getElementById('btnFaqEn').classList.toggle('active', currentFaqLang === 'en');
-    renderFaqList(true);
-}
-
-renderFaqList(false);
+renderEnglishFaqList();
 initToolPercentageScrollAnimation();
 
 /* GET IN TOUCH (LAPTOP CLICK) LOGIC */
@@ -1827,7 +1681,6 @@ function switchPage(page){
         initToolPercentageScrollAnimation();
     }
     window.scrollTo({top:0,behavior:'smooth'});
-    setTimeout(updateScrollPercentageFab, 120);
 }
 
 const track=document.getElementById('sliderTrack');
