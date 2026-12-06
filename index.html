@@ -366,19 +366,18 @@ body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 96px;disp
 .dot.active{background:#0B3B5C;width:15px;border-radius:4px}
 
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;width:100%;align-items:stretch}
-.card{display:flex;width:100%;min-width:0;border-radius:18px;text-decoration:none;min-height:125px;opacity:0;transform:translateY(24px);background:conic-gradient(from var(--angle),#FFD700,#00BFFF,#FFD700);padding:3px;position:relative;overflow:hidden;animation:slideUpFade .65s cubic-bezier(.2,.8,.2,1) forwards,rotateBorder 3s linear infinite}
-.card-inner{background:#ffffff;border-radius:15px;width:100%;flex:1;min-width:0;padding:15px;display:flex;flex-direction:column;justify-content:space-between;position:relative;z-index:1}
+.card{display:flex;width:100%;min-width:0;border-radius:18px;text-decoration:none;min-height:125px;opacity:1;transform:none;background:conic-gradient(from var(--angle),#FFD700,#00BFFF,#FFD700);padding:3px;position:relative;overflow:hidden;animation:rotateBorder 3s linear infinite}
+.card-inner{background:#ffffff;border-radius:15px;width:100%;height:100%;min-width:0;padding:15px;display:flex;flex-direction:column;justify-content:space-between;position:relative;z-index:1}
 .card:active .card-inner{background:#f5f5f5}
-@keyframes rotateBorder{to{--angle:360deg}}@keyframes slideUpFade{to{opacity:1;transform:translateY(0)}}
-.card:nth-child(n){animation-delay:.12s,0s}
+@keyframes rotateBorder{to{--angle:360deg}}
 .icon-box{width:40px;height:40px;background:#E3F2FD;border-radius:10px;display:flex;justify-content:center;align-items:center;margin-bottom:10px;font-size:20px;flex-shrink:0}
 .icon-box svg{width:22px;height:22px;fill:#1877F2}
-.card-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;width:100%}
+.card-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;width:100%;margin-top:auto}
 .card-title{font-size:14px;font-weight:700;color:#111;line-height:1.2;word-break:break-word}
 .card-arrow{color:#1877F2;font-size:16px;font-weight:bold;flex-shrink:0}
 
 /* GLOSSY ALL-IN-ONE CALCULATOR BANNER CARD */
-.hero-card{grid-column:1 / -1;width:100%;min-height:92px;cursor:pointer;background:linear-gradient(90deg,#38bdf8 0%,#22d3ee 48%,#eab308 100%);padding:3px;border-radius:18px;box-shadow:0 8px 20px rgba(14,116,144,.22);animation:slideUpFade .65s cubic-bezier(.2,.8,.2,1) .06s forwards;opacity:0;transform:translateY(24px)}
+.hero-card{grid-column:1 / -1;width:100%;min-height:92px;cursor:pointer;background:linear-gradient(90deg,#38bdf8 0%,#22d3ee 48%,#eab308 100%);padding:3px;border-radius:18px;box-shadow:0 8px 20px rgba(14,116,144,.22);opacity:1;transform:none;animation:none}
 .hero-inner{background:linear-gradient(180deg,#1e6288 0%,#0b3b5c 52%,#07253b 100%)!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;padding:12px 15px!important;border-radius:15px!important;position:relative;overflow:hidden}
 .hero-inner::before{content:"";position:absolute;top:0;left:0;right:0;height:46%;background:linear-gradient(180deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 100%);pointer-events:none}
 .hero-left{display:flex;align-items:center;gap:12px;position:relative;z-index:2;min-width:0}
