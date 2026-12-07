@@ -13,19 +13,16 @@
   body{font-family:'Inter','Noto Sans Devanagari','Noto Sans Gurmukhi','Noto Sans Bengali','Noto Nastaliq Urdu',sans-serif;background:#f4f8ff;padding:15px 15px 40px;display:flex;flex-direction:column;align-items:center;min-height:100vh;color:#081b33}
   .app-container{width:100%;max-width:520px}
 
-  /* Header */
   .top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
   .back-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#fff;border:1.5px solid #dbeafe;color:#1877F2;font-size:13px;font-weight:800;text-decoration:none;box-shadow:0 3px 10px rgba(24,119,242,.08)}
   .back-btn:active{transform:scale(.96)}
   .brand-pill{font-size:12px;font-weight:900;color:#0B3B5C;background:#e0efff;padding:6px 12px;border-radius:999px}
 
-  /* Main Card */
   .tool-card{background:#fff;border-radius:24px;padding:20px 18px;box-shadow:0 12px 32px rgba(11,59,92,.09);border:1px solid rgba(24,119,242,.12)}
   .tool-header{margin-bottom:16px}
   .tool-header h1{font-size:22px;font-weight:900;color:#081b33;margin-bottom:4px}
   .tool-header p{font-size:12.5px;color:#64748b;font-weight:500}
 
-  /* Upload Box */
   .upload-area{border:2px dashed #93c5fd;background:#f8fbff;border-radius:18px;padding:22px 16px;text-align:center;cursor:pointer;transition:background .2s,border-color .2s;margin-bottom:14px}
   .upload-area:hover{background:#eff6ff;border-color:#1877F2}
   .upload-icon{font-size:32px;margin-bottom:6px}
@@ -33,21 +30,18 @@
   .upload-sub{font-size:12px;color:#64748b;margin-top:3px}
   .file-chip{display:none;margin-top:10px;padding:6px 12px;background:#dbeafe;color:#1d4ed8;border-radius:999px;font-size:12px;font-weight:700;word-break:break-all}
 
-  /* Controls */
   .field-group{margin-bottom:14px}
   .field-group label{display:block;font-size:12px;font-weight:800;color:#334155;margin-bottom:6px}
   select,textarea{width:100%;border:1.5px solid #dbeafe;border-radius:14px;padding:12px 14px;font-family:inherit;font-size:14px;color:#0f172a;background:#f8fafc;outline:none}
   select:focus,textarea:focus{border-color:#1877F2;background:#fff}
   textarea{min-height:110px;resize:vertical;line-height:1.55}
 
-  /* Buttons */
   .btn-primary{width:100%;padding:13px 16px;border:0;border-radius:14px;background:linear-gradient(135deg,#1877F2,#0ea5e9);color:#fff;font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(24,119,242,.26);transition:transform .16s}
   .btn-primary:active{transform:scale(.97)}
   .btn-primary:disabled{opacity:.6;cursor:not-allowed}
 
   .status-bar{display:none;margin-top:12px;padding:10px 12px;border-radius:12px;background:#eff6ff;color:#0369a1;font-size:12.5px;font-weight:700;text-align:center}
 
-  /* Output Section */
   .result-box{display:none;margin-top:18px;padding-top:16px;border-top:1.5px dashed #cbd5e1}
   .result-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
   .result-head span{font-size:13px;font-weight:800;color:#081b33}
@@ -58,24 +52,6 @@
   .btn-download-pdf{padding:13px 12px;border:0;border-radius:14px;background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(22,163,74,.25)}
   .btn-download-txt{padding:13px 12px;border:1.5px solid #cbd5e1;border-radius:14px;background:#fff;color:#0f172a;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
   .btn-download-pdf:active,.btn-download-txt:active{transform:scale(.97)}
-
-  /* Off-screen render staging box (must stay inside viewport rendering bounds) */
-  #pdfRenderStage{
-    position:fixed;
-    left:0;
-    top:0;
-    width:794px;
-    background:#ffffff;
-    color:#0f172a;
-    padding:36px 40px;
-    font-size:16px;
-    line-height:1.85;
-    white-space:pre-wrap;
-    word-wrap:break-word;
-    z-index:-9999;
-    pointer-events:none;
-    opacity:0.01;
-  }
 </style>
 </head>
 <body>
@@ -133,9 +109,6 @@
   </div>
 </div>
 
-<!-- Render container attached to DOM so html2canvas captures non-blank content -->
-<div id="pdfRenderStage" aria-hidden="true"></div>
-
 <script>
   pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
@@ -147,7 +120,6 @@
   const translatedOutput = document.getElementById('translatedOutput');
   const translateBtn = document.getElementById('translateBtn');
   const downloadPdfBtn = document.getElementById('downloadPdfBtn');
-  const renderStage = document.getElementById('pdfRenderStage');
 
   let uploadedBaseName = 'translated-document';
 
@@ -283,10 +255,66 @@
 
   function getFontFamilyForLang(lang) {
     if (lang === 'hi') return "'Noto Sans Devanagari', sans-serif";
-    if (lang === 'ur') return "'Noto Nastaliq Urdu', serif";
+    if (lang === 'ur') return "'Noto Nastaliq Urdu', sans-serif";
     if (lang === 'pa') return "'Noto Sans Gurmukhi', sans-serif";
     if (lang === 'bn') return "'Noto Sans Bengali', sans-serif";
     return "'Inter', sans-serif";
+  }
+
+  function wrapCanvasLines(ctx, text, maxWidth) {
+    const lines = [];
+    const paragraphs = text.split('\n');
+
+    for (const para of paragraphs) {
+      if (!para.trim()) {
+        lines.push('');
+        continue;
+      }
+      const words = para.split(/\s+/);
+      let currentLine = '';
+
+      for (const word of words) {
+        const testLine = currentLine ? currentLine + ' ' + word : word;
+        if (ctx.measureText(testLine).width <= maxWidth) {
+          currentLine = testLine;
+        } else {
+          if (currentLine) lines.push(currentLine);
+          if (ctx.measureText(word).width > maxWidth) {
+            let charLine = '';
+            for (const ch of word) {
+              const testChar = charLine + ch;
+              if (ctx.measureText(testChar).width <= maxWidth) {
+                charLine = testChar;
+              } else {
+                if (charLine) lines.push(charLine);
+                charLine = ch;
+              }
+            }
+            currentLine = charLine;
+          } else {
+            currentLine = word;
+          }
+        }
+      }
+      if (currentLine) lines.push(currentLine);
+    }
+    return lines;
+  }
+
+  function createPageCanvas(fontFamily, fontSize, isUrdu) {
+    const canvas = document.createElement('canvas');
+    // A4 ratio at 150 DPI equivalent (~1240 x 1754)
+    canvas.width = 1240;
+    canvas.height = 1754;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#0f172a';
+    ctx.font = `500 ${fontSize}px ${fontFamily}`;
+    ctx.textBaseline = 'top';
+    ctx.direction = isUrdu ? 'rtl' : 'ltr';
+    ctx.textAlign = isUrdu ? 'right' : 'left';
+    return { canvas, ctx };
   }
 
   async function downloadTranslatedPDF() {
@@ -296,52 +324,57 @@
       return;
     }
 
+    const JsPDFClass = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+    if (!JsPDFClass) {
+      showStatus('PDF library not loaded. Try Download TXT.');
+      return;
+    }
+
     if (document.fonts && document.fonts.ready) {
       await document.fonts.ready;
     }
 
     const targetLang = document.getElementById('targetLang').value;
     const isUrdu = targetLang === 'ur';
-
-    renderStage.style.fontFamily = getFontFamilyForLang(targetLang);
-    renderStage.style.direction = isUrdu ? 'rtl' : 'ltr';
-    renderStage.style.textAlign = isUrdu ? 'right' : 'left';
-    renderStage.style.lineHeight = isUrdu ? '2.3' : '1.8';
-    renderStage.textContent = text;
-    renderStage.style.opacity = '1';
-    renderStage.style.zIndex = '9999';
+    const fontFamily = getFontFamilyForLang(targetLang);
+    const fontSize = isUrdu ? 34 : 28;
+    const lineHeight = isUrdu ? 64 : 46;
+    const padX = 80;
+    const padY = 80;
 
     downloadPdfBtn.disabled = true;
     showStatus('Generating PDF file...');
 
     try {
-      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const helper = createPageCanvas(fontFamily, fontSize, isUrdu);
+      const maxWidth = helper.canvas.width - padX * 2;
+      const lines = wrapCanvasLines(helper.ctx, text, maxWidth);
+      const linesPerPage = Math.max(1, Math.floor((helper.canvas.height - padY * 2) / lineHeight));
 
-      await html2pdf()
-        .set({
-          margin: [12, 12, 12, 12],
-          filename: `${uploadedBaseName}-${targetLang}.pdf`,
-          image: { type: 'jpeg', quality: 0.98 },
-          html2canvas: {
-            scale: 2,
-            useCORS: true,
-            backgroundColor: '#ffffff',
-            scrollX: 0,
-            scrollY: 0
-          },
-          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-          pagebreak: { mode: ['css', 'legacy'] }
-        })
-        .from(renderStage)
-        .save();
+      const pdf = new JsPDFClass({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+      let pageIndex = 0;
 
+      for (let i = 0; i < lines.length; i += linesPerPage) {
+        const pageLines = lines.slice(i, i + linesPerPage);
+        const { canvas, ctx } = createPageCanvas(fontFamily, fontSize, isUrdu);
+        const drawX = isUrdu ? canvas.width - padX : padX;
+
+        pageLines.forEach((line, idx) => {
+          const y = padY + idx * lineHeight;
+          ctx.fillText(line, drawX, y);
+        });
+
+        const imgData = canvas.toDataURL('image/jpeg', 0.92);
+        if (pageIndex > 0) pdf.addPage();
+        pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
+        pageIndex++;
+      }
+
+      pdf.save(`${uploadedBaseName}-${targetLang}.pdf`);
       showStatus('PDF downloaded successfully!');
     } catch (err) {
       showStatus('PDF download failed. Try Download TXT or Copy Text.');
     } finally {
-      renderStage.style.opacity = '0.01';
-      renderStage.style.zIndex = '-9999';
-      renderStage.textContent = '';
       downloadPdfBtn.disabled = false;
     }
   }
