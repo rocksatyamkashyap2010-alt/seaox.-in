@@ -1,407 +1,319 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>PDF Translator - SEAOX</title>
+<link rel="icon" type="image/jpeg" href="favicon.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <style>
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 40px;display:flex;flex-direction:column;align-items:center;min-height:100vh;color:#081b33}
+  .app-container{width:100%;max-width:520px}
 
-body{
-  font-family:Arial,sans-serif;
-  background:#f4f7fa;
-  color:#102d42;
-  min-height:100vh;
-}
+  /* Header */
+  .top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .back-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#fff;border:1.5px solid #dbeafe;color:#1877F2;font-size:13px;font-weight:800;text-decoration:none;box-shadow:0 3px 10px rgba(24,119,242,.08)}
+  .back-btn:active{transform:scale(.96)}
+  .brand-pill{font-size:12px;font-weight:900;color:#0B3B5C;background:#e0efff;padding:6px 12px;border-radius:999px}
 
-header{
-  background:#0B3B5C;
-  color:white;
-  padding:17px 20px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-}
+  /* Main Card */
+  .tool-card{background:#fff;border-radius:24px;padding:20px 18px;box-shadow:0 12px 32px rgba(11,59,92,.09);border:1px solid rgba(24,119,242,.12)}
+  .tool-header{margin-bottom:16px}
+  .tool-header h1{font-size:22px;font-weight:900;color:#081b33;margin-bottom:4px}
+  .tool-header p{font-size:12.5px;color:#64748b;font-weight:500}
 
-.logo{
-  font-size:25px;
-  font-weight:800;
-  letter-spacing:1px;
-}
+  /* Upload Box */
+  .upload-area{border:2px dashed #93c5fd;background:#f8fbff;border-radius:18px;padding:22px 16px;text-align:center;cursor:pointer;transition:background .2s,border-color .2s;margin-bottom:14px}
+  .upload-area:hover{background:#eff6ff;border-color:#1877F2}
+  .upload-icon{font-size:32px;margin-bottom:6px}
+  .upload-title{font-size:14.5px;font-weight:800;color:#081b33}
+  .upload-sub{font-size:12px;color:#64748b;margin-top:3px}
+  .file-chip{display:none;margin-top:10px;padding:6px 12px;background:#dbeafe;color:#1d4ed8;border-radius:999px;font-size:12px;font-weight:700;word-break:break-all}
 
-.logo span{color:#FFD700}
+  /* Controls */
+  .field-group{margin-bottom:14px}
+  .field-group label{display:block;font-size:12px;font-weight:800;color:#334155;margin-bottom:6px}
+  select,textarea{width:100%;border:1.5px solid #dbeafe;border-radius:14px;padding:12px 14px;font-family:Inter,sans-serif;font-size:14px;color:#0f172a;background:#f8fafc;outline:none}
+  select:focus,textarea:focus{border-color:#1877F2;background:#fff}
+  textarea{min-height:110px;resize:vertical;line-height:1.55}
 
-.back{
-  color:white;
-  text-decoration:none;
-  font-size:14px;
-}
+  /* Buttons */
+  .btn-primary{width:100%;padding:13px 16px;border:0;border-radius:14px;background:linear-gradient(135deg,#1877F2,#0ea5e9);color:#fff;font-family:Inter,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(24,119,242,.26);transition:transform .16s}
+  .btn-primary:active{transform:scale(.97)}
+  .btn-primary:disabled{opacity:.6;cursor:not-allowed}
 
-.container{
-  max-width:550px;
-  margin:35px auto;
-  padding:15px;
-}
+  .status-bar{display:none;margin-top:12px;padding:10px 12px;border-radius:12px;background:#eff6ff;color:#0369a1;font-size:12.5px;font-weight:700;text-align:center}
 
-.heading{
-  text-align:center;
-  margin-bottom:25px;
-}
+  /* Output Section */
+  .result-box{display:none;margin-top:18px;padding-top:16px;border-top:1.5px dashed #cbd5e1}
+  .result-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .result-head span{font-size:13px;font-weight:800;color:#081b33}
+  .copy-mini-btn{border:1px solid #bfdbfe;background:#eff6ff;color:#1877F2;font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:999px;cursor:pointer}
+  .translated-preview{background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:14px;padding:14px;font-size:14.5px;line-height:1.7;color:#0f172a;max-height:280px;overflow-y:auto;white-space:pre-wrap;word-wrap:break-word;margin-bottom:14px}
 
-.heading h1{
-  font-size:27px;
-  margin-bottom:10px;
-}
-
-.heading p{
-  color:#718096;
-  line-height:1.6;
-  font-size:14px;
-}
-
-.card{
-  background:white;
-  border-radius:17px;
-  padding:22px;
-  box-shadow:0 5px 25px #0000000b;
-}
-
-.upload{
-  border:2px dashed #1877F2;
-  background:#f5f9ff;
-  border-radius:13px;
-  padding:30px 15px;
-  text-align:center;
-  cursor:pointer;
-}
-
-.upload .icon{
-  font-size:42px;
-  margin-bottom:12px;
-}
-
-.upload h3{
-  font-size:17px;
-  margin-bottom:8px;
-}
-
-.upload p{
-  font-size:13px;
-  color:#718096;
-}
-
-.upload input{
-  display:none;
-}
-
-.file-name{
-  margin-top:12px;
-  color:#1877F2;
-  font-size:13px;
-  overflow-wrap:anywhere;
-}
-
-label{
-  display:block;
-  font-size:14px;
-  font-weight:bold;
-  margin:20px 0 9px;
-}
-
-select{
-  width:100%;
-  padding:14px;
-  border:1px solid #dce3eb;
-  border-radius:9px;
-  background:white;
-  font-size:15px;
-  outline:none;
-}
-
-.language-row{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.language-row select{
-  flex:1;
-  min-width:0;
-}
-
-.swap{
-  background:#eaf3ff;
-  color:#1877F2;
-  border:0;
-  border-radius:50%;
-  width:38px;
-  height:38px;
-  cursor:pointer;
-  font-size:20px;
-  flex-shrink:0;
-  margin-top:5px;
-}
-
-button.primary{
-  width:100%;
-  padding:15px;
-  margin-top:25px;
-  background:#0B3B5C;
-  border:none;
-  border-radius:10px;
-  color:white;
-  font-weight:bold;
-  font-size:16px;
-  cursor:pointer;
-}
-
-button.primary:disabled{
-  opacity:.55;
-  cursor:not-allowed;
-}
-
-.status{
-  display:none;
-  text-align:center;
-  margin-top:20px;
-  padding:15px;
-  background:#f2f7fc;
-  border-radius:10px;
-  font-size:14px;
-  line-height:1.6;
-}
-
-.download{
-  display:none;
-  margin-top:18px;
-  padding:16px;
-  background:#effaf3;
-  border-radius:10px;
-  text-align:center;
-}
-
-.download a{
-  display:block;
-  background:#168449;
-  color:white;
-  padding:14px;
-  border-radius:8px;
-  text-decoration:none;
-  font-weight:bold;
-}
-
-.note{
-  margin-top:22px;
-  font-size:12px;
-  color:#718096;
-  line-height:1.7;
-  text-align:center;
-}
-
-footer{
-  text-align:center;
-  color:#82909d;
-  font-size:12px;
-  padding:25px;
-}
-
+  .action-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn-download-pdf{padding:13px 12px;border:0;border-radius:14px;background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;font-family:Inter,sans-serif;font-size:13.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(22,163,74,.25)}
+  .btn-download-txt{padding:13px 12px;border:1.5px solid #cbd5e1;border-radius:14px;background:#fff;color:#0f172a;font-family:Inter,sans-serif;font-size:13.5px;font-weight:800;cursor:pointer}
+  .btn-download-pdf:active,.btn-download-txt:active{transform:scale(.97)}
 </style>
 </head>
-
 <body>
 
-<header>
-  <div class="logo">SEA<span>OX</span></div>
-  <a href="index.html" class="back">← Back to Home</a>
-</header>
-
-<main class="container">
-
-  <div class="heading">
-    <h1>PDF Translator</h1>
-    <p>Translate your PDF into another language while trying to preserve its original layout and formatting.</p>
+<div class="app-container">
+  <div class="top-bar">
+    <a href="index.html" class="back-btn">← Home</a>
+    <span class="brand-pill">SEAOX PDF TOOL</span>
   </div>
 
-  <section class="card">
+  <div class="tool-card">
+    <div class="tool-header">
+      <h1>🌐 PDF Translator</h1>
+      <p>Upload any PDF and translate into Hindi, Urdu, Punjabi, or Bengali.</p>
+    </div>
 
-    <label>Upload Your PDF</label>
+    <!-- PDF Upload -->
+    <div class="upload-area" onclick="document.getElementById('pdfInput').click()">
+      <div class="upload-icon">📄</div>
+      <div class="upload-title">Tap to Upload PDF File</div>
+      <div class="upload-sub">Text-based PDF files supported</div>
+      <div class="file-chip" id="fileNameChip"></div>
+      <input type="file" id="pdfInput" accept="application/pdf" hidden>
+    </div>
 
-    <label class="upload" for="pdfFile">
-      <div class="icon">📄</div>
-      <h3>Choose PDF File</h3>
-      <p>Click here to upload your document</p>
-      <input type="file" id="pdfFile" accept=".pdf,application/pdf">
-      <div class="file-name" id="fileName"></div>
-    </label>
+    <!-- Extracted / Editable Text -->
+    <div class="field-group">
+      <label for="sourceText">Extracted PDF Text (or paste text directly)</label>
+      <textarea id="sourceText" placeholder="Upload a PDF above or type/paste text here to translate..."></textarea>
+    </div>
 
-    <label>Translate Language</label>
-
-    <div class="language-row">
-      <select id="source">
-        <option value="English">English</option>
-        <option value="Hindi">Hindi</option>
-        <option value="French">French</option>
-        <option value="Spanish">Spanish</option>
-        <option value="German">German</option>
-      </select>
-
-      <button class="swap" type="button" onclick="swapLanguages()">⇄</button>
-
-      <select id="target">
-        <option value="Hindi" selected>Hindi</option>
-        <option value="English">English</option>
-        <option value="French">French</option>
-        <option value="Spanish">Spanish</option>
-        <option value="German">German</option>
+    <!-- Target Language -->
+    <div class="field-group">
+      <label for="targetLang">Select Target Language</label>
+      <select id="targetLang">
+        <option value="hi">Hindi (हिन्दी)</option>
+        <option value="ur">Urdu (اردو)</option>
+        <option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
+        <option value="bn">Bengali (বাংলা)</option>
       </select>
     </div>
 
-    <button class="primary" id="translateBtn" onclick="translatePDF()">
-      Translate PDF →
-    </button>
+    <button type="button" class="btn-primary" id="translateBtn" onclick="startTranslation()">Translate PDF Text</button>
+    <div class="status-bar" id="statusBar"></div>
 
-    <div class="status" id="status"></div>
+    <!-- Translated Output + Download Buttons -->
+    <div class="result-box" id="resultBox">
+      <div class="result-head">
+        <span id="resultLangLabel">Translated Output</span>
+        <button type="button" class="copy-mini-btn" onclick="copyTranslated()">Copy Text</button>
+      </div>
+      <div class="translated-preview" id="translatedOutput"></div>
 
-    <div class="download" id="downloadBox">
-      <p style="margin-bottom:12px;color:#168449;font-weight:bold">
-        ✓ Translation Completed!
-      </p>
-      <a id="downloadLink" href="#">Download Translated PDF ↓</a>
+      <div class="action-row">
+        <button type="button" class="btn-download-pdf" onclick="downloadTranslatedPDF()">⬇ Download PDF</button>
+        <button type="button" class="btn-download-txt" onclick="downloadTranslatedTXT()">⬇ Download TXT</button>
+      </div>
     </div>
-
-    <p class="note">
-      Your PDF is processed by our translation server.
-      Temporary uploaded files should be deleted after processing.
-      Translation accuracy and original layout preservation may vary.
-    </p>
-
-  </section>
-
-</main>
-
-<footer>
-  © 2026 SEAOX. All Rights Reserved.
-</footer>
+  </div>
+</div>
 
 <script>
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
-const pdfInput = document.getElementById("pdfFile");
+  const pdfInput = document.getElementById('pdfInput');
+  const fileNameChip = document.getElementById('fileNameChip');
+  const sourceText = document.getElementById('sourceText');
+  const statusBar = document.getElementById('statusBar');
+  const resultBox = document.getElementById('resultBox');
+  const translatedOutput = document.getElementById('translatedOutput');
+  const translateBtn = document.getElementById('translateBtn');
 
-pdfInput.addEventListener("change",function(){
+  let uploadedBaseName = 'translated-document';
 
-  const file = this.files[0];
-
-  if(!file) return;
-
-  if(file.type !== "application/pdf"){
-    alert("Please select a valid PDF file.");
-    this.value="";
-    return;
+  function showStatus(msg) {
+    statusBar.style.display = 'block';
+    statusBar.textContent = msg;
   }
 
-  document.getElementById("fileName").textContent =
-    "Selected: " + file.name;
-
-});
-
-function swapLanguages(){
-
-  const source = document.getElementById("source");
-  const target = document.getElementById("target");
-
-  const oldSource = source.value;
-
-  source.value = target.value;
-  target.value = oldSource;
-
-}
-
-async function translatePDF(){
-
-  const file = pdfInput.files[0];
-
-  const source = document.getElementById("source").value;
-  const target = document.getElementById("target").value;
-
-  const btn = document.getElementById("translateBtn");
-  const status = document.getElementById("status");
-  const downloadBox = document.getElementById("downloadBox");
-
-  if(!file){
-    alert("Please upload a PDF first.");
-    return;
+  function hideStatus() {
+    statusBar.style.display = 'none';
   }
 
-  if(source === target){
-    alert("Please select different languages.");
-    return;
+  // Extract text from uploaded PDF
+  pdfInput.addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    uploadedBaseName = file.name.replace(/\.pdf$/i, '') + '-translated';
+    fileNameChip.style.display = 'inline-block';
+    fileNameChip.textContent = '📎 ' + file.name;
+    showStatus('Reading PDF pages...');
+
+    try {
+      const arrayBuffer = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      let fullText = '';
+
+      for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+        showStatus(`Extracting text: Page ${pageNum} of ${pdf.numPages}...`);
+        const page = await pdf.getPage(pageNum);
+        const content = await page.getTextContent();
+        const pageStrings = content.items.map(item => item.str).join(' ');
+        fullText += pageStrings + '\n\n';
+      }
+
+      const cleaned = fullText.trim();
+      if (!cleaned) {
+        showStatus('No selectable text found (scanned/image PDF). Paste text manually.');
+      } else {
+        sourceText.value = cleaned;
+        showStatus(`Extracted ${pdf.numPages} page(s). Select language & click Translate.`);
+      }
+    } catch (err) {
+      showStatus('Could not read PDF file. Please try another PDF.');
+    }
+  });
+
+  // Split text into safe chunks for translation API
+  function splitIntoChunks(text, maxLen = 450) {
+    const paragraphs = text.split(/\n+/);
+    const chunks = [];
+    let current = '';
+
+    for (const para of paragraphs) {
+      if ((current + '\n' + para).length <= maxLen) {
+        current = current ? current + '\n' + para : para;
+      } else {
+        if (current) chunks.push(current);
+        if (para.length <= maxLen) {
+          current = para;
+        } else {
+          const sentences = para.match(/[^.!?]+[.!?]*\s*/g) || [para];
+          let temp = '';
+          for (const s of sentences) {
+            if ((temp + s).length <= maxLen) {
+              temp += s;
+            } else {
+              if (temp) chunks.push(temp.trim());
+              temp = s;
+            }
+          }
+          current = temp.trim();
+        }
+      }
+    }
+    if (current) chunks.push(current);
+    return chunks;
   }
 
-  // Replace this with your deployed Python backend URL.
-  const BACKEND_URL = "https://YOUR-BACKEND-URL/translate";
+  async function translateChunk(chunk, targetLang) {
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(chunk)}`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('Translation failed');
+    const data = await res.json();
+    return data[0].map(part => part[0]).join('');
+  }
 
-  btn.disabled = true;
-  btn.textContent = "Translating...";
-  status.style.display = "block";
-  downloadBox.style.display = "none";
-  status.textContent = "Please wait. Your PDF is being translated...";
-
-  try{
-
-    const formData = new FormData();
-
-    formData.append("file",file);
-    formData.append("source",source);
-    formData.append("target",target);
-
-    const response = await fetch(BACKEND_URL,{
-      method:"POST",
-      body:formData
-    });
-
-    if(!response.ok){
-      throw new Error("Translation server error: " + response.status);
+  async function startTranslation() {
+    const raw = sourceText.value.trim();
+    if (!raw) {
+      showStatus('Please upload a PDF or enter some text first.');
+      return;
     }
 
-    const blob = await response.blob();
+    const langSelect = document.getElementById('targetLang');
+    const targetLang = langSelect.value;
+    const langLabel = langSelect.options[langSelect.selectedIndex].text;
 
-    if(blob.type !== "application/pdf"){
-      throw new Error("Invalid PDF received from server.");
+    translateBtn.disabled = true;
+    resultBox.style.display = 'none';
+
+    try {
+      const chunks = splitIntoChunks(raw, 450);
+      const translatedParts = [];
+
+      for (let i = 0; i < chunks.length; i++) {
+        showStatus(`Translating into ${langLabel}... (${i + 1}/${chunks.length})`);
+        const part = await translateChunk(chunks[i], targetLang);
+        translatedParts.push(part);
+      }
+
+      const finalOutput = translatedParts.join('\n\n');
+      translatedOutput.textContent = finalOutput;
+
+      // Urdu right-to-left alignment
+      if (targetLang === 'ur') {
+        translatedOutput.style.direction = 'rtl';
+        translatedOutput.style.textAlign = 'right';
+      } else {
+        translatedOutput.style.direction = 'ltr';
+        translatedOutput.style.textAlign = 'left';
+      }
+
+      document.getElementById('resultLangLabel').textContent = `Translated (${langLabel})`;
+      resultBox.style.display = 'block';
+      showStatus('Translation complete! Ready to download.');
+    } catch (err) {
+      showStatus('Translation error. Check internet connection and try again.');
+    } finally {
+      translateBtn.disabled = false;
     }
-
-    const url = URL.createObjectURL(blob);
-
-    const downloadLink = document.getElementById("downloadLink");
-
-    downloadLink.href = url;
-    downloadLink.download = "SEAOX-Translated.pdf";
-
-    downloadBox.style.display = "block";
-    status.textContent = "Your translated PDF is ready!";
-
-  }
-  catch(error){
-
-    status.textContent =
-      "Unable to translate PDF. Please check your internet connection and backend server.";
-
-    console.error(error);
-
-  }
-  finally{
-
-    btn.disabled = false;
-    btn.textContent = "Translate PDF →";
-
   }
 
-}
+  function copyTranslated() {
+    const text = translatedOutput.textContent;
+    if (!text) return;
+    navigator.clipboard.writeText(text);
+    showStatus('Translated text copied to clipboard!');
+  }
 
+  // Download as PDF (supports Hindi, Urdu, Punjabi, Bengali fonts properly)
+  function downloadTranslatedPDF() {
+    const text = translatedOutput.textContent.trim();
+    if (!text) return;
+
+    const targetLang = document.getElementById('targetLang').value;
+    const isUrdu = targetLang === 'ur';
+
+    const pdfWrapper = document.createElement('div');
+    pdfWrapper.style.padding = '24px';
+    pdfWrapper.style.fontFamily = 'sans-serif';
+    pdfWrapper.style.fontSize = '14px';
+    pdfWrapper.style.lineHeight = '1.75';
+    pdfWrapper.style.color = '#111827';
+    pdfWrapper.style.whiteSpace = 'pre-wrap';
+    pdfWrapper.style.direction = isUrdu ? 'rtl' : 'ltr';
+    pdfWrapper.style.textAlign = isUrdu ? 'right' : 'left';
+    pdfWrapper.textContent = text;
+
+    showStatus('Generating PDF file...');
+    html2pdf()
+      .set({
+        margin: 12,
+        filename: `${uploadedBaseName}-${targetLang}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      })
+      .from(pdfWrapper)
+      .save()
+      .then(() => showStatus('PDF downloaded!'));
+  }
+
+  // Download as TXT backup
+  function downloadTranslatedTXT() {
+    const text = translatedOutput.textContent.trim();
+    if (!text) return;
+    const targetLang = document.getElementById('targetLang').value;
+    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `${uploadedBaseName}-${targetLang}.txt`;
+    link.click();
+    URL.revokeObjectURL(link.href);
+  }
 </script>
-
 </body>
 </html>
