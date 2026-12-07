@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>PDF Translator - SEAOX</title>
 <link rel="icon" type="image/jpeg" href="favicon.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 40px;display:flex;flex-direction:column;align-items:center;min-height:100vh;color:#081b33}
+  body{font-family:'Inter','Noto Sans Devanagari','Noto Sans Gurmukhi','Noto Sans Bengali','Noto Nastaliq Urdu',sans-serif;background:#f4f8ff;padding:15px 15px 40px;display:flex;flex-direction:column;align-items:center;min-height:100vh;color:#081b33}
   .app-container{width:100%;max-width:520px}
 
   /* Header */
@@ -36,12 +36,12 @@
   /* Controls */
   .field-group{margin-bottom:14px}
   .field-group label{display:block;font-size:12px;font-weight:800;color:#334155;margin-bottom:6px}
-  select,textarea{width:100%;border:1.5px solid #dbeafe;border-radius:14px;padding:12px 14px;font-family:Inter,sans-serif;font-size:14px;color:#0f172a;background:#f8fafc;outline:none}
+  select,textarea{width:100%;border:1.5px solid #dbeafe;border-radius:14px;padding:12px 14px;font-family:inherit;font-size:14px;color:#0f172a;background:#f8fafc;outline:none}
   select:focus,textarea:focus{border-color:#1877F2;background:#fff}
   textarea{min-height:110px;resize:vertical;line-height:1.55}
 
   /* Buttons */
-  .btn-primary{width:100%;padding:13px 16px;border:0;border-radius:14px;background:linear-gradient(135deg,#1877F2,#0ea5e9);color:#fff;font-family:Inter,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(24,119,242,.26);transition:transform .16s}
+  .btn-primary{width:100%;padding:13px 16px;border:0;border-radius:14px;background:linear-gradient(135deg,#1877F2,#0ea5e9);color:#fff;font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(24,119,242,.26);transition:transform .16s}
   .btn-primary:active{transform:scale(.97)}
   .btn-primary:disabled{opacity:.6;cursor:not-allowed}
 
@@ -52,12 +52,30 @@
   .result-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
   .result-head span{font-size:13px;font-weight:800;color:#081b33}
   .copy-mini-btn{border:1px solid #bfdbfe;background:#eff6ff;color:#1877F2;font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:999px;cursor:pointer}
-  .translated-preview{background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:14px;padding:14px;font-size:14.5px;line-height:1.7;color:#0f172a;max-height:280px;overflow-y:auto;white-space:pre-wrap;word-wrap:break-word;margin-bottom:14px}
+  .translated-preview{background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:14px;padding:14px;font-size:15px;line-height:1.75;color:#0f172a;max-height:280px;overflow-y:auto;white-space:pre-wrap;word-wrap:break-word;margin-bottom:14px}
 
   .action-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .btn-download-pdf{padding:13px 12px;border:0;border-radius:14px;background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;font-family:Inter,sans-serif;font-size:13.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(22,163,74,.25)}
-  .btn-download-txt{padding:13px 12px;border:1.5px solid #cbd5e1;border-radius:14px;background:#fff;color:#0f172a;font-family:Inter,sans-serif;font-size:13.5px;font-weight:800;cursor:pointer}
+  .btn-download-pdf{padding:13px 12px;border:0;border-radius:14px;background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(22,163,74,.25)}
+  .btn-download-txt{padding:13px 12px;border:1.5px solid #cbd5e1;border-radius:14px;background:#fff;color:#0f172a;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
   .btn-download-pdf:active,.btn-download-txt:active{transform:scale(.97)}
+
+  /* Off-screen render staging box (must stay inside viewport rendering bounds) */
+  #pdfRenderStage{
+    position:fixed;
+    left:0;
+    top:0;
+    width:794px;
+    background:#ffffff;
+    color:#0f172a;
+    padding:36px 40px;
+    font-size:16px;
+    line-height:1.85;
+    white-space:pre-wrap;
+    word-wrap:break-word;
+    z-index:-9999;
+    pointer-events:none;
+    opacity:0.01;
+  }
 </style>
 </head>
 <body>
@@ -74,7 +92,6 @@
       <p>Upload any PDF and translate into Hindi, Urdu, Punjabi, or Bengali.</p>
     </div>
 
-    <!-- PDF Upload -->
     <div class="upload-area" onclick="document.getElementById('pdfInput').click()">
       <div class="upload-icon">📄</div>
       <div class="upload-title">Tap to Upload PDF File</div>
@@ -83,13 +100,11 @@
       <input type="file" id="pdfInput" accept="application/pdf" hidden>
     </div>
 
-    <!-- Extracted / Editable Text -->
     <div class="field-group">
       <label for="sourceText">Extracted PDF Text (or paste text directly)</label>
       <textarea id="sourceText" placeholder="Upload a PDF above or type/paste text here to translate..."></textarea>
     </div>
 
-    <!-- Target Language -->
     <div class="field-group">
       <label for="targetLang">Select Target Language</label>
       <select id="targetLang">
@@ -103,7 +118,6 @@
     <button type="button" class="btn-primary" id="translateBtn" onclick="startTranslation()">Translate PDF Text</button>
     <div class="status-bar" id="statusBar"></div>
 
-    <!-- Translated Output + Download Buttons -->
     <div class="result-box" id="resultBox">
       <div class="result-head">
         <span id="resultLangLabel">Translated Output</span>
@@ -112,12 +126,15 @@
       <div class="translated-preview" id="translatedOutput"></div>
 
       <div class="action-row">
-        <button type="button" class="btn-download-pdf" onclick="downloadTranslatedPDF()">⬇ Download PDF</button>
+        <button type="button" class="btn-download-pdf" id="downloadPdfBtn" onclick="downloadTranslatedPDF()">⬇ Download PDF</button>
         <button type="button" class="btn-download-txt" onclick="downloadTranslatedTXT()">⬇ Download TXT</button>
       </div>
     </div>
   </div>
 </div>
+
+<!-- Render container attached to DOM so html2canvas captures non-blank content -->
+<div id="pdfRenderStage" aria-hidden="true"></div>
 
 <script>
   pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -129,6 +146,8 @@
   const resultBox = document.getElementById('resultBox');
   const translatedOutput = document.getElementById('translatedOutput');
   const translateBtn = document.getElementById('translateBtn');
+  const downloadPdfBtn = document.getElementById('downloadPdfBtn');
+  const renderStage = document.getElementById('pdfRenderStage');
 
   let uploadedBaseName = 'translated-document';
 
@@ -137,11 +156,6 @@
     statusBar.textContent = msg;
   }
 
-  function hideStatus() {
-    statusBar.style.display = 'none';
-  }
-
-  // Extract text from uploaded PDF
   pdfInput.addEventListener('change', async (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -166,7 +180,7 @@
 
       const cleaned = fullText.trim();
       if (!cleaned) {
-        showStatus('No selectable text found (scanned/image PDF). Paste text manually.');
+        showStatus('No selectable text found in PDF. Paste text manually.');
       } else {
         sourceText.value = cleaned;
         showStatus(`Extracted ${pdf.numPages} page(s). Select language & click Translate.`);
@@ -176,7 +190,6 @@
     }
   });
 
-  // Split text into safe chunks for translation API
   function splitIntoChunks(text, maxLen = 450) {
     const paragraphs = text.split(/\n+/);
     const chunks = [];
@@ -240,10 +253,9 @@
         translatedParts.push(part);
       }
 
-      const finalOutput = translatedParts.join('\n\n');
+      const finalOutput = translatedParts.join('\n\n').trim();
       translatedOutput.textContent = finalOutput;
 
-      // Urdu right-to-left alignment
       if (targetLang === 'ur') {
         translatedOutput.style.direction = 'rtl';
         translatedOutput.style.textAlign = 'right';
@@ -263,46 +275,77 @@
   }
 
   function copyTranslated() {
-    const text = translatedOutput.textContent;
+    const text = translatedOutput.textContent.trim();
     if (!text) return;
     navigator.clipboard.writeText(text);
     showStatus('Translated text copied to clipboard!');
   }
 
-  // Download as PDF (supports Hindi, Urdu, Punjabi, Bengali fonts properly)
-  function downloadTranslatedPDF() {
+  function getFontFamilyForLang(lang) {
+    if (lang === 'hi') return "'Noto Sans Devanagari', sans-serif";
+    if (lang === 'ur') return "'Noto Nastaliq Urdu', serif";
+    if (lang === 'pa') return "'Noto Sans Gurmukhi', sans-serif";
+    if (lang === 'bn') return "'Noto Sans Bengali', sans-serif";
+    return "'Inter', sans-serif";
+  }
+
+  async function downloadTranslatedPDF() {
     const text = translatedOutput.textContent.trim();
-    if (!text) return;
+    if (!text) {
+      showStatus('Nothing to download. Translate text first.');
+      return;
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      await document.fonts.ready;
+    }
 
     const targetLang = document.getElementById('targetLang').value;
     const isUrdu = targetLang === 'ur';
 
-    const pdfWrapper = document.createElement('div');
-    pdfWrapper.style.padding = '24px';
-    pdfWrapper.style.fontFamily = 'sans-serif';
-    pdfWrapper.style.fontSize = '14px';
-    pdfWrapper.style.lineHeight = '1.75';
-    pdfWrapper.style.color = '#111827';
-    pdfWrapper.style.whiteSpace = 'pre-wrap';
-    pdfWrapper.style.direction = isUrdu ? 'rtl' : 'ltr';
-    pdfWrapper.style.textAlign = isUrdu ? 'right' : 'left';
-    pdfWrapper.textContent = text;
+    renderStage.style.fontFamily = getFontFamilyForLang(targetLang);
+    renderStage.style.direction = isUrdu ? 'rtl' : 'ltr';
+    renderStage.style.textAlign = isUrdu ? 'right' : 'left';
+    renderStage.style.lineHeight = isUrdu ? '2.3' : '1.8';
+    renderStage.textContent = text;
+    renderStage.style.opacity = '1';
+    renderStage.style.zIndex = '9999';
 
+    downloadPdfBtn.disabled = true;
     showStatus('Generating PDF file...');
-    html2pdf()
-      .set({
-        margin: 12,
-        filename: `${uploadedBaseName}-${targetLang}.pdf`,
-        image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-      })
-      .from(pdfWrapper)
-      .save()
-      .then(() => showStatus('PDF downloaded!'));
+
+    try {
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+      await html2pdf()
+        .set({
+          margin: [12, 12, 12, 12],
+          filename: `${uploadedBaseName}-${targetLang}.pdf`,
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: '#ffffff',
+            scrollX: 0,
+            scrollY: 0
+          },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+          pagebreak: { mode: ['css', 'legacy'] }
+        })
+        .from(renderStage)
+        .save();
+
+      showStatus('PDF downloaded successfully!');
+    } catch (err) {
+      showStatus('PDF download failed. Try Download TXT or Copy Text.');
+    } finally {
+      renderStage.style.opacity = '0.01';
+      renderStage.style.zIndex = '-9999';
+      renderStage.textContent = '';
+      downloadPdfBtn.disabled = false;
+    }
   }
 
-  // Download as TXT backup
   function downloadTranslatedTXT() {
     const text = translatedOutput.textContent.trim();
     if (!text) return;
