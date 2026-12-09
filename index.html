@@ -10,7 +10,7 @@
 @property --angle { syntax:"<angle>"; initial-value:0deg; inherits:false; }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 96px;display:flex;flex-direction:column;align-items:center;min-height:100vh;overflow-x:hidden}
-.app-container{width:100%;max-width:500px}
+.app-container{width:100%;max-width:500px;margin:0 auto}
 
 /* SHARED TOP HEADER + GLOSSY SOCIAL ORB ICONS */
 .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;padding:0 5px;position:relative;z-index:10}
@@ -396,6 +396,27 @@ body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 96px;disp
 .nav-tab-btn:active{transform:scale(.96)}
 .nav-tab-btn.active-tab{background:linear-gradient(135deg,#38bdf8,#1877F2);color:#ffffff;box-shadow:0 3px 10px rgba(24,119,242,.28)}
 body.ai-chat-open .bottom-nav-bar,body.reviews-screen-open .bottom-nav-bar,body.git-screen-open .bottom-nav-bar{display:none}
+
+/* ================= DESKTOP / LAPTOP RESPONSIVE LAYOUT ================= */
+@media (min-width: 768px){
+  body{padding:24px 28px 105px}
+  .app-container{max-width:1120px}
+  .home-top-area{padding:28px 28px 18px}
+  .home-hero-text h1{font-size:36px}
+  .why-section{padding:8px 28px 12px}
+  .why-grid{gap:28px}
+  .why-copy h2{font-size:28px}
+  .faq-white-section{padding:26px 24px 24px}
+  .faq-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .mvp-showcase-block{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .mvp-hero-header{grid-column:span 2}
+  .bottom-business-block{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid{grid-template-columns:repeat(3,1fr);gap:18px}
+  .hero-card{grid-column:span 3}
+  .slide.image-slide{height:300px}
+  .bottom-nav-bar{max-width:560px}
+  .nav-border-wrap{max-width:240px}
+}
 
 /* ================= GET IN TOUCH (LAPTOP CLICK) SCREEN ================= */
 .git-screen-overlay{display:none;position:fixed;inset:0;width:100%;height:100%;background:linear-gradient(180deg,#061633 0%,#0b2859 55%,#0f3775 100%);z-index:2900;flex-direction:column;opacity:0;transform:scale(.97);transition:opacity .24s ease,transform .24s ease}
