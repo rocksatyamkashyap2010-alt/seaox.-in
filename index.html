@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>SEAOX - Tools & Digital Solutions</title>
 <link rel="icon" type="image/jpeg" href="favicon.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
 <style>
 @property --angle { syntax:"<angle>"; initial-value:0deg; inherits:false; }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -892,6 +894,12 @@ body{
 .card:not(.hero-card) .card-arrow{color:#7dd3fc}
 @media(prefers-reduced-motion:reduce){.nav-tab-btn::after{animation:none}}
 
+
+/* deck is already stacked in plain HTML/CSS, so it shows even while the page is still loading */
+.deck-card:nth-child(1){z-index:4}
+.deck-card:nth-child(2){z-index:3;transform:translate(4.2px,9px) scale(.96) rotate(-4deg)}
+.deck-card:nth-child(3){z-index:2;transform:translate(-8.4px,18px) scale(.92) rotate(3.5deg)}
+.deck-card:nth-child(4){z-index:1;transform:translate(12.6px,27px) scale(.88) rotate(-2.5deg)}
 </style>
   <meta name="description" content="SEAOX is an Indian technology company offering free online tools and custom website, Android, iOS and software development. CEO: Satyam Kashyap. Lucknow & Amethi, Uttar Pradesh.">
 <meta name="author" content="Satyam Kashyap">
@@ -936,6 +944,22 @@ body{
 </script>
 </head>
 <body>
+<!-- BOTTOM NAVIGATION BAR (HOME + TOOLS ONLY) -->
+<nav class="bottom-nav-bar" aria-label="Primary Navigation">
+    <div class="nav-border-wrap">
+        <button type="button" class="nav-tab-btn active-tab" id="navHomeBtn" onclick="switchPage('home')">
+            <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            <span>Home</span>
+        </button>
+    </div>
+    <div class="nav-border-wrap">
+        <button type="button" class="nav-tab-btn" id="navToolsBtn" onclick="switchPage('tools')">
+            <svg viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg>
+            <span>Tools</span>
+        </button>
+    </div>
+</nav>
+
 <div class="app-container">
     <!-- SHARED HEADER -->
     <div class="header">
@@ -957,9 +981,9 @@ body{
             <div class="home-top-area">
                 <div class="home-glow-bg"></div>
                 <div class="deck-wrap">
-                    <div class="card-stack" id="cardStack" aria-label="SEAOX business cards, swipe to see more"></div>
+                    <div class="card-stack" id="cardStack" aria-label="SEAOX business cards, swipe to see more"><div class="deck-card dk-1"><div class="dk-wm">1</div><div class="dk-num">1.</div><h3>Startup Business</h3><p>Have a focused budget and lean resources? We help early-stage startups launch faster with practical digital tools, clean web/app solutions, and dependable guidance to turn ideas into real products.</p></div><div class="deck-card dk-2"><div class="dk-wm">2</div><div class="dk-num">2.</div><h3>Small Business</h3><p>Small businesses need speed, trust, and everyday convenience without heavy overhead. At SEAOX, we support local shops, traders, and service providers with ready-to-use digital utilities, invoices, QR tools, and custom solutions that save time and strengthen their brand presence.</p></div><div class="deck-card dk-3"><div class="dk-wm">3</div><div class="dk-num">3.</div><h3>Enterprise Business</h3><p>We help enterprise-level businesses enhance their business reach and streamline processes with innovative technology.</p></div><div class="deck-card dk-4"><div class="dk-wm">4</div><div class="dk-num">4.</div><h3>Agency Business</h3><p>Enhance the offering of your Agency business by leveraging our development expertise and trending technologies.</p></div></div>
                     <div class="deck-meta">
-                        <div class="deck-dots" id="deckDots"></div>
+                        <div class="deck-dots" id="deckDots"><i class="on"></i><i></i><i></i><i></i></div>
                         <span class="deck-hint">← Swipe cards →</span>
                     </div>
                 </div>
@@ -967,7 +991,40 @@ body{
                 <!-- SERVICE CARDS: tap to open the full service page -->
                 <div class="svc-cards">
                     <button type="button" class="svc-card sc-app" onclick="openServicePage('app')">
-                        <div class="svc-art" data-art="app"></div>
+                        <div class="svc-art" data-art="app"><svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true">
+    <defs>
+      <linearGradient id="bgc0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a6bff"/><stop offset="1" stop-color="#0b1a4a"/></linearGradient>
+      <linearGradient id="scc0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16265a"/><stop offset="1" stop-color="#070d22"/></linearGradient>
+      <filter id="glc0"><feGaussianBlur stdDeviation="9"/></filter>
+    </defs>
+    <ellipse cx="180" cy="125" rx="150" ry="92" fill="#1f6bff" opacity=".3" filter="url(#glc0)"/>
+    <g transform="rotate(-7 118 120)">
+      <rect x="66" y="14" width="104" height="206" rx="18" fill="#0a1230" stroke="#8fb4ff" stroke-width="2"/>
+      <rect x="73" y="22" width="90" height="190" rx="12" fill="url(#scc0)"/>
+      <rect x="104" y="26" width="28" height="6" rx="3" fill="#02040c"/>
+      <rect x="82" y="40" width="54" height="8" rx="4" fill="#38bdf8"/>
+      <rect x="82" y="58" width="20" height="20" rx="6" fill="#38bdf8"/><rect x="108" y="58" width="20" height="20" rx="6" fill="#f59e0b"/><rect x="134" y="58" width="20" height="20" rx="6" fill="#a855f7"/><rect x="82" y="84" width="20" height="20" rx="6" fill="#22c55e"/><rect x="108" y="84" width="20" height="20" rx="6" fill="#ec4899"/><rect x="134" y="84" width="20" height="20" rx="6" fill="#3b82f6"/><rect x="82" y="110" width="20" height="20" rx="6" fill="#f97316"/><rect x="108" y="110" width="20" height="20" rx="6" fill="#14b8a6"/><rect x="134" y="110" width="20" height="20" rx="6" fill="#eab308"/>
+      <rect x="82" y="148" width="74" height="9" rx="4.5" fill="#fff" opacity=".13"/>
+      <rect x="82" y="164" width="52" height="9" rx="4.5" fill="#fff" opacity=".13"/>
+      <rect x="82" y="186" width="74" height="14" rx="7" fill="#ffd60a"/>
+    </g>
+    <g transform="rotate(6 236 130)">
+      <rect x="186" y="30" width="100" height="196" rx="14" fill="#0a1230" stroke="#a78bfa" stroke-width="2"/>
+      <rect x="193" y="40" width="86" height="176" rx="9" fill="url(#scc0)"/>
+      <circle cx="236" cy="48" r="3" fill="#02040c"/>
+      <rect x="201" y="58" width="70" height="42" rx="8" fill="url(#bgc0)"/>
+      <polyline points="205,92 218,80 230,86 244,70 266,76" fill="none" stroke="#ffd60a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="201" y="108" width="70" height="14" rx="5" fill="#fff" opacity=".12"/>
+      <rect x="201" y="128" width="70" height="14" rx="5" fill="#fff" opacity=".12"/>
+      <rect x="201" y="148" width="70" height="14" rx="5" fill="#fff" opacity=".12"/>
+      <rect x="201" y="192" width="70" height="16" rx="8" fill="#1f8bff"/>
+    </g>
+    <rect x="262" y="16" width="36" height="36" rx="10" fill="#2f7bff"/>
+    <text x="280" y="42" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="Arial,sans-serif">A</text>
+    <rect x="30" y="58" width="30" height="30" rx="9" fill="#2a6bff" opacity=".9"/>
+    <rect x="300" y="160" width="36" height="36" rx="10" fill="#22c55e"/>
+    <path d="M309 181a9 9 0 0118 0z" fill="#fff"/>
+    <circle cx="314" cy="177" r="1.4" fill="#22c55e"/><circle cx="322" cy="177" r="1.4" fill="#22c55e"/></svg></div>
                         <div class="svc-info">
                             <h3>App <b>Development</b></h3>
                             <p>From Idea to Application.</p>
@@ -975,7 +1032,34 @@ body{
                         </div>
                     </button>
                     <button type="button" class="svc-card sc-soft" onclick="openServicePage('software')">
-                        <div class="svc-art" data-art="software"></div>
+                        <div class="svc-art" data-art="software"><svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true">
+    <defs>
+      <linearGradient id="bgc1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a6bff"/><stop offset="1" stop-color="#0b1a4a"/></linearGradient>
+      <linearGradient id="scc1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16265a"/><stop offset="1" stop-color="#070d22"/></linearGradient>
+      <filter id="glc1"><feGaussianBlur stdDeviation="9"/></filter>
+    </defs>
+    <ellipse cx="180" cy="120" rx="160" ry="90" fill="#1f6bff" opacity=".26" filter="url(#glc1)"/>
+    <rect x="24" y="14" width="236" height="156" rx="10" fill="#0a1230" stroke="#6ea0ff" stroke-width="2"/>
+    <rect x="30" y="20" width="224" height="144" rx="6" fill="url(#scc1)"/>
+    <rect x="30" y="20" width="36" height="144" rx="6" fill="#fff" opacity=".05"/>
+    <rect x="37" y="30" width="22" height="5" rx="2.5" fill="#7dd3fc" opacity=".6"/><rect x="37" y="44" width="22" height="5" rx="2.5" fill="#7dd3fc" opacity=".6"/><rect x="37" y="58" width="22" height="5" rx="2.5" fill="#7dd3fc" opacity=".6"/><rect x="37" y="72" width="22" height="5" rx="2.5" fill="#7dd3fc" opacity=".6"/><rect x="74" y="28" width="48" height="26" rx="5" fill="#fff" opacity=".07"/><rect x="79" y="33" width="20" height="4" rx="2" fill="#38bdf8"/><rect x="79" y="42" width="32" height="6" rx="3" fill="#fff" opacity=".6"/><rect x="128" y="28" width="48" height="26" rx="5" fill="#fff" opacity=".07"/><rect x="133" y="33" width="20" height="4" rx="2" fill="#ffd60a"/><rect x="133" y="42" width="32" height="6" rx="3" fill="#fff" opacity=".6"/><rect x="182" y="28" width="48" height="26" rx="5" fill="#fff" opacity=".07"/><rect x="187" y="33" width="20" height="4" rx="2" fill="#38bdf8"/><rect x="187" y="42" width="32" height="6" rx="3" fill="#fff" opacity=".6"/>
+    <polyline points="74,86 92,76 110,82 130,66 150,72 172,62 196,70 220,58 246,64" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="104" cy="128" r="17" fill="none" stroke="#1b2f66" stroke-width="8"/>
+    <circle cx="104" cy="128" r="17" fill="none" stroke="#ffd60a" stroke-width="8" stroke-dasharray="40 107" transform="rotate(-90 104 128)"/>
+    <circle cx="104" cy="128" r="17" fill="none" stroke="#38bdf8" stroke-width="8" stroke-dasharray="36 107" stroke-dashoffset="-40" transform="rotate(-90 104 128)"/>
+    <rect x="150" y="130" width="9" height="22" rx="2" fill="#ffd60a"/><rect x="164" y="117.9" width="9" height="34.1" rx="2" fill="#38bdf8"/><rect x="178" y="125.6" width="9" height="26.400000000000002" rx="2" fill="#38bdf8"/><rect x="192" y="108" width="9" height="44" rx="2" fill="#ffd60a"/><rect x="206" y="120.1" width="9" height="31.900000000000002" rx="2" fill="#38bdf8"/><rect x="220" y="101.4" width="9" height="50.6" rx="2" fill="#38bdf8"/><rect x="234" y="113.5" width="9" height="38.5" rx="2" fill="#ffd60a"/>
+    <rect x="130" y="170" width="24" height="14" fill="#1a2650"/>
+    <rect x="110" y="184" width="64" height="6" rx="3" fill="#2a3a78"/>
+    <rect x="246" y="64" width="104" height="86" rx="8" fill="#0a1230" stroke="#a78bfa" stroke-width="2"/>
+    <rect x="252" y="70" width="92" height="74" rx="5" fill="url(#scc1)"/>
+    <circle cx="272" cy="100" r="12" fill="none" stroke="#1b2f66" stroke-width="6"/>
+    <circle cx="272" cy="100" r="12" fill="none" stroke="#38bdf8" stroke-width="6" stroke-dasharray="46 76" transform="rotate(-90 272 100)"/>
+    <rect x="292" y="88" width="46" height="6" rx="3" fill="#fff" opacity=".5"/>
+    <rect x="292" y="100" width="34" height="6" rx="3" fill="#ffd60a" opacity=".85"/>
+    <rect x="292" y="112" width="40" height="6" rx="3" fill="#fff" opacity=".3"/>
+    <rect x="258" y="124" width="80" height="10" rx="5" fill="#fff" opacity=".1"/>
+    <rect x="296" y="12" width="46" height="44" rx="12" fill="#2f7bff"/>
+    <text x="319" y="40" text-anchor="middle" font-size="17" font-weight="800" fill="#fff" font-family="Arial,sans-serif">&lt;/&gt;</text></svg></div>
                         <div class="svc-info">
                             <h3>Software <b>Development</b></h3>
                             <p>Powerful Software. Smarter Businesses.</p>
@@ -983,7 +1067,46 @@ body{
                         </div>
                     </button>
                     <button type="button" class="svc-card sc-web" onclick="openServicePage('web')">
-                        <div class="svc-art" data-art="web"></div>
+                        <div class="svc-art" data-art="web"><svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true">
+    <defs>
+      <linearGradient id="bgc2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a6bff"/><stop offset="1" stop-color="#0b1a4a"/></linearGradient>
+      <linearGradient id="scc2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16265a"/><stop offset="1" stop-color="#070d22"/></linearGradient>
+      <filter id="glc2"><feGaussianBlur stdDeviation="9"/></filter>
+    </defs>
+    <ellipse cx="180" cy="125" rx="160" ry="95" fill="#1f6bff" opacity=".26" filter="url(#glc2)"/>
+    <rect x="14" y="10" width="206" height="124" rx="9" fill="#0a1230" stroke="#6ea0ff" stroke-width="2"/>
+    <rect x="19" y="15" width="196" height="114" rx="5" fill="#0d1838"/>
+    <rect x="19" y="15" width="196" height="12" rx="5" fill="#fff" opacity=".08"/>
+    <circle cx="27" cy="21" r="2" fill="#ef4444"/><circle cx="34" cy="21" r="2" fill="#ffd60a"/><circle cx="41" cy="21" r="2" fill="#22c55e"/>
+    <rect x="26" y="34" width="84" height="9" rx="3" fill="#fff" opacity=".85"/>
+    <rect x="26" y="48" width="64" height="5" rx="2.5" fill="#fff" opacity=".35"/>
+    <rect x="26" y="60" width="38" height="12" rx="6" fill="#ffd60a"/>
+    <rect x="124" y="32" width="84" height="46" rx="6" fill="url(#bgc2)"/>
+    <rect x="26" y="90" width="50" height="32" rx="5" fill="#fff" opacity=".08"/><rect x="31" y="95" width="22" height="4" rx="2" fill="#38bdf8"/><rect x="31" y="103" width="38" height="3" rx="1.5" fill="#fff" opacity=".4"/><rect x="82" y="90" width="50" height="32" rx="5" fill="#fff" opacity=".08"/><rect x="87" y="95" width="22" height="4" rx="2" fill="#38bdf8"/><rect x="87" y="103" width="38" height="3" rx="1.5" fill="#fff" opacity=".4"/><rect x="138" y="90" width="50" height="32" rx="5" fill="#fff" opacity=".08"/><rect x="143" y="95" width="22" height="4" rx="2" fill="#38bdf8"/><rect x="143" y="103" width="38" height="3" rx="1.5" fill="#fff" opacity=".4"/>
+    <rect x="104" y="134" width="26" height="12" fill="#1a2650"/>
+    <rect x="86" y="146" width="62" height="5" rx="2.5" fill="#2a3a78"/>
+    <rect x="96" y="156" width="116" height="56" rx="6" fill="#0a1230" stroke="#8fb4ff" stroke-width="2"/>
+    <rect x="101" y="161" width="106" height="46" rx="3" fill="url(#scc2)"/>
+    <rect x="107" y="167" width="46" height="6" rx="3" fill="#fff" opacity=".85"/>
+    <rect x="107" y="178" width="30" height="4" rx="2" fill="#fff" opacity=".35"/>
+    <rect x="107" y="188" width="22" height="8" rx="4" fill="#ffd60a"/>
+    <rect x="160" y="168" width="40" height="28" rx="4" fill="url(#bgc2)"/>
+    <path d="M84 212H224L216 222H92Z" fill="#28365f" stroke="#8fb4ff" stroke-width="1.5"/>
+    <rect x="226" y="40" width="64" height="92" rx="8" fill="#0a1230" stroke="#a78bfa" stroke-width="2"/>
+    <rect x="231" y="46" width="54" height="80" rx="4" fill="url(#scc2)"/>
+    <rect x="236" y="52" width="44" height="26" rx="4" fill="url(#bgc2)"/>
+    <rect x="236" y="84" width="44" height="8" rx="3" fill="#fff" opacity=".14"/>
+    <rect x="236" y="97" width="44" height="8" rx="3" fill="#fff" opacity=".14"/>
+    <rect x="236" y="110" width="26" height="10" rx="5" fill="#ffd60a"/>
+    <rect x="300" y="70" width="44" height="88" rx="9" fill="#0a1230" stroke="#38bdf8" stroke-width="2"/>
+    <rect x="304" y="77" width="36" height="74" rx="5" fill="url(#scc2)"/>
+    <rect x="308" y="82" width="28" height="18" rx="3" fill="url(#bgc2)"/>
+    <rect x="308" y="106" width="28" height="6" rx="3" fill="#fff" opacity=".16"/>
+    <rect x="308" y="116" width="28" height="6" rx="3" fill="#fff" opacity=".16"/>
+    <rect x="308" y="130" width="20" height="9" rx="4.5" fill="#ffd60a"/>
+    <circle cx="322" cy="34" r="17" fill="none" stroke="#38bdf8" stroke-width="2.4"/>
+    <ellipse cx="322" cy="34" rx="7" ry="17" fill="none" stroke="#38bdf8" stroke-width="1.6"/>
+    <line x1="305" y1="34" x2="339" y2="34" stroke="#38bdf8" stroke-width="1.6"/></svg></div>
                         <div class="svc-info">
                             <h3>Website <b>Development</b></h3>
                             <p>Your Business. Your Digital Identity.</p>
@@ -1157,170 +1280,4 @@ body{
                 <!-- 04 · AGENTS -->
                 <div class="tech-category-card">
                     <div class="tech-watermark-num">04</div>
-                    <div class="tech-cat-kicker">04 &nbsp;·&nbsp; AGENTS</div>
-                    <h3 class="tech-cat-heading">Agents for MVPs</h3>
-
-                    <div class="tech-tool-row">
-                        <div class="tech-tool-left">
-                            <div class="tech-tool-icon" style="background:#0f172a;color:#fff;border-color:#0f1727;">⚡</div>
-                            <div>
-                                <div class="tech-tool-name">Bolt</div>
-                                <div class="tech-tool-meta">StackBlitz · Fullstack</div>
-                            </div>
-                        </div>
-                        <div class="tech-pct-ring" data-target-pct="85" style="--tool-pct:0;">
-                            <div class="tech-pct-inner">0%</div>
-                        </div>
-                    </div>
-
-                    <div class="tech-tool-row">
-                        <div class="tech-tool-left">
-                            <div class="tech-tool-icon" style="background:#090d16;color:#fff;border-color:#090d16;font-size:13px;">▲</div>
-                            <div>
-                                <div class="tech-tool-name">Vercel v0</div>
-                                <div class="tech-tool-meta">UI · Deploy</div>
-                            </div>
-                        </div>
-                        <div class="tech-pct-ring" data-target-pct="83" style="--tool-pct:0;">
-                            <div class="tech-pct-inner">0%</div>
-                        </div>
-                    </div>
-
-                    <div class="tech-tool-row">
-                        <div class="tech-tool-left">
-                            <div class="tech-tool-icon" style="color:#ec4899;">♥</div>
-                            <div>
-                                <div class="tech-tool-name">Lovable AI</div>
-                                <div class="tech-tool-meta">GPT Engineer · SaaS</div>
-                            </div>
-                        </div>
-                        <div class="tech-pct-ring" data-target-pct="84" style="--tool-pct:0;">
-                            <div class="tech-pct-inner">0%</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- AUTO-SLIDING 9 REVIEWS AT BOTTOM (NO BUTTONS, ONE APPEARS AND REPLACES PREVIOUS) -->
-            <div class="bottom-single-review-wrap" id="bottomSingleReviewSection">
-                <div class="single-rev-header">
-                    <h3>User Review</h3>
-                    <span class="single-rev-auto-tag">Auto Slide</span>
-                </div>
-                <div class="single-review-box" id="singleReviewBox" aria-live="polite">
-                    <div class="single-rev-top">
-                        <div class="single-rev-user">
-                            <div class="single-rev-avatar" id="singleRevAvatar">SK</div>
-                            <span class="single-rev-name" id="singleRevName">Satyam Kashyap</span>
-                        </div>
-                        <span class="single-rev-stars" id="singleRevStars">★★★★★</span>
-                    </div>
-                    <p class="single-rev-quote" id="singleRevQuote">"SEAOX represents a fresh approach to digital technology. I really appreciate its vision of making useful digital tools accessible to everyone."</p>
-                    <div class="single-rev-foot">
-                        <span id="singleRevCounter">Review 1 of 9</span>
-                        <span>4.4 / 5.0</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="faq-contact-foot">
-                <span>📩 Contact:</span>
-                <a href="mailto:seaoxseaox@gmail.com">seaoxseaox@gmail.com</a>
-            </div>
-        </section>
-    </div>
-
-    <!-- ================= 2. TOOLS TAB ================= -->
-    <div id="toolsPage" class="page-section">
-        <div class="slider-container">
-            <div class="slider-track" id="sliderTrack">
-                <a href="https://github.com/rocksatyamkashyap2010-alt/seaox.-in/releases/download/v1.0/TractorBook-1.0.0.1.apk" download class="slide">
-                    <div class="slide-content">
-                        <div class="slide-icon" style="padding:0;background:white;overflow:hidden"><img src="IMG_20260930_225659.png" alt="Tractor Book" style="width:100%;height:100%;object-fit:cover"></div>
-                        <div class="slide-text"><div class="slide-title">Tractor Book</div><div class="slide-sub">Manage tractor work & accounts.</div><div class="download-badge">Downloading: 1102</div></div>
-                    </div>
-                    <div class="slide-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-                </a>
-                <a href="https://github.com/rocksatyamkashyap2010-alt/seaox.-in/releases/download/v1.0/TractorBook-1.0.0.1.apk" download class="slide image-slide"><img src="Budhau.png" alt="Tractor Book feature"></a>
-                <a href="https://github.com/rocksatyamkashyap2010-alt/seaox.-in/releases/download/v1.0/TractorBook-1.0.0.1.apk" download class="slide image-slide"><img src="Diesel.png" alt="Diesel feature"></a>
-                <a href="https://github.com/rocksatyamkashyap2010-alt/seaox.-in/releases/download/v1.0/TractorBook-1.0.0.1.apk" download class="slide image-slide"><img src="Impliments.png" alt="Implements feature"></a>
-                <a href="https://github.com/rocksatyamkashyap2010-alt/seaox.-in/releases/download/v1.0/TractorBook-1.0.0.1.apk" download class="slide image-slide"><img src="Live%20calculator.png" alt="Live calculator feature"></a>
-                <a href="https://github.com/rocksatyamkashyap2010-alt/seaox.-in/releases/download/v1.0/TractorBook-1.0.0.1.apk" download class="slide image-slide"><img src="Pushpa.png" alt="Tractor Book feature"></a>
-                <a href="https://github.com/rocksatyamkashyap2010-alt/seaox.-in/releases/download/v1.0/TractorBook-1.0.0.1.apk" download class="slide image-slide"><img src="Recipt.png" alt="Receipt feature"></a>
-                <a href="https://github.com/rocksatyamkashyap2010-alt/seaox.-in/releases/download/v1.0/TractorBook-1.0.0.1.apk" download class="slide image-slide"><img src="Reports.png" alt="Reports feature"></a>
-                <a href="https://github.com/rocksatyamkashyap2010-alt/seaox.-in/releases/download/v1.0/TractorBook-1.0.0.1.apk" download class="slide image-slide"><img src="Website%20(1).png" alt="Website feature"></a>
-            </div>
-            <div class="slider-dots" id="sliderDots"></div>
-        </div>
-
-        <div class="grid">
-            <div class="card hero-card" onclick="window.location.href='calculator.html'">
-                <div class="card-inner hero-inner">
-                    <div class="hero-left">
-                        <div class="hero-icon">
-                            <svg viewBox="0 0 36 36" aria-hidden="true">
-                                <rect x="4" y="5" width="28" height="26" rx="4" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
-                                <line x1="11" y1="9" x2="11" y2="27" stroke="#64748b" stroke-width="1.5"/>
-                                <line x1="6" y1="12" x2="30" y2="12" stroke="#475569" stroke-width="1.2"/>
-                                <circle cx="9" cy="12" r="2.2" fill="#f97316"/>
-                                <circle cx="15" cy="12" r="2.2" fill="#f97316"/>
-                                <circle cx="19" cy="12" r="2.2" fill="#f97316"/>
-                                <line x1="6" y1="18" x2="30" y2="18" stroke="#475569" stroke-width="1.2"/>
-                                <circle cx="8" cy="18" r="2.2" fill="#facc15"/>
-                                <circle cx="16" cy="18" r="2.2" fill="#facc15"/>
-                                <circle cx="20" cy="18" r="2.2" fill="#facc15"/>
-                                <line x1="6" y1="24" x2="30" y2="24" stroke="#475569" stroke-width="1.2"/>
-                                <circle cx="14" cy="24" r="2.2" fill="#38bdf8"/>
-                                <circle cx="18" cy="24" r="2.2" fill="#38bdf8"/>
-                                <circle cx="26" cy="24" r="2.2" fill="#38bdf8"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <div class="hero-title">All-in-One Calculator</div>
-                            <div class="hero-sub">Age • Finance • Time • Units • Health</div>
-                        </div>
-                    </div>
-                    <div class="hero-arrow-wrap">
-                        <div class="hero-arrow">→</div>
-                    </div>
-                </div>
-            </div>
-            <a href="pdf-tool.html" class="card"><div class="card-inner"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/><path d="M14 2v6h6" fill="none" stroke="#fff" stroke-width="2"/><path d="M8 13h8M8 17h8M8 9h2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div><div class="card-bottom"><div class="card-title">PDF Maker</div><div class="card-arrow">→</div></div></div></a>
-            <a href="image-compressor.html" class="card"><div class="card-inner"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg></div><div class="card-bottom"><div class="card-title">Photo<br>Compressor</div><div class="card-arrow">→</div></div></div></a>
-            <a href="image-editor.html" class="card"><div class="card-inner"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></div><div class="card-bottom"><div class="card-title">Screenshot<br>Editor</div><div class="card-arrow">→</div></div></div></a>
-            <a href="invoice.html" class="card"><div class="card-inner"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg></div><div class="card-bottom"><div class="card-title">Invoice<br>Generator</div><div class="card-arrow">→</div></div></div></a>
-            <a href="video-editor.html" class="card"><div class="card-inner"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg></div><div class="card-bottom"><div class="card-title">Video Editor</div><div class="card-arrow">→</div></div></div></a>
-            <a href="pdf-protect.html" class="card"><div class="card-inner"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10zm-6-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2  .9 2 2 2z"/></svg></div><div class="card-bottom"><div class="card-title">Protect PDF</div><div class="card-arrow">→</div></div></div></a>
-            <a href="upi-qr.html" class="card"><div class="card-inner"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M3 3h6v6H3V3zm2 2v2h2V5H5zm8-2h6v6h-6V3zm2 2v2h2V5h-2zM3 13h6v6H3v-6zm2 2v2h2v-2H5zm13-2h3v2h-3v-2zm-3 0h2v2h-2v-2zm-3 0h2v2h-2v-2zm6 3h3v2h-3v-2zm-3 0h2v2h-2v-2zm-3 0h2v2h-2v-2zm6 3h3v2h-3v-2zm-3 0h2v2h-2v-2zm-3 0h2v2h-2v-2z"/></svg></div><div class="card-bottom"><div class="card-title">QR Code Maker</div><div class="card-arrow">→</div></div></div></a>
-            <a href="smart-calculator.html" class="card"><div class="card-inner"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 16H7v-2h10v2zm0-4H7v-2h10v2zm0-4H7V9h10v2z"/></svg></div><div class="card-bottom"><div class="card-title">Smart<br>Calculator</div><div class="card-arrow">→</div></div></div></a>
-            <a href="visiting-card.html" class="card"><div class="card-inner"><div class="icon-box">🪪</div><div class="card-bottom"><div class="card-title">Visiting Card<br>Maker</div><div class="card-arrow">→</div></div></div></a>
-            <a href="pdf-translator.html" class="card"><div class="card-inner"><div class="icon-box">🌐</div><div class="card-bottom"><div class="card-title">PDF<br>Translator</div><div class="card-arrow">→</div></div></div></a>
-        </div>
-    </div>
-</div>
-
-<!-- GET IN TOUCH SCREEN (OPENS ON LAPTOP CLICK) -->
-<section id="getInTouchScreen" class="git-screen-overlay" aria-label="Get in Touch">
-    <div class="git-topbar">
-        <button type="button" class="git-back-btn" onclick="closeGetInTouchScreen()">← Back</button>
-        <span class="git-brand-tag">SEAOX</span>
-    </div>
-    <div class="git-scroll-body">
-        <div class="git-container">
-            <div class="git-left-col">
-                <div class="git-pill">✉️ SUPPORT & INQUIRIES</div>
-                <h2 class="git-heading">Get in Touch</h2>
-                <p class="git-subtext">Select Email or WhatsApp below, enter your details, and send your message directly.</p>
-
-                <button type="button" id="selectEmailBox" class="channel-select-card selected-green" onclick="selectSendChannel('email')">
-                    <div class="channel-card-left">
-                        <div class="channel-card-icon">✉️</div>
-                        <div>
-                            <span class="channel-card-label">EMAIL US</span>
-                            <span class="channel-card-value">seaoxseaox@gmail.com</span>
-                        </div>
-                    </div>
-                    <span class="channel-radio-badge" id="emailBadge">Selected</span>
-                </button>
-
-                <button t
+                    <div class="tech-cat-kick
