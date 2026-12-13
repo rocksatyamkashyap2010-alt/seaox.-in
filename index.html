@@ -1,1 +1,3019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="google-site-verification" content="F4oYSxLgAJAQrAjIlFo6aDu8lXRvtVUGuumy43WmbRg" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SEAOX - Tools & Digital Solutions</title>
+<link rel="icon" type="image/jpeg" href="favicon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+<style>
+@property --angle { syntax:"<angle>"; initial-value:0deg; inherits:false; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;background:#f4f8ff;padding:15px 15px 96px;display:flex;flex-direction:column;align-items:center;min-height:100vh;overflow-x:hidden}
+.app-container{width:100%;max-width:500px}
 
+/* SHARED TOP HEADER + GLOSSY SOCIAL ORB ICONS */
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;padding:0 5px;position:relative;z-index:10}
+.header-brand{display:flex;align-items:center;text-decoration:none;cursor:pointer}
+.header-logo-img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.header-logo-text-img{height:34px;width:auto;object-fit:contain;margin:2px 0 0 -6px}
+.header-icons{display:flex;gap:8px;align-items:center}
+.icon-btn{width:39px;height:39px;border-radius:50%;display:flex;justify-content:center;align-items:center;text-decoration:none;position:relative;overflow:hidden;opacity:0;animation:popOut .4s cubic-bezier(.2,.8,.2,1) forwards;transition:transform .16s ease,filter .16s ease}
+.icon-btn::before{content:"";position:absolute;top:2px;left:16%;width:68%;height:44%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,.08) 100%);pointer-events:none}
+.icon-btn:active{transform:scale(.92)}
+.header-icons>*:nth-child(4){animation-delay:.1s}.header-icons>*:nth-child(3){animation-delay:.2s}.header-icons>*:nth-child(2){animation-delay:.3s}.header-icons>*:nth-child(1){animation-delay:.4s}
+@keyframes popOut{0%{opacity:0;transform:translateX(40px) scale(.5)}100%{opacity:1;transform:translateX(0) scale(1)}}
+.icon-btn.insta{background:radial-gradient(circle at 30% 25%,#38bdf8 0%,#2563eb 48%,#9333ea 85%,#ec4899 100%);box-shadow:0 4px 12px rgba(79,70,229,.35),inset 0 -2px 5px rgba(15,23,42,.45)}
+.icon-btn.wa{background:radial-gradient(circle at 30% 25%,#86efac 0%,#22c55e 52%,#15803d 92%);box-shadow:0 0 14px rgba(34,197,94,.48),0 4px 10px rgba(21,128,61,.35),inset 0 -2px 5px rgba(5,46,22,.45)}
+.icon-btn.x{background:radial-gradient(circle at 30% 22%,#6b7280 0%,#1f2937 52%,#090d16 95%);box-shadow:0 4px 11px rgba(15,23,42,.38),inset 0 -2px 5px rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.16)}
+.icon-btn.chat{background:radial-gradient(circle at 30% 22%,#ffffff 0%,#e2e8f0 68%,#cbd5e1 100%);color:#475569;cursor:pointer;box-shadow:0 4px 10px rgba(148,163,184,.28),inset 0 -2px 4px rgba(100,116,139,.25);border:1px solid rgba(255,255,255,.8)}
+.icon-btn.chat::before{background:linear-gradient(180deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.2) 100%)}
+.icon-btn svg{width:20px;height:20px;position:relative;z-index:2;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.icon-btn.insta svg,.icon-btn.wa svg,.icon-btn.x svg{fill:#ffffff}
+.icon-btn.chat svg{width:21px;height:21px;fill:none;stroke:#64748b;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;filter:none}
+
+/* PAGE VIEWS */
+.page-section{display:none;width:100%}
+.page-section.active-page{display:block;animation:pageFade .32s ease}
+@keyframes pageFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ================= HOME PAGE ================= */
+.home-wrapper{background:linear-gradient(180deg,#eef6ff 0%,#ffffff 45%,#e8f3ff 100%);border-radius:26px;overflow:hidden;box-shadow:0 12px 32px rgba(11,59,92,.09);border:1px solid rgba(24,119,242,.12);position:relative;padding-bottom:24px}
+
+/* ===== DARK HERO AREA ===== */
+.home-top-area{
+  padding:22px 18px 22px;
+  position:relative;
+  overflow:hidden;
+  margin-bottom:14px;
+  border-radius:0 0 28px 28px;
+  background:
+    radial-gradient(520px 260px at 92% 0%,rgba(24,119,242,.40),transparent 62%),
+    radial-gradient(420px 260px at 0% 100%,rgba(168,85,247,.28),transparent 62%),
+    linear-gradient(165deg,#070b1f 0%,#050816 60%,#02030a 100%);
+  box-shadow:0 14px 34px rgba(2,6,23,.35);
+}
+.home-glow-bg{position:absolute;top:-30px;right:-30px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(0,191,255,.28) 0%,rgba(24,119,242,.08) 55%,transparent 75%);pointer-events:none}
+
+@keyframes slideFromLeft{0%{opacity:0;transform:translateX(-65px)}100%{opacity:1;transform:translateX(0)}}
+@keyframes slideFromRight{0%{opacity:0;transform:translateX(65px)}100%{opacity:1;transform:translateX(0)}}
+@keyframes glassGlowSweep{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+/* GLASS NEON GLOW EFFECT ON "Innovative • Fast • Reliable" */
+.home-badge{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:2.5px;
+  border-radius:999px;
+  margin-bottom:14px;
+  z-index:1;
+  background:linear-gradient(115deg,#38bdf8,#ec4899,#a855f7,#fb923c,#38bdf8);
+  background-size:250% 250%;
+  animation:slideFromLeft .65s cubic-bezier(.22,1,.36,1) .1s forwards, glassGlowSweep 5s linear infinite;
+  opacity:0;
+  box-shadow:
+    0 0 16px rgba(236,72,153,.45),
+    0 0 28px rgba(56,189,248,.35);
+}
+.home-badge::before{
+  content:"";
+  position:absolute;
+  inset:-6px;
+  border-radius:999px;
+  background:linear-gradient(115deg,rgba(56,189,248,.45),rgba(236,72,153,.5),rgba(168,85,247,.45),rgba(251,146,60,.4));
+  background-size:250% 250%;
+  filter:blur(12px);
+  z-index:-1;
+  animation:glassGlowSweep 5s linear infinite;
+}
+.home-badge-inner{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:linear-gradient(95deg,rgba(12,16,34,.92) 0%,rgba(42,18,46,.82) 55%,rgba(14,22,42,.92) 100%);
+  backdrop-filter:blur(14px) saturate(150%);
+  -webkit-backdrop-filter:blur(14px) saturate(150%);
+  color:#f8fafc;
+  font-size:12px;
+  font-weight:800;
+  padding:6px 14px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.28);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.45);
+  text-shadow:0 0 10px rgba(125,211,252,.55),0 0 16px rgba(244,114,182,.45);
+}
+
+.home-hero-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px;position:relative;z-index:20}
+.home-hero-text{flex:1;min-width:0}
+.home-hero-text h1{font-size:31px;line-height:1.1;font-weight:900;color:#ffffff;letter-spacing:-.6px}
+.home-hero-text h1 span{
+  display:block;margin-top:3px;
+  background:linear-gradient(90deg,#22d3ee 0%,#3b82f6 55%,#a855f7 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+}
+
+/* 3D Rotating SEAOX Orb Pedestal */
+.orb-stage{width:128px;height:142px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;perspective:700px;user-select:none;-webkit-tap-highlight-color:transparent}
+.orb-ring-outer{width:104px;height:104px;border-radius:50%;padding:4px;background:conic-gradient(from 0deg,#00f2fe,#1877F2,#a855f7,#00f2fe);box-shadow:0 0 22px rgba(0,191,255,.55);animation:spin360 6s linear infinite;display:flex;align-items:center;justify-content:center}
+.orb-ring-inner{width:100%;height:100%;border-radius:50%;background:#061a35;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.orb-ring-inner img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.orb-pedestal{width:92px;height:18px;margin-top:6px;border-radius:50%;background:linear-gradient(180deg,#1e90ff,#07254a);box-shadow:0 6px 14px rgba(11,59,92,.45);border:1.5px solid #67e8f9}
+@keyframes spin360{0%{transform:rotateY(0deg) rotateZ(0deg)}100%{transform:rotateY(360deg) rotateZ(360deg)}}
+
+/* ===== 3D GLOSSY GLASS SERVICE BUTTONS ===== */
+.hero-service-btns{display:flex;flex-direction:column;gap:15px;margin-bottom:24px;position:relative;z-index:20}
+.gbtn{
+  position:relative;display:flex;align-items:center;gap:14px;width:100%;
+  padding:15px 18px;border-radius:20px;color:#fff;text-align:left;
+  font-family:Inter,sans-serif;font-size:17px;font-weight:800;letter-spacing:.2px;
+  cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent;
+  background:linear-gradient(180deg,rgba(255,255,255,.24) 0%,rgba(255,255,255,.07) 50%,rgba(255,255,255,.02) 100%);
+  border:1px solid rgba(255,255,255,.32);
+  backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);
+  box-shadow:
+    0 8px 0 -1px var(--gbtn-edge,rgba(20,60,160,.6)),
+    0 16px 26px rgba(0,0,0,.5),
+    0 0 22px var(--gbtn-glow,rgba(47,123,255,.4)),
+    inset 0 2px 1px rgba(255,255,255,.55),
+    inset 0 -10px 18px rgba(0,0,0,.25);
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.gbtn::before{
+  content:"";position:absolute;left:4%;right:4%;top:4px;height:46%;
+  border-radius:16px 16px 40px 40px;
+  background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.03));
+  pointer-events:none;
+}
+.gbtn::after{
+  content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
+  transform:skewX(-20deg);transition:left .6s ease;pointer-events:none;
+}
+.gbtn:hover::after{left:130%}
+.gbtn:hover{transform:translateY(-2px)}
+.gbtn:active{
+  transform:translateY(5px);
+  box-shadow:
+    0 3px 0 -1px var(--gbtn-edge,rgba(20,60,160,.6)),
+    0 8px 14px rgba(0,0,0,.5),
+    0 0 22px var(--gbtn-glow,rgba(47,123,255,.4)),
+    inset 0 2px 1px rgba(255,255,255,.4),
+    inset 0 -10px 18px rgba(0,0,0,.25);
+}
+.gbtn-ico{
+  position:relative;z-index:1;width:40px;height:40px;border-radius:12px;flex-shrink:0;
+  display:grid;place-items:center;font-size:21px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.5);
+}
+.gbtn-txt{position:relative;z-index:1}
+.gbtn-arr{margin-left:auto;position:relative;z-index:1;opacity:.85;font-size:20px;font-weight:900}
+.gbtn.g-soft{--gbtn-glow:rgba(47,123,255,.45);--gbtn-edge:rgba(20,60,160,.65)}
+.gbtn.g-app{--gbtn-glow:rgba(168,85,247,.45);--gbtn-edge:rgba(88,28,135,.65)}
+.gbtn.g-web{--gbtn-glow:rgba(34,211,238,.45);--gbtn-edge:rgba(8,95,120,.65)}
+
+/* Highlights Pill Bar sliding from RIGHT */
+.highlights-bar{background:#fff;border-radius:18px;padding:12px 10px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;box-shadow:0 8px 22px rgba(11,59,92,.08);border:1px solid rgba(24,119,242,.1);margin-bottom:0;opacity:0;animation:slideFromRight .7s cubic-bezier(.22,1,.36,1) .25s forwards;position:relative;z-index:2}
+.hl-item{background:transparent;border:0;text-align:left;font-family:Inter,sans-serif;display:flex;align-items:center;gap:7px;padding:4px 5px;border-right:1px solid #e2e8f0;border-radius:12px;cursor:pointer;transition:background .18s ease,transform .16s ease}
+.hl-item:last-child{border-right:none}
+.hl-item:hover{background:#f0f7ff}
+.hl-item:active{transform:scale(.95);background:#dceeff}
+.hl-icon{width:26px;height:26px;border-radius:8px;background:#e8f3ff;color:#1877F2;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.hl-text{font-size:10.5px;line-height:1.2;color:#334155}
+.hl-text strong{display:block;font-size:11px;color:#081b33;font-weight:800}
+
+/* Why Choose SEAOX + 3D Rotating Laptop Section */
+.why-section{padding:4px 18px 4px;position:relative}
+.why-badge{display:inline-flex;align-items:center;gap:6px;background:#dceeff;color:#1164d8;font-size:12px;font-weight:800;padding:7px 14px;border-radius:20px;margin-bottom:10px;border:1.5px solid rgba(24,119,242,.25);cursor:pointer;box-shadow:0 3px 10px rgba(24,119,242,.12);transition:transform .18s,background .18s}
+.why-badge:active{transform:scale(.95);background:#cbe4ff}
+.why-grid{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.why-copy{flex:1;min-width:0}
+.why-copy h2{font-size:22px;line-height:1.18;font-weight:900;color:#081b33;margin-bottom:8px}
+.why-copy h2 span{color:#1877F2}
+.why-copy p{font-size:12.5px;line-height:1.5;color:#334155;font-weight:500}
+
+/* TRUE 3D Rotating SEAOX Laptop */
+.laptop-stage{width:154px;height:136px;flex-shrink:0;display:flex;align-items:center;justify-content:center;perspective:950px;position:relative;cursor:pointer;border-radius:18px;transition:transform .18s ease,background .18s ease}
+.laptop-stage:hover{background:rgba(24,119,242,.06)}
+.laptop-stage:active{transform:scale(.95)}
+.laptop-360{width:118px;height:92px;position:relative;transform-style:preserve-3d;animation:laptopSpin3D 8.5s linear infinite}
+@keyframes laptopSpin3D{0%{transform:rotateX(12deg) rotateY(0deg)}100%{transform:rotateX(12deg) rotateY(360deg)}}
+.laptop-lid-3d{position:absolute;top:2px;left:4px;width:110px;height:70px;transform-origin:bottom center;transform:rotateX(-10deg) translateZ(6px);transform-style:preserve-3d}
+.laptop-screen{position:absolute;inset:0;background:linear-gradient(145deg,#ffffff,#e6f3ff);border:3px solid #1e293b;border-radius:8px 8px 3px 3px;box-shadow:0 8px 18px rgba(11,59,92,.28);backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;overflow:hidden}
+.laptop-screen::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at top right,rgba(56,189,248,.28),transparent 65%)}
+.laptop-screen-logo{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid #38bdf8;box-shadow:0 0 10px rgba(56,189,248,.6);position:relative;z-index:1}
+.laptop-screen-text{height:14px;width:auto;object-fit:contain;position:relative;z-index:1}
+.laptop-lid-back{position:absolute;inset:0;background:linear-gradient(145deg,#334155,#0f172a);border:2px solid #475569;border-radius:8px 8px 3px 3px;transform:rotateY(180deg);backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.laptop-lid-back span{font-size:10px;font-weight:900;letter-spacing:1.4px;color:#7dd3fc}
+.laptop-base{position:absolute;bottom:4px;left:-4px;width:126px;height:14px;background:linear-gradient(180deg,#cbd5e1 0%,#64748b 65%,#1e293b 100%);border:1px solid rgba(255,255,255,.5);border-radius:3px 3px 9px 9px;transform:translateZ(10px) rotateX(68deg);transform-origin:top center;box-shadow:0 10px 16px rgba(15,23,42,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 8px}
+.laptop-keys{width:88%;height:5px;border-radius:2px;background:repeating-linear-gradient(90deg,#0f172a 0px,#0f172a 4px,#475569 4px,#475569 5px);margin-bottom:1.5px}
+.laptop-trackpad{width:28%;height:3.5px;border-radius:2px;background:rgba(15,23,42,.35)}
+.float-chip{position:absolute;width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.92);border:1px solid #bae6fd;color:#1877F2;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(24,119,242,.15)}
+.chip-cloud{top:4px;left:6px}
+.chip-code{top:44px;left:0}
+.chip-shield{bottom:12px;left:8px}
+
+/* AI Chatbot Button sliding from RIGHT */
+.home-bot-row{display:flex;justify-content:flex-end;margin-top:16px}
+.home-bot-pill{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #bae6fd;border-radius:40px;padding:7px 10px 7px 8px;box-shadow:0 8px 22px rgba(14,165,233,.2);cursor:pointer;text-decoration:none;opacity:0;animation:slideFromRight .75s cubic-bezier(.22,1,.36,1) .4s forwards;transition:transform .2s}
+.home-bot-pill:active{transform:scale(.96)}
+.home-bot-avatar{width:40px;height:40px;border-radius:50%;border:2px solid #38bdf8;padding:1.5px;background:#061a35;position:relative;flex-shrink:0}
+.home-bot-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;animation:seaoxSpin 7s linear infinite}
+.home-bot-avatar::after{content:"";position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:50%;background:#22c55e;border:2px solid #fff}
+.home-bot-label{text-align:left;padding-right:4px}
+.home-bot-label strong{display:block;font-size:13px;font-weight:800;color:#081b33}
+.home-bot-label span{display:block;font-size:11px;color:#64748b;font-weight:600}
+.home-bot-go{width:28px;height:28px;border-radius:50%;background:#1877F2;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
+
+/* ================= BOTTOM SECTION ON HOME PAGE ================= */
+.faq-white-section{margin-top:18px;background:#ffffff;border-radius:26px;padding:22px 16px 20px;box-shadow:0 12px 30px rgba(11,59,92,.08);border:1px solid #e2e8f0}
+.faq-head-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
+.faq-title-wrap h2{font-size:18px;font-weight:900;color:#081b33;line-height:1.25}
+.faq-title-wrap p{font-size:12px;color:#64748b;font-weight:500;margin-top:3px}
+
+.faq-list{display:flex;flex-direction:column;gap:10px}
+.faq-item{background:#ffffff;border:1.5px solid #e2e8f0;border-radius:16px;overflow:hidden;opacity:0;transform:translateY(18px);transition:opacity .42s cubic-bezier(.22,1,.36,1),transform .42s cubic-bezier(.22,1,.36,1),border-color .22s ease,box-shadow .22s ease}
+.faq-item.in-view{opacity:1;transform:translateY(0)}
+.faq-item.open{border-color:#93c5fd;box-shadow:0 6px 18px rgba(24,119,242,.09)}
+.faq-q-btn{width:100%;background:#ffffff;border:0;padding:14px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;font-family:Inter,sans-serif;cursor:pointer;transition:background .18s ease}
+.faq-q-btn:active{background:#f8fafc}
+.faq-q-left{display:flex;align-items:flex-start;gap:9px;min-width:0}
+.faq-q-num{width:23px;height:23px;border-radius:7px;background:#eff6ff;color:#1877F2;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.faq-item.open .faq-q-num{background:#1877F2;color:#ffffff}
+.faq-q-text{font-size:13.5px;font-weight:800;color:#0f172a;line-height:1.38}
+.faq-chevron{width:26px;height:26px;border-radius:50%;background:#f1f5f9;color:#1877F2;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .28s cubic-bezier(.22,1,.36,1),background .2s ease,color .2s ease}
+.faq-item.open .faq-chevron{transform:rotate(180deg);background:#1877F2;color:#ffffff}
+
+.faq-a-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s cubic-bezier(.22,1,.36,1)}
+.faq-item.open .faq-a-wrap{grid-template-rows:1fr}
+.faq-a-inner{overflow:hidden}
+.faq-a-body{padding:0 14px 14px 46px;font-size:13px;line-height:1.58;color:#334155;font-weight:500;opacity:0;transform:translateY(-4px);transition:opacity .25s ease .05s,transform .25s ease .05s}
+.faq-item.open .faq-a-body{opacity:1;transform:translateY(0)}
+
+/* ================= DELIVER PRODUCTS 10X + SCROLL PERCENTAGE TOOL CARDS AT BOTTOM ================= */
+.mvp-showcase-block{margin-top:18px;padding-top:16px;border-top:1.5px dashed #cbd5e1;display:flex;flex-direction:column;gap:14px}
+.mvp-hero-header{text-align:center;padding:4px 4px 2px}
+.mvp-hero-title{font-size:24px;line-height:1.16;font-weight:900;color:#0f172a;letter-spacing:-.4px;margin-bottom:8px}
+.mvp-hero-sub{font-size:13px;line-height:1.48;color:#334155;font-weight:500}
+
+.tech-category-card{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(180deg,#f7f9ff 0%,#ffffff 100%);
+  border:1.5px solid #e6ecff;
+  border-radius:20px;
+  padding:18px 16px 14px;
+  box-shadow:0 8px 22px rgba(37,99,235,.05);
+}
+.tech-watermark-num{
+  position:absolute;
+  right:8px;
+  bottom:-14px;
+  font-size:88px;
+  font-weight:900;
+  line-height:1;
+  color:rgba(148,163,184,.14);
+  pointer-events:none;
+  user-select:none;
+}
+.tech-cat-kicker{
+  font-size:10.5px;
+  font-weight:800;
+  letter-spacing:2.4px;
+  text-transform:uppercase;
+  color:#94a3b8;
+  margin-bottom:6px;
+}
+.tech-cat-heading{
+  font-size:21px;
+  line-height:1.16;
+  font-weight:900;
+  color:#0f172a;
+  margin-bottom:14px;
+  max-width:260px;
+}
+.tech-tool-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:13px 0;
+  border-top:1px solid #eef2f7;
+  position:relative;
+  z-index:1;
+}
+.tech-tool-row:first-of-type{
+  border-top:0;
+  padding-top:4px;
+}
+.tech-tool-left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0;
+}
+.tech-tool-icon{
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  background:#ffffff;
+  border:1px solid #e2e8f0;
+  box-shadow:0 3px 10px rgba(15,23,42,.05);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  font-size:18px;
+  font-weight:900;
+}
+.tech-tool-name{
+  font-size:15px;
+  font-weight:800;
+  color:#0f172a;
+  line-height:1.25;
+}
+.tech-tool-meta{
+  font-size:12px;
+  color:#64748b;
+  font-weight:500;
+  margin-top:2px;
+}
+.tech-pct-ring{
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  flex-shrink:0;
+  background:conic-gradient(#1d6fe8 calc(var(--tool-pct, 0) * 1%), #dce7f8 0);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:4.5px;
+}
+.tech-pct-inner{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  background:#f8faff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:12.5px;
+  font-weight:800;
+  color:#1d6fe8;
+}
+
+/* 1. STARTUP, 2. SMALL, 3. ENTERPRISE, 4. AGENCY BUSINESS AT PAGE BOTTOM */
+.bottom-business-block{margin-top:16px;padding-top:14px;border-top:1.5px dashed #cbd5e1;display:flex;flex-direction:column;gap:11px}
+.bottom-biz-card{background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:16px;padding:14px 15px}
+.bottom-biz-num{font-size:16px;font-weight:900;color:#1877F2;line-height:1.1;margin-bottom:4px}
+.bottom-biz-title{font-size:17px;font-weight:900;color:#081b33;line-height:1.25;margin-bottom:6px}
+.bottom-biz-desc{font-size:13px;line-height:1.56;color:#334155;font-weight:500}
+
+/* AUTO-SLIDING SINGLE-REVIEW AT BOTTOM (NO BUTTONS, ONE APPEARS AND REPLACES PREVIOUS) */
+.bottom-single-review-wrap{margin-top:16px;padding-top:14px;border-top:1.5px dashed #cbd5e1;display:flex;flex-direction:column;gap:10px}
+.single-rev-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.single-rev-header h3{font-size:16px;font-weight:900;color:#081b33}
+.single-rev-auto-tag{font-size:11px;font-weight:700;color:#1877F2;background:#eff6ff;padding:4px 9px;border-radius:999px}
+.single-review-box{
+  background:#f8fafc;
+  border:1.5px solid #dbeafe;
+  border-radius:16px;
+  padding:14px 15px;
+  opacity:1;
+  transform:translateX(0);
+  transition:opacity .26s ease,transform .32s cubic-bezier(.22,1,.36,1);
+}
+.single-review-box.swapping{
+  opacity:0;
+  transform:translateX(-28px);
+}
+.single-rev-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+.single-rev-user{display:flex;align-items:center;gap:9px;min-width:0}
+.single-rev-avatar{width:32px;height:32px;border-radius:50%;background:#1877F2;color:#ffffff;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.single-rev-name{font-size:13.5px;font-weight:800;color:#0f172a}
+.single-rev-stars{color:#f59e0b;font-size:13px;letter-spacing:1px;flex-shrink:0}
+.single-rev-quote{font-size:13px;line-height:1.55;color:#334155;font-weight:500}
+.single-rev-foot{margin-top:8px;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#64748b;font-weight:700}
+
+.faq-contact-foot{margin-top:14px;padding:11px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12.5px;font-weight:700;color:#0f172a}
+.faq-contact-foot a{color:#1877F2;text-decoration:none;font-weight:800}
+
+/* ================= TOOLS TAB ================= */
+.slider-container{width:100%;overflow:hidden;border-radius:20px;position:relative;margin-bottom:20px;box-shadow:0 8px 20px #0000001a;background:#FFD700}
+.slider-track{display:flex;transition:transform .6s ease-in-out;width:100%;align-items:stretch}
+.slide{min-width:100%;background:#FFD700;padding:20px 15px;display:flex;align-items:center;text-decoration:none;position:relative;overflow:hidden}
+.slide::after{content:"";position:absolute;top:0;right:-50px;width:150px;height:100%;background:#0B3B5C;border-radius:100px 0 0 40px;z-index:1}
+.slide.image-slide{padding:0;background:#fff;justify-content:center;align-items:center;height:220px}
+.slide.image-slide::after{display:none}
+.slide.image-slide img{width:100%;height:100%;object-fit:contain;display:block}
+.slide-content{display:flex;align-items:center;width:100%;position:relative;z-index:2;gap:15px;padding-right:60px}
+.slide-icon{width:85px;height:85px;background:#FFF8B0;border-radius:50%;display:flex;justify-content:center;align-items:center;flex-shrink:0;font-size:40px;box-shadow:0 4px 10px #0000001a;overflow:hidden}
+.slide-text{flex:1;display:flex;flex-direction:column}
+.slide-title{font-size:22px;font-weight:800;color:#0B3B5C;margin-bottom:5px}
+.slide-sub{font-size:13px;color:#0B3B5C;line-height:1.3;font-weight:500;opacity:.9}
+.download-badge{display:inline-block;background:#0B3B5C1a;color:#0B3B5C;font-size:11px;font-weight:700;padding:5px 10px;border-radius:12px;margin-top:8px;width:fit-content}
+.slide-arrow{position:absolute;right:15px;top:50%;transform:translateY(-50%);width:40px;height:40px;background:#ffffff1a;border:2px solid #ffffff33;border-radius:50%;display:flex;justify-content:center;align-items:center;z-index:3}
+.slide-arrow svg{width:20px;height:20px;fill:white}
+.slider-dots{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:5}
+.dot{width:6px;height:6px;background:#0B3B5C4d;border-radius:50%;transition:.3s}
+.dot.active{background:#0B3B5C;width:15px;border-radius:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;width:100%}
+.card{border-radius:18px;text-decoration:none;min-height:125px;opacity:0;transform:translateY(50px);background:conic-gradient(from var(--angle),#FFD700,#00BFFF,#FFD700);padding:3px;animation:slideUpFade .8s cubic-bezier(.2,.8,.2,1) forwards,rotateBorder 3s linear infinite}
+.card-inner{background:#fff;border-radius:15px;width:100%;height:100%;padding:15px;display:flex;flex-direction:column;justify-content:space-between}
+.card:active .card-inner{background:#f5f5f5}
+@keyframes rotateBorder{to{--angle:360deg}}@keyframes slideUpFade{to{opacity:1;transform:translateY(0)}}
+.card:nth-child(1){animation-delay:.1s,0s}.card:nth-child(2){animation-delay:.2s,0s}.card:nth-child(3){animation-delay:.3s,0s}.card:nth-child(4){animation-delay:.4s,0s}.card:nth-child(5){animation-delay:.5s,0s}.card:nth-child(6){animation-delay:.6s,0s}.card:nth-child(7){animation-delay:.7s,0s}.card:nth-child(8){animation-delay:.8s,0s}.card:nth-child(9){animation-delay:.9s,0s}.card:nth-child(10){animation-delay:1s,0s}.card:nth-child(11){animation-delay:1.1s,0s}
+.icon-box{width:40px;height:40px;background:#E3F2FD;border-radius:10px;display:flex;justify-content:center;align-items:center;margin-bottom:10px;font-size:20px}
+.icon-box svg{width:22px;height:22px;fill:#1877F2}
+.card-bottom{display:flex;justify-content:space-between;align-items:flex-end}
+.card-title{font-size:14px;font-weight:700;color:#111;line-height:1.2}
+.card-arrow{color:#1877F2;font-size:16px;font-weight:bold}
+
+/* GLOSSY ALL-IN-ONE CALCULATOR BANNER CARD */
+.hero-card{grid-column:span 2;min-height:92px;cursor:pointer;background:linear-gradient(90deg,#38bdf8 0%,#22d3ee 48%,#eab308 100%);padding:3px;border-radius:18px;box-shadow:0 8px 20px rgba(14,116,144,.22);animation:slideUpFade .8s cubic-bezier(.2,.8,.2,1) .1s forwards;opacity:0;transform:translateY(50px)}
+.hero-inner{background:linear-gradient(180deg,#1e6288 0%,#0b3b5c 52%,#07253b 100%)!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;padding:12px 15px!important;border-radius:15px!important;position:relative;overflow:hidden}
+.hero-inner::before{content:"";position:absolute;top:0;left:0;right:0;height:46%;background:linear-gradient(180deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 100%);pointer-events:none}
+.hero-left{display:flex;align-items:center;gap:12px;position:relative;z-index:2;min-width:0}
+.hero-icon{width:54px;height:54px;border-radius:12px;background:linear-gradient(145deg,#1e293b,#0f172a);border:2.5px solid #facc15;box-shadow:0 0 12px rgba(56,189,248,.55),inset 0 1px 2px rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hero-icon svg{width:34px;height:34px;display:block}
+.hero-title{color:#ffffff;font-size:16.5px;font-weight:800;letter-spacing:-.2px;text-shadow:0 2px 4px rgba(0,0,0,.4)}
+.hero-sub{color:#e2e8f0;font-size:11.5px;font-weight:500;margin-top:3px;letter-spacing:.1px}
+.hero-arrow-wrap{width:42px;height:42px;border-radius:50%;border:2px solid rgba(250,204,21,.75);display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;z-index:2;box-shadow:0 0 12px rgba(250,204,21,.35)}
+.hero-arrow{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fef08a 0%,#facc15 58%,#ca8a04 100%);color:#1e293b;font-size:18px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+
+/* BOTTOM NAVIGATION BAR: SKY BLUE BUTTONS + YELLOW-BLUE ANIMATED BORDER */
+.bottom-nav-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:calc(100% - 30px);max-width:470px;height:58px;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border:1px solid rgba(14,165,233,.22);border-radius:30px;box-shadow:0 8px 26px rgba(11,59,92,.14);display:flex;align-items:center;justify-content:space-around;gap:12px;padding:6px 10px;z-index:2500}
+.nav-border-wrap{flex:1;max-width:185px;height:44px;border-radius:22px;padding:2.5px;background:conic-gradient(from var(--angle),#FFD700,#1877F2,#00BFFF,#FFD700);animation:rotateBorder 2.6s linear infinite;display:flex}
+.nav-tab-btn{width:100%;height:100%;border:0;background:linear-gradient(135deg,#e0f4ff,#bae6fd);border-radius:19.5px;display:flex;align-items:center;justify-content:center;gap:8px;font-family:Inter,sans-serif;font-size:14px;font-weight:800;color:#0369a1;cursor:pointer;transition:background .2s ease,color .2s ease,transform .15s ease}
+.nav-tab-btn svg{width:19px;height:19px;fill:currentColor}
+.nav-tab-btn:active{transform:scale(.96)}
+.nav-tab-btn.active-tab{background:linear-gradient(135deg,#38bdf8,#1877F2);color:#ffffff;box-shadow:0 3px 10px rgba(24,119,242,.28)}
+body.ai-chat-open .bottom-nav-bar,body.reviews-screen-open .bottom-nav-bar,body.git-screen-open .bottom-nav-bar{display:none}
+
+/* ================= GET IN TOUCH (LAPTOP CLICK) SCREEN ================= */
+.git-screen-overlay{display:none;position:fixed;inset:0;width:100%;height:100%;background:linear-gradient(180deg,#061633 0%,#0b2859 55%,#0f3775 100%);z-index:2900;flex-direction:column;opacity:0;transform:scale(.97);transition:opacity .24s ease,transform .24s ease}
+.git-screen-overlay.open{display:flex;opacity:1;transform:scale(1)}
+.git-topbar{flex-shrink:0;padding:14px 16px;padding-top:max(14px,env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(147,197,253,.18);background:rgba(6,22,51,.75);backdrop-filter:blur(10px)}
+.git-back-btn{border:1px solid rgba(147,197,253,.35);background:rgba(255,255,255,.08);color:#fff;font-family:Inter,sans-serif;font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer}
+.git-back-btn:active{background:rgba(255,255,255,.18)}
+.git-brand-tag{font-size:12px;font-weight:800;letter-spacing:.6px;color:#93c5fd;text-transform:uppercase}
+.git-scroll-body{flex:1;min-height:0;overflow-y:auto;padding:20px 16px 34px;-webkit-overflow-scrolling:touch}
+.git-container{width:100%;max-width:780px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:680px){.git-container{grid-template-columns:1fr 1.15fr;align-items:start}}
+
+.git-left-col{display:flex;flex-direction:column;gap:12px}
+.git-pill{display:inline-flex;align-items:center;gap:6px;width:fit-content;padding:5px 11px;border-radius:999px;background:rgba(59,130,246,.18);border:1px solid rgba(147,197,253,.28);color:#bfdbfe;font-size:11px;font-weight:700;letter-spacing:.5px}
+.git-heading{font-size:28px;font-weight:900;color:#fff;letter-spacing:-.4px;line-height:1.15}
+.git-subtext{font-size:13.5px;line-height:1.55;color:#cbd5e1}
+
+.channel-select-card{width:100%;text-align:left;border:1.5px solid rgba(147,197,253,.28);background:rgba(15,42,88,.72);border-radius:14px;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;font-family:Inter,sans-serif;transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .15s ease}
+.channel-select-card:active{transform:scale(.98)}
+.channel-card-left{display:flex;align-items:center;gap:12px;min-width:0}
+.channel-card-icon{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.1);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.channel-card-label{display:block;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#93c5fd}
+.channel-card-value{display:block;font-size:13.5px;font-weight:700;color:#fff;margin-top:2px;overflow-wrap:anywhere}
+.channel-radio-badge{font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.1);color:#cbd5e1;flex-shrink:0}
+
+.channel-select-card.selected-green{background:linear-gradient(135deg,#15803d,#16a34a);border-color:#4ade80;box-shadow:0 8px 22px rgba(22,163,74,.38)}
+.channel-select-card.selected-green .channel-card-icon{background:rgba(255,255,255,.22)}
+.channel-select-card.selected-green .channel-card-label{color:#dcfce7}
+.channel-select-card.selected-green .channel-card-value{color:#ffffff}
+.channel-select-card.selected-green .channel-radio-badge{background:#ffffff;color:#15803d}
+
+.git-form-card{background:rgba(15,42,88,.72);border:1.5px solid rgba(147,197,253,.28);border-radius:18px;padding:18px 16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.git-field{display:flex;flex-direction:column;gap:5px}
+.git-field label{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#bfdbfe}
+.git-field input,.git-field textarea{width:100%;padding:11px 13px;border-radius:11px;border:1.5px solid rgba(147,197,253,.28);background:rgba(9,28,62,.85);color:#fff;font-family:Inter,sans-serif;font-size:14px;outline:none}
+.git-field input::placeholder,.git-field textarea::placeholder{color:#94a3b8}
+.git-field input:focus,.git-field textarea:focus{border-color:#38bdf8;background:rgba(12,36,78,.98)}
+.git-field textarea{min-height:84px;resize:none}
+.git-send-btn{width:100%;border:0;border-radius:12px;padding:13px 16px;background:#ffffff;color:#081b33;font-family:Inter,sans-serif;font-size:14.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 18px rgba(0,0,0,.22);transition:transform .15s ease,background .15s ease}
+.git-send-btn:active{transform:scale(.98);background:#e2e8f0}
+
+/* ================= FULL-SCREEN WHITE REVIEWS VIEW ================= */
+.reviews-white-screen{display:none;position:fixed;inset:0;width:100%;height:100%;background:#ffffff;z-index:2800;flex-direction:column;opacity:0;transform:translateY(14px);transition:opacity .24s ease,transform .24s ease}
+.reviews-white-screen.open{display:flex;opacity:1;transform:translateY(0)}
+.reviews-screen-topbar{flex-shrink:0;background:#ffffff;border-bottom:1px solid #e5e7eb;padding:14px 16px;padding-top:max(14px,env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.reviews-back-btn{border:1px solid #e2e8f0;background:#f8fafc;color:#0f172a;font-family:Inter,sans-serif;font-size:13.5px;font-weight:700;padding:8px 13px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.reviews-back-btn:active{background:#e2e8f0}
+.reviews-screen-title-wrap{text-align:right}
+.reviews-screen-title-wrap h2{font-size:16px;font-weight:800;color:#0f172a;line-height:1.2}
+.reviews-screen-title-wrap span{font-size:11.5px;font-weight:600;color:#16a34a}
+.reviews-screen-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:18px 16px 36px;background:#ffffff;-webkit-overflow-scrolling:touch}
+.reviews-screen-inner{width:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.reviews-summary-card{background:#f8fafc;border:1px solid #e5e7eb;border-radius:16px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.reviews-score-big{font-size:26px;font-weight:900;color:#0f172a;line-height:1}
+.reviews-score-sub{font-size:12px;color:#475569;margin-top:4px;font-weight:500}
+.reviews-rating-pill{text-align:right}
+.reviews-rating-stars{color:#f59e0b;font-size:14px;letter-spacing:1px;display:block}
+.reviews-rating-note{font-size:11.5px;color:#64748b;font-weight:600;margin-top:2px;display:block}
+
+.real-review-item{background:#ffffff;border:1px solid #e5e7eb;border-radius:16px;padding:15px 16px;box-shadow:0 2px 8px rgba(15,23,42,.03);transform:translateX(0);opacity:1;transition:transform .34s cubic-bezier(.22,1,.36,1),opacity .28s ease}
+.real-review-item.slide-out-right{transform:translateX(115%);opacity:0}
+.real-review-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.real-review-user{display:flex;align-items:center;gap:10px;min-width:0}
+.real-review-avatar{width:36px;height:36px;border-radius:50%;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.real-review-name-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.real-review-name{font-size:14px;font-weight:800;color:#0f172a}
+.real-review-badge{font-size:10.5px;font-weight:700;color:#15803d;background:#dcfce7;padding:2px 7px;border-radius:999px}
+.real-review-stars{color:#f59e0b;font-size:13px;letter-spacing:1px;flex-shrink:0}
+.real-review-quote{font-size:13.5px;line-height:1.58;color:#334155;font-weight:400}
+
+/* MODALS */
+.modal-overlay{display:none;position:fixed;inset:0;width:100%;height:100%;background:#00000000;z-index:1000;justify-content:center;align-items:center;padding:15px;backdrop-filter:blur(0px);transition:background .28s cubic-bezier(.22,1,.36,1),backdrop-filter .28s cubic-bezier(.22,1,.36,1)}
+.modal-overlay.is-visible{background:#000000b8;backdrop-filter:blur(4px)}
+.modal-content{background:#fff;width:100%;max-width:380px;border-radius:18px;padding:25px 20px 20px;text-align:center;position:relative;max-height:90vh;overflow-y:auto;transform:translate3d(var(--origin-x,0px),var(--origin-y,0px),0) scale(.22);opacity:0;transform-origin:var(--transform-origin,center center);transition:transform .34s cubic-bezier(.18,.92,.25,1),opacity .22s ease}
+.modal-overlay.is-visible .modal-content{transform:translate3d(0px,0px,0) scale(1);opacity:1}
+.modal-overlay.is-closing .modal-content{transform:translate3d(var(--origin-x,0px),var(--origin-y,0px),0) scale(.22);opacity:0;transition:transform .24s cubic-bezier(.4,0,.6,1),opacity .18s ease}
+.close-btn{position:absolute;top:8px;right:14px;font-size:26px;font-weight:bold;color:#999;cursor:pointer;line-height:1;border:0;background:none}
+.modal-content h2{color:#111;font-size:22px;margin-bottom:6px}
+.modal-content p{color:#666;font-size:14px;margin-bottom:16px;font-weight:500;line-height:1.5}
+.support-link{color:#1877F2;font-weight:800;text-decoration:underline;cursor:pointer;display:inline-block;margin-top:5px}
+#contactForm{display:flex;flex-direction:column;gap:10px;text-align:left;margin-top:15px}
+#contactForm label{font-size:12px;font-weight:700;color:#444;margin-bottom:-4px;margin-left:2px}
+#contactForm input,#contactForm select,#contactForm textarea{width:100%;padding:12px 14px;border:1.5px solid #e3e6ea;border-radius:10px;font-family:Inter,sans-serif;font-size:14px;outline:none;background:#f9fafb;color:#111}
+#contactForm input:focus,#contactForm select:focus,#contactForm textarea:focus{border-color:#1877F2;background:#fff;box-shadow:0 0 0 3px #1877F21f}
+#contactForm textarea{resize:none;min-height:72px;line-height:1.4}
+#contactForm select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='%23666'><path d='M7 10l5 5 5-5z'/></svg>");background-repeat:no-repeat;background-position:right 14px center;padding-right:34px}
+.send-msg-btn,.email-msg-btn{display:block;width:100%;color:white;padding:14px;border-radius:12px;font-size:15px;font-weight:700;border:0;cursor:pointer;margin-top:6px;font-family:Inter,sans-serif}
+.send-msg-btn{background:linear-gradient(135deg,#25D366,#128C7E);box-shadow:0 4px 12px #25D36659}
+.email-msg-btn{background:linear-gradient(135deg,#FF4B4B,#D50000);box-shadow:0 4px 12px #d5000059}
+.about-modal-content{background:#fff;width:100%;max-width:420px;border-radius:20px;position:relative;box-shadow:0 15px 35px #0003;display:flex;flex-direction:column;max-height:90vh;overflow:hidden;transform:translate3d(var(--origin-x,0px),var(--origin-y,0px),0) scale(.22);opacity:0;transform-origin:var(--transform-origin,center center);transition:transform .34s cubic-bezier(.18,.92,.25,1),opacity .22s ease}
+.modal-overlay.is-visible .about-modal-content{transform:translate3d(0px,0px,0) scale(1);opacity:1}
+.modal-overlay.is-closing .about-modal-content{transform:translate3d(var(--origin-x,0px),var(--origin-y,0px),0) scale(.22);opacity:0;transition:transform .24s cubic-bezier(.4,0,.6,1),opacity .18s ease}
+.about-header{background:#fff;padding:25px 20px 15px;text-align:center;position:relative;border-bottom:4px solid #FFD700;flex-shrink:0}
+.about-header-brand{display:flex;justify-content:center;align-items:center;margin-bottom:8px}
+.about-logo-img{width:55px;height:55px;border-radius:50%;object-fit:cover}
+.about-logo-text-img{height:44px;width:auto;object-fit:contain;margin-left:-8px}
+.about-header p{color:#0B3B5C;font-size:14px;font-weight:600;margin:0}
+.about-exit-btn{position:absolute;top:15px;right:15px;background:#f1f1f1;border:0;color:#555;width:30px;height:30px;border-radius:50%;font-size:16px;display:flex;justify-content:center;align-items:center;cursor:pointer}
+.about-scroll-area{padding:20px 25px 28px;overflow-y:auto;flex:1;min-height:0;text-align:left;color:#333;font-size:14px;line-height:1.6}
+.about-scroll-area h2{font-size:18px;color:#0B3B5C;margin:20px 0 10px;border-bottom:2px solid #FFF8B0;padding-bottom:5px;display:inline-block}
+.about-scroll-area h3{font-size:15px;color:#0B3B5C;margin:15px 0 5px}
+.about-scroll-area p{margin-bottom:12px}.about-scroll-area ul{margin-left:20px;margin-bottom:15px}.about-scroll-area li{margin-bottom:6px;font-weight:500}
+.highlight-box{background:#FFF8B0;border-left:4px solid #FFD700;padding:10px 15px;border-radius:0 8px 8px 0;margin:15px 0;font-weight:600;color:#0B3B5C;font-style:italic}
+
+/* HIGHLIGHT FEATURE PROMPT POPUP */
+.feature-prompt-box{background:linear-gradient(180deg,#f7fbff 0%,#ffffff 100%);width:100%;max-width:390px;border-radius:22px;padding:24px 20px 20px;text-align:center;position:relative;border:1.5px solid rgba(24,119,242,.2);box-shadow:0 20px 44px rgba(11,59,92,.24);transform:translate3d(var(--origin-x,0px),var(--origin-y,0px),0) scale(.22);opacity:0;transform-origin:var(--transform-origin,center center);transition:transform .36s cubic-bezier(.18,.94,.25,1),opacity .22s ease}
+.modal-overlay.is-visible .feature-prompt-box{transform:translate3d(0px,0px,0) scale(1);opacity:1}
+.modal-overlay.is-closing .feature-prompt-box{transform:translate3d(var(--origin-x,0px),var(--origin-y,0px),0) scale(.22);opacity:0;transition:transform .24s cubic-bezier(.4,0,.6,1),opacity .18s ease}
+.feature-prompt-icon{width:54px;height:54px;margin:0 auto 12px;border-radius:16px;background:#e0efff;color:#1877F2;font-size:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(24,119,242,.15)}
+.feature-prompt-box h2{color:#081b33;font-size:20px;font-weight:800;margin-bottom:10px}
+.feature-prompt-box p{color:#334155;font-size:14px;line-height:1.6;margin-bottom:18px;font-weight:500}
+.feature-prompt-btn{width:100%;padding:12px 16px;border:0;border-radius:12px;background:linear-gradient(135deg,#1877F2,#0ea5e9);color:#fff;font-family:Inter,sans-serif;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(24,119,242,.28);transition:transform .16s ease}
+.feature-prompt-btn:active{transform:scale(.97)}
+
+/* WHY CHOOSE SEAOX MODAL */
+.why-modal-list{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:10px}
+.why-modal-list li{background:#f4f9ff;border:1px solid #dbeafe;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.45;color:#1e293b;margin:0}
+.why-modal-list li strong{color:#0B3B5C}
+.why-contact-box{display:flex!important;flex-direction:column!important;gap:6px!important;visibility:visible!important;opacity:1!important;background:#eef6ff;border:1px solid #bfdbfe;border-radius:12px;padding:12px 14px;font-size:13.5px;font-weight:700;color:#0B3B5C;line-height:1.5;flex-shrink:0}
+.why-contact-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px;visibility:visible!important;opacity:1!important}
+.why-contact-box a{color:#1877F2;text-decoration:none;font-weight:800;visibility:visible!important;opacity:1!important}
+
+/* SEAOX ASSISTANT */
+:root{--seaox-sky:#38bdf8;--seaox-sky-soft:#e0f5ff;--seaox-ink:#111827}
+@keyframes seaoxSpin{to{transform:rotate(360deg)}}
+.ai-chat-panel{display:none;position:fixed;left:0;top:0;width:100%;height:100%;background:#fff;z-index:3000;overflow:hidden;flex-direction:column;transform:translate3d(0,24px,0) scale(.97);transform-origin:center bottom;opacity:0;will-change:transform,opacity;transition:transform .22s cubic-bezier(.22,1,.36,1),opacity .18s ease}
+.ai-chat-panel.panel-expanded{transform:translate3d(0,0,0) scale(1);opacity:1}
+.ai-chat-header{flex-shrink:0;background:#fff;color:var(--seaox-ink);padding:12px 16px;display:flex;align-items:center;gap:11px;padding-top:max(12px,env(safe-area-inset-top));border-bottom:1px solid #edf0f2;z-index:2}
+.ai-chat-header img{width:42px;height:42px;border-radius:50%;object-fit:cover;animation:seaoxSpin 7s linear infinite;border:2px solid var(--seaox-sky)}
+.ai-chat-heading{flex:1;font-size:17px;font-weight:800;color:#111}.ai-chat-heading small{display:block;font-size:12px;font-weight:500;color:#68727d;margin-top:2px;opacity:1}
+.ai-chat-close{border:0;background:#f3f4f6;color:#222;font-size:28px;cursor:pointer;width:36px;height:36px;border-radius:50%;flex-shrink:0}
+.ai-chat-messages{flex:1;min-height:0;overflow-y:auto;padding:16px;background:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:12px;-webkit-overflow-scrolling:touch}
+.ai-message{padding:12px 15px;border-radius:17px;max-width:90%;font-size:15px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.ai-bot{background:var(--seaox-sky-soft);color:#111;align-self:flex-start;border:1px solid #b9e8fb;box-shadow:none}
+.ai-user{background:#fff;color:#111;align-self:flex-end;border:1px solid #d9dde2}
+.ai-thinking{display:inline-flex;align-items:center;gap:8px;background:#f0f9ff;border:1px solid #bae6fd;color:#0369a1;font-size:13.5px;font-weight:600;padding:10px 14px;border-radius:16px;align-self:flex-start}
+.ai-thinking-dots{display:inline-flex;gap:4px}
+.ai-thinking-dots span{width:6px;height:6px;border-radius:50%;background:#0284c7;animation:seaoxBounce 1.2s infinite ease-in-out}
+.ai-thinking-dots span:nth-child(2){animation-delay:.2s}
+.ai-thinking-dots span:nth-child(3){animation-delay:.4s}
+@keyframes seaoxBounce{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-4px);opacity:1}}
+.ai-quick-wrap{display:flex;flex-wrap:wrap;gap:8px}
+.ai-quick{padding:9px 13px;border:1px solid var(--seaox-sky);background:#fff;color:#111;border-radius:22px;font-size:13px;cursor:pointer}
+.ai-chat-input-area{flex-shrink:0;display:flex;align-items:flex-end;gap:9px;padding:10px 13px;background:#fff;border-top:1px solid #edf0f2;z-index:2}
+.ai-input-shell{flex:1;min-width:0;display:flex;align-items:flex-end;background:#fff;border:1px solid #d9dde2;border-radius:27px;padding:6px 7px 6px 16px;box-shadow:none}
+#aiUserInput{flex:1;min-width:0;max-height:110px;min-height:38px;resize:none;border:0;background:transparent;padding:9px 2px;outline:none;font:16px/1.4 Inter,sans-serif;color:#111}
+#aiUserInput::placeholder{color:#858b93}
+#aiSendBtn{flex:0 0 42px;width:42px;height:42px;border:0;border-radius:50%;background:var(--seaox-sky);color:#fff;font-size:21px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,transform .2s}
+#aiSendBtn:active{transform:scale(.92);background:#0ea5e9}
+.ai-support{flex-shrink:0;text-align:center;padding:8px;background:#fff;color:#777;font-size:12px;padding-bottom:max(8px,env(safe-area-inset-bottom));z-index:2}
+.ai-support a{color:#0ea5e9;font-weight:700;text-decoration:none}
+body.ai-chat-open{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.home-bot-avatar img,.ai-chat-header img,.ai-thinking-dots span,.orb-ring-outer,.laptop-360,.nav-border-wrap,.home-badge,.home-badge::before,.single-review-box,.tech-pct-ring{transition:none;animation:none}}
+/* ===== LAPTOP / PC FULL-WIDTH LAYOUT ===== */
+@media (min-width:900px){
+  body{padding:24px 40px 110px}
+  .app-container{max-width:100%}
+  .bottom-nav-bar{max-width:520px}
+
+  /* HOME */
+  .home-top-area{padding:44px 56px 30px}
+  .home-hero-text h1{font-size:clamp(36px,4.2vw,60px)}
+  .orb-stage{width:220px;height:240px}
+  .orb-ring-outer{width:170px;height:170px}
+  .orb-pedestal{width:150px;height:26px}
+  .hero-service-btns{flex-direction:row;gap:18px}
+  .gbtn{flex:1;font-size:18px;padding:18px 22px}
+  .highlights-bar{max-width:760px;padding:16px 14px}
+  .hl-text{font-size:12.5px}.hl-text strong{font-size:13.5px}
+  .why-section{padding:10px 56px 6px}
+  .why-copy h2{font-size:38px}
+  .why-copy p{font-size:17px;max-width:620px}
+  .laptop-stage{zoom:1.7;margin-right:40px}
+  .faq-white-section{padding:40px 56px 32px}
+  .faq-title-wrap h2{font-size:26px}
+  .faq-list{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  .mvp-showcase-block{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .mvp-hero-header{grid-column:1/-1}
+  .mvp-hero-title{font-size:36px}
+  .mvp-hero-sub{font-size:16px}
+  .bottom-business-block{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .bottom-single-review-wrap{max-width:760px;margin-left:auto;margin-right:auto;width:100%}
+
+  /* TOOLS */
+  .slide.image-slide{height:400px}
+  .slide-title{font-size:30px}.slide-sub{font-size:16px}
+  .grid{grid-template-columns:repeat(4,1fr);gap:20px}
+  .hero-card{grid-column:span 4;min-height:110px}
+  .card{min-height:150px}
+
+  /* OVERLAY SCREENS */
+  .git-container{max-width:1000px}
+  .reviews-screen-inner{max-width:820px}
+  .ai-chat-messages{padding-left:calc((100% - 820px)/2);padding-right:calc((100% - 820px)/2)}
+  .ai-chat-input-area{padding-left:calc((100% - 860px)/2);padding-right:calc((100% - 860px)/2)}
+}
+
+@media (min-width:1300px){
+  .mvp-showcase-block{grid-template-columns:repeat(4,1fr)}
+  .bottom-business-block{grid-template-columns:repeat(4,1fr)}
+  .tech-cat-heading{font-size:19px}
+}
+/* ===== FLOATING AI CHAT BUTTON (logo + green dot only) ===== */
+.chat-fab{position:fixed;right:14px;bottom:88px;width:56px;height:56px;border-radius:50%;padding:3px;border:0;cursor:pointer;z-index:2400;
+  background:conic-gradient(from 0deg,#00f2fe,#1877F2,#a855f7,#00f2fe);
+  box-shadow:0 0 18px rgba(0,191,255,.55),0 8px 18px rgba(0,0,0,.55);-webkit-tap-highlight-color:transparent;transition:transform .15s ease}
+.chat-fab:active{transform:scale(.92)}
+.chat-fab img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#061a35;display:block;animation:seaoxSpin 7s linear infinite}
+.chat-fab::after{content:"";position:absolute;right:1px;bottom:1px;width:14px;height:14px;border-radius:50%;background:#22c55e;border:2.5px solid #02040c}
+body.ai-chat-open .chat-fab,body.reviews-screen-open .chat-fab,body.git-screen-open .chat-fab{display:none}
+/* ================= FULL DARK THEME (top to bottom) ================= */
+body{
+  background:
+    radial-gradient(700px 420px at 100% 0%,rgba(24,119,242,.22),transparent 60%),
+    radial-gradient(600px 420px at 0% 55%,rgba(124,58,237,.16),transparent 60%),
+    #02040c;
+  background-attachment:fixed;
+}
+/* If the dark-blue text logo is hard to see on black, uncomment the next line: */
+/* .header-logo-text-img{filter:brightness(0) invert(1)} */
+.home-wrapper{background:linear-gradient(180deg,#050a1c 0%,#03060f 100%);border:1px solid rgba(56,189,248,.18);box-shadow:0 14px 40px rgba(0,0,0,.6),0 0 30px rgba(24,119,242,.12)}
+.highlights-bar{background:rgba(255,255,255,.06);border-color:rgba(147,197,253,.22);box-shadow:0 8px 22px rgba(0,0,0,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hl-item{border-right-color:rgba(255,255,255,.1)}
+.hl-item:hover{background:rgba(255,255,255,.06)}
+.hl-item:active{background:rgba(56,189,248,.16)}
+.hl-icon{background:rgba(56,189,248,.16);color:#7dd3fc}
+.hl-text{color:#aebbd9}
+.hl-text strong{color:#fff}
+.why-copy h2{color:#fff}
+.why-copy p{color:#aebbd9}
+.why-badge{background:rgba(31,139,255,.16);color:#8ec9ff;border-color:rgba(56,189,248,.4);box-shadow:none}
+.why-badge:active{background:rgba(31,139,255,.3)}
+.laptop-stage:hover{background:rgba(56,189,248,.08)}
+.home-bot-pill{background:#0a1228;border-color:rgba(56,189,248,.45);box-shadow:0 8px 22px rgba(14,165,233,.22)}
+.home-bot-label strong{color:#fff}
+.home-bot-label span{color:#9fb1d6}
+.faq-white-section{background:#060b1d;border-color:rgba(56,189,248,.16);box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.faq-title-wrap h2{color:#fff}
+.faq-title-wrap p{color:#93a4c7}
+.faq-item{background:#0a1228;border-color:rgba(147,197,253,.16)}
+.faq-item.open{border-color:#3b82f6;box-shadow:0 6px 18px rgba(24,119,242,.2)}
+.faq-q-btn{background:#0a1228}
+.faq-q-btn:active{background:#0e1a38}
+.faq-q-num{background:rgba(59,130,246,.18);color:#7dd3fc}
+.faq-item.open .faq-q-num{background:#1877F2;color:#fff}
+.faq-q-text{color:#eaf1ff}
+.faq-chevron{background:rgba(255,255,255,.08);color:#7dd3fc}
+.faq-item.open .faq-chevron{background:#1877F2;color:#fff}
+.faq-a-body{color:#aebbd9}
+.mvp-showcase-block,.bottom-business-block,.bottom-single-review-wrap{border-top-color:rgba(147,197,253,.22)}
+.mvp-hero-title{color:#fff}
+.mvp-hero-sub{color:#aebbd9}
+.tech-category-card{background:linear-gradient(180deg,#0b1430,#070d22);border-color:rgba(99,140,255,.22);box-shadow:none}
+.tech-watermark-num{color:rgba(148,163,184,.08)}
+.tech-cat-kicker{color:#7e90b8}
+.tech-cat-heading{color:#fff}
+.tech-tool-row{border-top-color:rgba(255,255,255,.07)}
+.tech-tool-name{color:#fff}
+.tech-tool-meta{color:#8fa1c6}
+.tech-pct-ring{background:conic-gradient(#38bdf8 calc(var(--tool-pct, 0) * 1%), #1b2748 0)}
+.tech-pct-inner{background:#0a1228;color:#7dd3fc}
+.bottom-biz-card{background:#0a1228;border-color:rgba(147,197,253,.16)}
+.bottom-biz-num{color:#38bdf8}
+.bottom-biz-title{color:#fff}
+.bottom-biz-desc{color:#aebbd9}
+.single-rev-header h3{color:#fff}
+.single-rev-auto-tag{background:rgba(59,130,246,.18);color:#7dd3fc}
+.single-review-box{background:#0a1228;border-color:rgba(99,140,255,.3)}
+.single-rev-name{color:#fff}
+.single-rev-quote{color:#b6c4e2}
+.single-rev-foot{color:#8fa1c6}
+.faq-contact-foot{background:#0a1228;border-color:rgba(147,197,253,.16);color:#eaf1ff}
+.faq-contact-foot a{color:#7dd3fc}
+
+/* ================= HERO SERVICE CARDS (App / Software / Website) ================= */
+.svc-cards{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:24px;position:relative;z-index:20}
+.svc-card{
+  position:relative;display:grid;grid-template-columns:44% 1fr;align-items:center;gap:8px;
+  width:100%;padding:14px 14px 14px 10px;border-radius:24px;text-align:left;cursor:pointer;
+  font-family:Inter,sans-serif;color:#fff;overflow:hidden;-webkit-tap-highlight-color:transparent;
+  background:linear-gradient(155deg,rgba(32,92,255,.30) 0%,rgba(8,14,44,.92) 55%,rgba(4,8,26,.96) 100%);
+  border:1.5px solid var(--sc,#2f9bff);
+  box-shadow:0 0 22px var(--scg,rgba(47,155,255,.45)),inset 0 0 22px rgba(47,155,255,.16),inset 0 1px 0 rgba(255,255,255,.28);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.svc-card::after{content:"";position:absolute;left:12%;right:12%;bottom:-20px;height:32px;border-radius:50%;background:radial-gradient(ellipse,var(--scg) 0%,transparent 70%);opacity:.7;pointer-events:none}
+.svc-card:hover{transform:translateY(-3px)}
+.svc-card:active{transform:scale(.98)}
+.svc-art svg{width:100%;height:auto;display:block}
+.svc-info h3{font-size:19px;font-weight:900;line-height:1.14;letter-spacing:-.2px;color:#fff}
+.svc-info h3 b{color:#ffd60a;font-weight:900}
+.svc-info p{font-size:12.5px;line-height:1.4;color:#d5e2ff;margin-top:6px;font-weight:500}
+.svc-go{display:inline-block;margin-top:9px;font-size:12px;font-weight:800;color:#7dd3fc}
+.sc-app{--sc:#2f9bff;--scg:rgba(47,155,255,.45)}
+.sc-soft{--sc:#8b5cf6;--scg:rgba(139,92,246,.45)}
+.sc-web{--sc:#22b8ff;--scg:rgba(34,184,255,.45)}
+
+/* ================= SERVICE PAGE (opens on card click) ================= */
+#servicePage{
+  background:
+    radial-gradient(560px 300px at 100% 0%,rgba(24,119,242,.28),transparent 60%),
+    radial-gradient(520px 320px at 0% 60%,rgba(124,58,237,.18),transparent 60%),
+    linear-gradient(180deg,#02040c 0%,#040a1c 50%,#02040c 100%);
+}
+#servicePage .git-topbar{background:rgba(2,4,12,.85)}
+.svc-inner{width:100%;max-width:780px;margin:0 auto}
+.svc-hero{text-align:center;padding:6px 0 0}
+.svc-kicker{display:inline-block;padding:6px 14px;border-radius:999px;border:1px solid rgba(56,189,248,.4);background:rgba(31,139,255,.12);color:#7dd3fc;font-size:11px;font-weight:800;letter-spacing:1.6px}
+.svc-h1{font-size:clamp(28px,7.4vw,46px);line-height:1.08;font-weight:900;color:#fff;margin:14px 0 10px;letter-spacing:-.6px}
+.svc-h1 span{color:#ffd60a}
+.svc-lead{font-size:14.5px;line-height:1.6;color:#b6c4e2;max-width:560px;margin:0 auto}
+.svc-art-frame{margin:20px auto 4px;border-radius:24px;padding:12px;background:linear-gradient(160deg,rgba(31,111,255,.28),rgba(8,14,40,.92));border:1.5px solid rgba(56,189,248,.45);box-shadow:0 0 34px rgba(31,139,255,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.svc-art-frame svg{width:100%;height:auto;display:block}
+.svc-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.svc-chips span{font-size:11.5px;font-weight:700;color:#9fd2ff;border:1px solid rgba(56,189,248,.3);background:rgba(31,139,255,.1);padding:5px 11px;border-radius:999px}
+.svc-sec-title{font-size:20px;font-weight:900;color:#fff;margin:30px 0 14px;display:flex;align-items:center;gap:10px}
+.svc-sec-title::before{content:"";width:4px;height:20px;border-radius:2px;background:#ffd60a}
+.svc-feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.svc-feat{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(147,197,253,.22);border-radius:16px;padding:14px 13px;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.svc-feat i{font-style:normal;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:19px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.35)}
+.svc-feat h4{font-size:13.5px;font-weight:800;color:#fff;margin:9px 0 4px;line-height:1.25}
+.svc-feat p{font-size:12px;line-height:1.5;color:#9fb1d6}
+.svc-steps{display:flex;flex-direction:column;gap:16px}
+.svc-step{display:flex;gap:14px;align-items:flex-start;position:relative}
+.svc-step:not(:last-child)::after{content:"";position:absolute;left:18px;top:40px;bottom:-16px;width:2px;background:linear-gradient(#38bdf8,rgba(56,189,248,.08))}
+.svc-step-num{width:38px;height:38px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-weight:900;font-size:15px;color:#ffd60a;background:rgba(255,214,10,.08);border:1.5px solid #ffd60a;box-shadow:0 0 14px rgba(255,214,10,.25)}
+.svc-step h4{font-size:15px;font-weight:800;color:#fff;margin-top:2px}
+.svc-step p{font-size:12.5px;line-height:1.5;color:#9fb1d6;margin-top:2px}
+.svc-cta-wrap{text-align:center;margin:32px 0 4px}
+.svc-cta{
+  display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:16px;cursor:pointer;
+  font-family:Inter,sans-serif;font-size:16px;font-weight:800;color:#fff;
+  background:linear-gradient(180deg,#4aa8ff 0%,#1566e8 100%);border:1px solid rgba(255,255,255,.4);
+  box-shadow:0 8px 0 -2px #0b3d9c,0 16px 28px rgba(0,0,0,.5),0 0 26px rgba(47,155,255,.55),inset 0 2px 1px rgba(255,255,255,.5);
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.svc-cta:active{transform:translateY(5px);box-shadow:0 3px 0 -2px #0b3d9c,0 8px 14px rgba(0,0,0,.5),0 0 26px rgba(47,155,255,.55),inset 0 2px 1px rgba(255,255,255,.4)}
+.svc-contact{margin-top:38px;padding-top:26px;border-top:1px dashed rgba(147,197,253,.28)}
+@media(max-width:679px){.svc-feat:last-child:nth-child(odd){grid-column:1/-1}}
+@media(min-width:680px){.svc-feat-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){
+  .svc-cards{grid-template-columns:repeat(3,1fr);gap:22px}
+  .svc-card{grid-template-columns:1fr;text-align:center;padding:22px 18px 28px;gap:12px}
+  .svc-info h3{font-size:24px}
+  .svc-info p{font-size:14px}
+}
+
+/* ================= FAQ: glossy question buttons + typing answers ================= */
+.faq-list{gap:18px}
+.faq-item{background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible}
+.faq-q-btn{
+  position:relative;overflow:hidden;border-radius:18px;padding:15px 14px;color:#fff;
+  background:linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.07) 50%,rgba(255,255,255,.02) 100%),#0b1a44;
+  border:1px solid rgba(255,255,255,.3);
+  backdrop-filter:blur(12px) saturate(160%);-webkit-backdrop-filter:blur(12px) saturate(160%);
+  box-shadow:0 7px 0 -1px rgba(20,60,160,.6),0 14px 22px rgba(0,0,0,.5),0 0 18px rgba(47,123,255,.3),inset 0 2px 1px rgba(255,255,255,.5),inset 0 -8px 14px rgba(0,0,0,.25);
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.faq-q-btn::before{content:"";position:absolute;left:4%;right:4%;top:3px;height:46%;border-radius:14px 14px 34px 34px;background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,.02));pointer-events:none}
+.faq-q-btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-20deg);transition:left .6s ease;pointer-events:none}
+.faq-q-btn:hover::after{left:130%}
+.faq-q-btn:active{background:linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.07) 50%,rgba(255,255,255,.02) 100%),#0b1a44;transform:translateY(5px);box-shadow:0 2px 0 -1px rgba(20,60,160,.6),0 6px 12px rgba(0,0,0,.5),0 0 18px rgba(47,123,255,.3),inset 0 2px 1px rgba(255,255,255,.4),inset 0 -8px 14px rgba(0,0,0,.25)}
+.faq-item.open .faq-q-btn{box-shadow:0 7px 0 -1px rgba(20,60,160,.6),0 14px 22px rgba(0,0,0,.5),0 0 26px rgba(56,189,248,.55),inset 0 2px 1px rgba(255,255,255,.5),inset 0 -8px 14px rgba(0,0,0,.25);border-color:rgba(125,211,252,.7)}
+.faq-q-left,.faq-chevron{position:relative;z-index:1}
+.faq-q-text{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.faq-q-num{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.faq-chevron{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.faq-a-body{position:relative;margin:14px 4px 4px;padding:14px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(147,197,253,.22);border-radius:14px;color:#d5e2ff;font-size:13.5px;line-height:1.6}
+.faq-ghost{visibility:hidden;display:block}
+.faq-typed{position:absolute;left:16px;right:16px;top:14px;display:block}
+.faq-typed.typing::after{content:"▍";color:#38bdf8;margin-left:1px;animation:faqCaret .7s steps(1) infinite}
+@keyframes faqCaret{50%{opacity:0}}
+
+/* ================= TOP CARD DECK (swipeable stack) ================= */
+.hero-orb-only{justify-content:center;margin-bottom:18px}
+.deck-wrap{position:relative;z-index:20;margin:2px 0 22px}
+.card-stack{position:relative;height:292px;margin:0 auto;max-width:440px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.deck-card{
+  position:absolute;left:0;right:0;top:0;height:268px;padding:20px 20px 18px;border-radius:24px;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-start;cursor:grab;touch-action:pan-y;
+  background:linear-gradient(155deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.04) 40%),linear-gradient(160deg,var(--dk1,#12307a) 0%,#070d24 78%);
+  border:1.5px solid var(--dkb,rgba(125,211,252,.55));
+  box-shadow:0 18px 34px rgba(0,0,0,.6),0 0 22px var(--dkg,rgba(47,123,255,.35)),inset 0 1px 0 rgba(255,255,255,.4);
+  will-change:transform;
+}
+.deck-card.dragging{cursor:grabbing;transition:none!important}
+.deck-card::before{content:"";position:absolute;left:0;right:0;top:0;height:42%;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0));pointer-events:none}
+.deck-card .dk-wm{position:absolute;right:12px;bottom:-24px;font-size:130px;font-weight:900;line-height:1;color:rgba(255,255,255,.06);pointer-events:none}
+.deck-card .dk-num{font-size:15px;font-weight:900;color:var(--dka,#38bdf8);letter-spacing:1.5px}
+.deck-card h3{font-size:23px;line-height:1.15;font-weight:900;color:#fff;margin:4px 0 10px;letter-spacing:-.3px}
+.deck-card p{font-size:13.5px;line-height:1.55;color:#cfdcff;font-weight:500;position:relative;z-index:1}
+.dk-1{--dk1:#12307a;--dkb:rgba(96,165,250,.7);--dkg:rgba(47,123,255,.4);--dka:#60a5fa}
+.dk-2{--dk1:#3b1a7a;--dkb:rgba(167,139,250,.7);--dkg:rgba(139,92,246,.4);--dka:#c4b5fd}
+.dk-3{--dk1:#0b4a63;--dkb:rgba(34,211,238,.7);--dkg:rgba(34,211,238,.35);--dka:#22d3ee}
+.dk-4{--dk1:#6b4a06;--dkb:rgba(255,214,10,.7);--dkg:rgba(255,214,10,.3);--dka:#ffd60a}
+.deck-meta{display:flex;align-items:center;justify-content:space-between;margin-top:6px;padding:0 4px}
+.deck-dots{display:flex;gap:6px}
+.deck-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25);transition:all .25s}
+.deck-dots i.on{width:20px;border-radius:4px;background:#38bdf8}
+.deck-hint{font-size:12px;font-weight:700;color:#8fa1c6}
+@media(min-width:900px){.card-stack{max-width:520px}.deck-card h3{font-size:26px}.deck-card p{font-size:15px}}
+
+/* ================= GLASS + SHINE: bottom nav & tool buttons ================= */
+@keyframes glassShine{0%{left:-70%}55%,100%{left:150%}}
+.bottom-nav-bar{background:rgba(8,14,34,.62);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,.2);box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 22px rgba(47,123,255,.2),inset 0 1px 0 rgba(255,255,255,.25)}
+.nav-tab-btn{
+  position:relative;overflow:hidden;color:#eaf4ff;
+  background:linear-gradient(180deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,.08) 50%,rgba(255,255,255,.03) 100%),#10285e;
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.55),inset 0 -6px 12px rgba(0,0,0,.28),0 3px 8px rgba(0,0,0,.4);
+}
+.nav-tab-btn.active-tab{
+  color:#fff;
+  background:linear-gradient(180deg,rgba(255,255,255,.4) 0%,rgba(255,255,255,.1) 50%,rgba(255,255,255,.02) 100%),linear-gradient(135deg,#38bdf8,#1566e8);
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.65),inset 0 -6px 12px rgba(0,0,0,.25),0 0 16px rgba(56,189,248,.55);
+}
+.nav-tab-btn::before{content:"";position:absolute;left:5%;right:5%;top:2px;height:46%;border-radius:18px 18px 30px 30px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.03));pointer-events:none}
+.nav-tab-btn::after{content:"";position:absolute;top:0;left:-70%;width:38%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:glassShine 3s ease-in-out infinite;pointer-events:none}
+#navToolsBtn::after{animation-delay:1.5s}
+.nav-tab-btn svg,.nav-tab-btn span{position:relative;z-index:1}
+
+/* TOOLS PAGE: glossy glass tool buttons */
+.card:not(.hero-card){
+  position:relative;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.24) 0%,rgba(255,255,255,.07) 50%,rgba(255,255,255,.02) 100%),#0c1f4d;
+  border:1px solid rgba(255,255,255,.3);padding:0;
+  backdrop-filter:blur(12px) saturate(160%);-webkit-backdrop-filter:blur(12px) saturate(160%);
+  box-shadow:0 7px 0 -1px rgba(20,60,160,.6),0 14px 22px rgba(0,0,0,.5),0 0 18px rgba(47,123,255,.28),inset 0 2px 1px rgba(255,255,255,.5),inset 0 -8px 14px rgba(0,0,0,.25);
+  animation-name:slideUpFade;
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.card:not(.hero-card)::before{content:"";position:absolute;left:4%;right:4%;top:3px;height:44%;border-radius:15px 15px 34px 34px;background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,.02));pointer-events:none;z-index:0}
+.card:not(.hero-card):active{transform:translateY(5px);box-shadow:0 2px 0 -1px rgba(20,60,160,.6),0 6px 12px rgba(0,0,0,.5),0 0 18px rgba(47,123,255,.28),inset 0 2px 1px rgba(255,255,255,.4),inset 0 -8px 14px rgba(0,0,0,.25)}
+.card:not(.hero-card) .card-inner{background:transparent;position:relative;z-index:1;border-radius:0}
+.card:not(.hero-card):active .card-inner{background:transparent}
+.card:not(.hero-card) .icon-box{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 1px rgba(255,255,255,.5)}
+.card:not(.hero-card) .icon-box svg{fill:#9fdcff}
+.card:not(.hero-card) .card-title{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.card:not(.hero-card) .card-arrow{color:#7dd3fc}
+@media(prefers-reduced-motion:reduce){.nav-tab-btn::after{animation:none}}
+
+
+/* deck is already stacked in plain HTML/CSS, so it shows even while the page is still loading */
+.deck-card:nth-child(1){z-index:4}
+.deck-card:nth-child(2){z-index:3;transform:translate(4.2px,9px) scale(.96) rotate(-4deg)}
+.deck-card:nth-child(3){z-index:2;transform:translate(-8.4px,18px) scale(.92) rotate(3.5deg)}
+.deck-card:nth-child(4){z-index:1;transform:translate(12.6px,27px) scale(.88) rotate(-2.5deg)}
+</style>
+  <meta name="description" content="SEAOX is an Indian technology company offering free online tools and custom website, Android, iOS and software development. CEO: Satyam Kashyap. Lucknow & Amethi, Uttar Pradesh.">
+<meta name="author" content="Satyam Kashyap">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SEAOX">
+<meta property="og:title" content="SEAOX - Tools & Digital Solutions">
+<meta property="og:description" content="Free online tools and custom website, app and software development by SEAOX. Founded by Satyam Kashyap.">
+<meta property="og:url" content="https://seaox.in">
+<link rel="canonical" href="https://seaox.in">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "SEAOX",
+  "url": "https://seaox.in",
+  "description": "SEAOX is an Indian technology and digital solutions company offering free online tools and custom website, Android app, iOS app and software development.",
+  "foundingDate": "2026",
+  "founder": {
+    "@type": "Person",
+    "name": "Satyam Kashyap",
+    "jobTitle": "CEO"
+  },
+  "employee": {
+    "@type": "Person",
+    "name": "Shivam Kashyap",
+    "jobTitle": "Head Chairman"
+  },
+  "email": "seaoxseaox@gmail.com",
+  "telephone": "+919473991699",
+  "areaServed": "IN",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Lucknow",
+    "addressRegion": "Uttar Pradesh",
+    "addressCountry": "IN"
+  },
+  "sameAs": [
+    "https://www.instagram.com/seaoxofficial",
+    "https://x.com/seaoxoffcial"
+  ]
+}
+</script>
+</head>
+<body>
+<!-- BOTTOM NAVIGATION BAR (HOME + TOOLS ONLY) -->
+<nav class="bottom-nav-bar" aria-label="Primary Navigation">
+    <div class="nav-border-wrap">
+        <button type="button" class="nav-tab-btn active-tab" id="navHomeBtn" onclick="switchPage('home')">
+            <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            <span>Home</span>
+        </button>
+    </div>
+    <div class="nav-border-wrap">
+        <button type="button" class="nav-tab-btn" id="navToolsBtn" onclick="switchPage('tools')">
+            <svg viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg>
+            <span>Tools</span>
+        </button>
+    </div>
+</nav>
+
+<div class="app-container">
+    <!-- SHARED HEADER -->
+    <div class="header">
+        <div class="header-brand" onclick="switchPage('home')">
+            <img src="favicon.jpg" alt="SEAOX Icon" class="header-logo-img">
+            <img src="1000060185-removebg-preview.png" alt="SEAOX" class="header-logo-text-img">
+        </div>
+        <div class="header-icons">
+            <a href="https://www.instagram.com/seaoxofficial?gwpx=emQ2NW10c2Rlbzc4" target="_blank" rel="noopener" class="icon-btn insta" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+            <a href="https://wa.me/919473991699" target="_blank" rel="noopener" class="icon-btn wa" aria-label="WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.96L0 24l6.31-1.66a11.84 11.84 0 0 0 5.75 1.47h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.33zm-8.46 18.3h-.01a9.85 9.85 0 0 1-5.02-1.37l-.36-.21-3.74.98 1-3.65-.24-.37a9.83 9.83 0 0 1-1.51-5.23c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.89a9.81 9.81 0 0 1 2.89 6.99c0 5.44-4.43 9.87-9.87 9.87zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg></a>
+            <a href="https://x.com/seaoxoffcial" target="_blank" rel="noopener" class="icon-btn x" aria-label="X"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+            <div class="icon-btn chat" onclick="openModal(this)" role="button" aria-label="Contact Us"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><circle cx="9" cy="11.5" r="1" fill="#64748b" stroke="none"/><circle cx="12" cy="11.5" r="1" fill="#64748b" stroke="none"/><circle cx="15" cy="11.5" r="1" fill="#64748b" stroke="none"/></svg></div>
+        </div>
+    </div>
+
+    <!-- ================= 1. HOME PAGE ================= -->
+    <div id="homePage" class="page-section active-page">
+        <div class="home-wrapper">
+            <div class="home-top-area">
+                <div class="home-glow-bg"></div>
+                <div class="deck-wrap">
+                    <div class="card-stack" id="cardStack" aria-label="SEAOX business cards, swipe to see more"><div class="deck-card dk-1"><div class="dk-wm">1</div><div class="dk-num">1.</div><h3>Startup Business</h3><p>Have a focused budget and lean resources? We help early-stage startups launch faster with practical digital tools, clean web/app solutions, and dependable guidance to turn ideas into real products.</p></div><div class="deck-card dk-2"><div class="dk-wm">2</div><div class="dk-num">2.</div><h3>Small Business</h3><p>Small businesses need speed, trust, and everyday convenience without heavy overhead. At SEAOX, we support local shops, traders, and service providers with ready-to-use digital utilities, invoices, QR tools, and custom solutions that save time and strengthen their brand presence.</p></div><div class="deck-card dk-3"><div class="dk-wm">3</div><div class="dk-num">3.</div><h3>Enterprise Business</h3><p>We help enterprise-level businesses enhance their business reach and streamline processes with innovative technology.</p></div><div class="deck-card dk-4"><div class="dk-wm">4</div><div class="dk-num">4.</div><h3>Agency Business</h3><p>Enhance the offering of your Agency business by leveraging our development expertise and trending technologies.</p></div></div>
+                    <div class="deck-meta">
+                        <div class="deck-dots" id="deckDots"><i class="on"></i><i></i><i></i><i></i></div>
+                        <span class="deck-hint">← Swipe cards →</span>
+                    </div>
+                </div>
+
+                <!-- SERVICE CARDS: tap to open the full service page -->
+                <div class="svc-cards">
+                    <button type="button" class="svc-card sc-app" onclick="openServicePage('app')">
+                        <div class="svc-art" data-art="app"><svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true">
+    <defs>
+      <linearGradient id="bgc0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a6bff"/><stop offset="1" stop-color="#0b1a4a"/></linearGradient>
+      <linearGradient id="scc0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16265a"/><stop offset="1" stop-color="#070d22"/></linearGradient>
+      <filter id="glc0"><feGaussianBlur stdDeviation="9"/></filter>
+    </defs>
+    <ellipse cx="180" cy="125" rx="150" ry="92" fill="#1f6bff" opacity=".3" filter="url(#glc0)"/>
+    <g transform="rotate(-7 118 120)">
+      <rect x="66" y="14" width="104" height="206" rx="18" fill="#0a1230" stroke="#8fb4ff" stroke-width="2"/>
+      <rect x="73" y="22" width="90" height="190" rx="12" fill="url(#scc0)"/>
+      <rect x="104" y="26" width="28" height="6" rx="3" fill="#02040c"/>
+      <rect x="82" y="40" width="54" height="8" rx="4" fill="#38bdf8"/>
+      <rect x="82" y="58" width="20" height="20" rx="6" fill="#38bdf8"/><rect x="108" y="58" width="20" height="20" rx="6" fill="#f59e0b"/><rect x="134" y="58" width="20" height="20" rx="6" fill="#a855f7"/><rect x="82" y="84" width="20" height="20" rx="6" fill="#22c55e"/><rect x="108" y="84" width="20" height="20" rx="6" fill="#ec4899"/><rect x="134" y="84" width="20" height="20" rx="6" fill="#3b82f6"/><rect x="82" y="110" width="20" height="20" rx="6" fill="#f97316"/><rect x="108" y="110" width="20" height="20" rx="6" fill="#14b8a6"/><rect x="134" y="110" width="20" height="20" rx="6" fill="#eab308"/>
+      <rect x="82" y="148" width="74" height="9" rx="4.5" fill="#fff" opacity=".13"/>
+      <rect x="82" y="164" width="52" height="9" rx="4.5" fill="#fff" opacity=".13"/>
+      <rect x="82" y="186" width="74" height="14" rx="7" fill="#ffd60a"/>
+    </g>
+    <g transform="rotate(6 236 130)">
+      <rect x="186" y="30" width="100" height="196" rx="14" fill="#0a1230" stroke="#a78bfa" stroke-width="2"/>
+      <rect x="193" y="40" width="86" height="176" rx="9" fill="url(#scc0)"/>
+      <circle cx="236" cy="48" r="3" fill="#02040c"/>
+      <rect x="201" y="58" width="70" height="42" rx="8" fill="url(#bgc0)"/>
+      <polyline points="205,92 218,80 230,86 244,70 266,76" fill="none" stroke="#ffd60a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="201" y="108" width="70" height="14" rx="5" fill="#fff" opacity=".12"/>
+      <rect x="201" y="128" width="70" height="14" rx="5" fill="#fff" opacity=".12"/>
+      <rect x="201" y="148" width="70" height="14" rx="5" fill="#fff" opacity=".12"/>
+      <rect x="201" y="192" width="70" height="16" rx="8" fill="#1f8bff"/>
+    </g>
+    <rect x="262" y="16" width="36" height="36" rx="10" fill="#2f7bff"/>
+    <text x="280" y="42" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="Arial,sans-serif">A</text>
+    <rect x="30" y="58" width="30" height="30" rx="9" fill="#2a6bff" opacity=".9"/>
+    <rect x="300" y="160" width="36" height="36" rx="10" fill="#22c55e"/>
+    <path d="M309 181a9 9 0 0118 0z" fill="#fff"/>
+    <circle cx="314" cy="177" r="1.4" fill="#22c55e"/><circle cx="322" cy="177" r="1.4" fill="#22c55e"/></svg></div>
+                        <div class="svc-info">
+                            <h3>App <b>Development</b></h3>
+                            <p>From Idea to Application.</p>
+                            <span class="svc-go">Explore ›</span>
+                        </div>
+                    </button>
+                    <button type="button" class="svc-card sc-soft" onclick="openServicePage('software')">
+                        <div class="svc-art" data-art="software"><svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true">
+    <defs>
+      <linearGradient id="bgc1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a6bff"/><stop offset="1" stop-color="#0b1a4a"/></linearGradient>
+      <linearGradient id="scc1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16265a"/><stop offset="1" stop-color="#070d22"/></linearGradient>
+      <filter id="glc1"><feGaussianBlur stdDeviation="9"/></filter>
+    </defs>
+    <ellipse cx="180" cy="120" rx="160" ry="90" fill="#1f6bff" opacity=".26" filter="url(#glc1)"/>
+    <rect x="24" y="14" width="236" height="156" rx="10" fill="#0a1230" stroke="#6ea0ff" stroke-width="2"/>
+    <rect x="30" y="20" width="224" height="144" rx="6" fill="url(#scc1)"/>
+    <rect x="30" y="20" width="36" height="144" rx="6" fill="#fff" opacity=".05"/>
+    <rect x="37" y="30" width="22" height="5" rx="2.5" fill="#7dd3fc" opacity=".6"/><rect x="37" y="44" width="22" height="5" rx="2.5" fill="#7dd3fc" opacity=".6"/><rect x="37" y="58" width="22" height="5" rx="2.5" fill="#7dd3fc" opacity=".6"/><rect x="37" y="72" width="22" height="5" rx="2.5" fill="#7dd3fc" opacity=".6"/><rect x="74" y="28" width="48" height="26" rx="5" fill="#fff" opacity=".07"/><rect x="79" y="33" width="20" height="4" rx="2" fill="#38bdf8"/><rect x="79" y="42" width="32" height="6" rx="3" fill="#fff" opacity=".6"/><rect x="128" y="28" width="48" height="26" rx="5" fill="#fff" opacity=".07"/><rect x="133" y="33" width="20" height="4" rx="2" fill="#ffd60a"/><rect x="133" y="42" width="32" height="6" rx="3" fill="#fff" opacity=".6"/><rect x="182" y="28" width="48" height="26" rx="5" fill="#fff" opacity=".07"/><rect x="187" y="33" width="20" height="4" rx="2" fill="#38bdf8"/><rect x="187" y="42" width="32" height="6" rx="3" fill="#fff" opacity=".6"/>
+    <polyline points="74,86 92,76 110,82 130,66 150,72 172,62 196,70 220,58 246,64" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="104" cy="128" r="17" fill="none" stroke="#1b2f66" stroke-width="8"/>
+    <circle cx="104" cy="128" r="17" fill="none" stroke="#ffd60a" stroke-width="8" stroke-dasharray="40 107" transform="rotate(-90 104 128)"/>
+    <circle cx="104" cy="128" r="17" fill="none" stroke="#38bdf8" stroke-width="8" stroke-dasharray="36 107" stroke-dashoffset="-40" transform="rotate(-90 104 128)"/>
+    <rect x="150" y="130" width="9" height="22" rx="2" fill="#ffd60a"/><rect x="164" y="117.9" width="9" height="34.1" rx="2" fill="#38bdf8"/><rect x="178" y="125.6" width="9" height="26.400000000000002" rx="2" fill="#38bdf8"/><rect x="192" y="108" width="9" height="44" rx="2" fill="#ffd60a"/><rect x="206" y="120.1" width="9" height="31.900000000000002" rx="2" fill="#38bdf8"/><rect x="220" y="101.4" width="9" height="50.6" rx="2" fill="#38bdf8"/><rect x="234" y="113.5" width="9" height="38.5" rx="2" fill="#ffd60a"/>
+    <rect x="130" y="170" width="24" height="14" fill="#1a2650"/>
+    <rect x="110" y="184" width="64" height="6" rx="3" fill="#2a3a78"/>
+    <rect x="246" y="64" width="104" height="86" rx="8" fill="#0a1230" stroke="#a78bfa" stroke-width="2"/>
+    <rect x="252" y="70" width="92" height="74" rx="5" fill="url(#scc1)"/>
+    <circle cx="272" cy="100" r="12" fill="none" stroke="#1b2f66" stroke-width="6"/>
+    <circle cx="272" cy="100" r="12" fill="none" stroke="#38bdf8" stroke-width="6" stroke-dasharray="46 76" transform="rotate(-90 272 100)"/>
+    <rect x="292" y="88" width="46" height="6" rx="3" fill="#fff" opacity=".5"/>
+    <rect x="292" y="100" width="34" height="6" rx="3" fill="#ffd60a" opacity=".85"/>
+    <rect x="292" y="112" width="40" height="6" rx="3" fill="#fff" opacity=".3"/>
+    <rect x="258" y="124" width="80" height="10" rx="5" fill="#fff" opacity=".1"/>
+    <rect x="296" y="12" width="46" height="44" rx="12" fill="#2f7bff"/>
+    <text x="319" y="40" text-anchor="middle" font-size="17" font-weight="800" fill="#fff" font-family="Arial,sans-serif">&lt;/&gt;</text></svg></div>
+                        <div class="svc-info">
+                            <h3>Software <b>Development</b></h3>
+                            <p>Powerful Software. Smarter Businesses.</p>
+                            <span class="svc-go">Explore ›</span>
+                        </div>
+                    </button>
+                    <button type="button" class="svc-card sc-web" onclick="openServicePage('web')">
+                        <div class="svc-art" data-art="web"><svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true">
+    <defs>
+      <linearGradient id="bgc2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a6bff"/><stop offset="1" stop-color="#0b1a4a"/></linearGradient>
+      <linearGradient id="scc2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16265a"/><stop offset="1" stop-color="#070d22"/></linearGradient>
+      <filter id="glc2"><feGaussianBlur stdDeviation="9"/></filter>
+    </defs>
+    <ellipse cx="180" cy="125" rx="160" ry="95" fill="#1f6bff" opacity=".26" filter="url(#glc2)"/>
+    <rect x="14" y="10" width="206" height="124" rx="9" fill="#0a1230" stroke="#6ea0ff" stroke-width="2"/>
+    <rect x="19" y="15" width="196" height="114" rx="5" fill="#0d1838"/>
+    <rect x="19" y="15" width="196" height="12" rx="5" fill="#fff" opacity=".08"/>
+    <circle cx="27" cy="21" r="2" fill="#ef4444"/><circle cx="34" cy="21" r="2" fill="#ffd60a"/><circle cx="41" cy="21" r="2" fill="#22c55e"/>
+    <rect x="26" y="34" width="84" height="9" rx="3" fill="#fff" opacity=".85"/>
+    <rect x="26" y="48" width="64" height="5" rx="2.5" fill="#fff" opacity=".35"/>
+    <rect x="26" y="60" width="38" height="12" rx="6" fill="#ffd60a"/>
+    <rect x="124" y="32" width="84" height="46" rx="6" fill="url(#bgc2)"/>
+    <rect x="26" y="90" width="50" height="32" rx="5" fill="#fff" opacity=".08"/><rect x="31" y="95" width="22" height="4" rx="2" fill="#38bdf8"/><rect x="31" y="103" width="38" height="3" rx="1.5" fill="#fff" opacity=".4"/><rect x="82" y="90" width="50" height="32" rx="5" fill="#fff" opacity=".08"/><rect x="87" y="95" width="22" height="4" rx="2" fill="#38bdf8"/><rect x="87" y="103" width="38" height="3" rx="1.5" fill="#fff" opacity=".4"/><rect x="138" y="90" width="50" height="32" rx="5" fill="#fff" opacity=".08"/><rect x="143" y="95" width="22" height="4" rx="2" fill="#38bdf8"/><rect x="143" y="103" width="38" height="3" rx="1.5" fill="#fff" opacity=".4"/>
+    <rect x="104" y="134" width="26" height="12" fill="#1a2650"/>
+    <rect x="86" y="146" width="62" height="5" rx="2.5" fill="#2a3a78"/>
+    <rect x="96" y="156" width="116" height="56" rx="6" fill="#0a1230" stroke="#8fb4ff" stroke-width="2"/>
+    <rect x="101" y="161" width="106" height="46" rx="3" fill="url(#scc2)"/>
+    <rect x="107" y="167" width="46" height="6" rx="3" fill="#fff" opacity=".85"/>
+    <rect x="107" y="178" width="30" height="4" rx="2" fill="#fff" opacity=".35"/>
+    <rect x="107" y="188" width="22" height="8" rx="4" fill="#ffd60a"/>
+    <rect x="160" y="168" width="40" height="28" rx="4" fill="url(#bgc2)"/>
+    <path d="M84 212H224L216 222H92Z" fill="#28365f" stroke="#8fb4ff" stroke-width="1.5"/>
+    <rect x="226" y="40" width="64" height="92" rx="8" fill="#0a1230" stroke="#a78bfa" stroke-width="2"/>
+    <rect x="231" y="46" width="54" height="80" rx="4" fill="url(#scc2)"/>
+    <rect x="236" y="52" width="44" height="26" rx="4" fill="url(#bgc2)"/>
+    <rect x="236" y="84" width="44" height="8" rx="3" fill="#fff" opacity=".14"/>
+    <rect x="236" y="97" width="44" height="8" rx="3" fill="#fff" opacity=".14"/>
+    <rect x="236" y="110" width="26" height="10" rx="5" fill="#ffd60a"/>
+    <rect x="300" y="70" width="44" height="88" rx="9" fill="#0a1230" stroke="#38bdf8" stroke-width="2"/>
+    <rect x="304" y="77" width="36" height="74" rx="5" fill="url(#scc2)"/>
+    <rect x="308" y="82" width="28" height="18" rx="3" fill="url(#bgc2)"/>
+    <rect x="308" y="106" width="28" height="6" rx="3" fill="#fff" opacity=".16"/>
+    <rect x="308" y="116" width="28" height="6" rx="3" fill="#fff" opacity=".16"/>
+    <rect x="308" y="130" width="20" height="9" rx="4.5" fill="#ffd60a"/>
+    <circle cx="322" cy="34" r="17" fill="none" stroke="#38bdf8" stroke-width="2.4"/>
+    <ellipse cx="322" cy="34" rx="7" ry="17" fill="none" stroke="#38bdf8" stroke-width="1.6"/>
+    <line x1="305" y1="34" x2="339" y2="34" stroke="#38bdf8" stroke-width="1.6"/></svg></div>
+                        <div class="svc-info">
+                            <h3>Website <b>Development</b></h3>
+                            <p>Your Business. Your Digital Identity.</p>
+                            <span class="svc-go">Explore ›</span>
+                        </div>
+                    </button>
+                </div>
+
+            </div>
+
+            <button type="button" class="chat-fab" onclick="toggleSeaoxAI()" aria-label="Open AI Chatbot">
+                <img src="favicon.jpg" alt="AI Chatbot">
+            </button>
+        </div>
+
+        <!-- BOTTOM SECTION ON HOME PAGE -->
+        <section class="faq-white-section" id="homeBottomSection" aria-label="SEAOX Bottom Updates">
+            <div class="faq-head-row">
+                <div class="faq-title-wrap">
+                    <h2 id="faqSectionHeading">FAQ</h2>
+                </div>
+            </div>
+
+            <div class="faq-list" id="faqAccordionList"></div>
+
+            <!-- DELIVER PRODUCTS 10X + SCROLL PERCENTAGE TOOL CARDS AT BOTTOM -->
+            <div class="mvp-showcase-block" id="mvpScrollShowcase">
+                <div class="mvp-hero-header">
+                    <h2 class="mvp-hero-title">Deliver Products 10X Faster with Smarter Development</h2>
+                    <p class="mvp-hero-sub">Launch Your Minimum Viable Product in 15 Days with AI-Driven Expertise</p>
+                </div>
+
+                <!-- 01 · PRODUCTIVITY -->
+                <div class="tech-category-card">
+                    <div class="tech-watermark-num">01</div>
+                    <div class="tech-cat-kicker">01 &nbsp;·&nbsp; PRODUCTIVITY</div>
+                    <h3 class="tech-cat-heading">AI Productivity Tools</h3>
+
+                    <div class="tech-tool-row">
+                        <div class="tech-tool-left">
+                            <div class="tech-tool-icon" style="color:#0f172a;">✳</div>
+                            <div>
+                                <div class="tech-tool-name">ChatGPT</div>
+                                <div class="tech-tool-meta">OpenAI · General</div>
+                            </div>
+                        </div>
+                        <div class="tech-pct-ring" data-target-pct="89" style="--tool-pct:0;">
+                            <div class="tech-pct-inner">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="tech-tool-row">
+                        <div class="tech-tool-left">
+                            <div class="tech-tool-icon" style="background:#ea580c;color:#fff;border-color:#ea580c;">✳</div>
+                            <div>
+                                <div class="tech-tool-name">Claude</div>
+                                <div class="tech-tool-meta">Anthropic · Reasoning</div>
+                            </div>
+                        </div>
+                        <div class="tech-pct-ring" data-target-pct="84" style="--tool-pct:0;">
+                            <div class="tech-pct-inner">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="tech-tool-row">
+                        <div class="tech-tool-left">
+                            <div class="tech-tool-icon" style="color:#2563eb;">✦</div>
+                            <div>
+                                <div class="tech-tool-name">Gemini</div>
+                                <div class="tech-tool-meta">Google · Multimodal</div>
+                            </div>
+                        </div>
+                        <div class="tech-pct-ring" data-target-pct="88" style="--tool-pct:0;">
+                            <div class="tech-pct-inner">0%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 02 · AUTOMATION -->
+                <div class="tech-category-card">
+                    <div class="tech-watermark-num">02</div>
+                    <div class="tech-cat-kicker">02 &nbsp;·&nbsp; AUTOMATION</div>
+                    <h3 class="tech-cat-heading">AI Automation Tools</h3>
+
+                    <div class="tech-tool-row">
+                        <div class="tech-tool-left">
+                            <div class="tech-tool-icon" style="background:#ff4f00;color:#fff;border-color:#ff4f00;font-size:11px;">zapier</div>
+                            <div>
+                                <div class="tech-tool-name">Zapier AI</div>
+                                <div class="tech-tool-meta">No-code · Actions</div>
+                            </div>
+                        </div>
+                        <div class="tech-pct-ring" data-target-pct="87" style="--tool-pct:0;">
+                            <div class="tech-pct-inner">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="tech-tool-row">
+                        <div class="tech-tool-left">
+                            <div class="tech-tool-icon" style="color:#ea4b71;font-size:13px;">n8n</div>
+                            <div>
+                                <div class="tech-tool-name">n8n</div>
+                                <div class="tech-tool-meta">Open-source · Flows</div>
+                            </div>
+                        </div>
+                        <div class="tech-pct-ring" data-target-pct="79" style="--tool-pct:0;">
+                            <div class="tech-pct-inner">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="tech-tool-row">
+                        <div class="tech-tool-left">
+                            <div class="tech-tool-icon" style="background:#0f172a;color:#4ade80;border-color:#0f172a;font-size:13px;">🦜🔗</div>
+                            <div>
+                                <div class="tech-tool-name">LangChain</div>
+                                <div class="tech-tool-meta">Agents · CrewAI</div>
+                            </div>
+                        </div>
+                        <div class="tech-pct-ring" data-target-pct="81" style="--tool-pct:0;">
+                            <div class="tech-pct-inner">0%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 03 · CODING -->
+                <div class="tech-category-card">
+                    <div class="tech-watermark-num">03</div>
+                    <div class="tech-cat-kicker">03 &nbsp;·&nbsp; CODING</div>
+                    <h3 class="tech-cat-heading">AI-Powered Coding Assistants</h3>
+
+                    <div class="tech-tool-row">
+                        <div class="tech-tool-left">
+                            <div class="tech-tool-icon" style="background:#111827;color:#fff;border-color:#111827;">⬢</div>
+                            <div>
+                                <div class="tech-tool-name">Cursor AI</div>
+                                <div class="tech-tool-meta">IDE · Multi-model</div>
+                            </div>
+                        </div>
+                        <div class="tech-pct-ring" data-target-pct="92" style="--tool-pct:0;">
+                            <div class="tech-pct-inner">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="tech-tool-row">
+                        <div class="tech-tool-left">
+                            <div class="tech-tool-icon" style="color:#0f172a;">🐙</div>
+                            <div>
+                                <div class="tech-tool-name">Copilot</div>
+                                <div class="tech-tool-meta">GitHub · VS Code</div>
+                            </div>
+                        </div>
+                        <div class="tech-pct-ring" data-target-pct="86" style="--tool-pct:0;">
+                            <div class="tech-pct-inner">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="tech-tool-row">
+                        <div class="tech-tool-left">
+                            <div class="tech-tool-icon" style="background:#ea580c;color:#fff;border-color:#ea580c;">✳</div>
+                            <div>
+                                <div class="tech-tool-name">Claude Code</div>
+                                <div class="tech-tool-meta">Anthropic · Terminal</div>
+                            </div>
+                        </div>
+                        <div class="tech-pct-ring" data-target-pct="89" style="--tool-pct:0;">
+                            <div class="tech-pct-inner">0%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 04 · AGENTS -->
+                <div class="tech-category-card">
+                    <div class="tech-watermark-num">04</div>
+                    <div class="tech-cat-kicker">04 &nbsp;·&nbsp; AGENTS</div>
+                    <h3 class="tech-cat-heading">Agents for MVPs</h3>
+
+                    <div class="tech-tool-row">
+                        <div class="tech-tool-left">
+                            <div class="tech-tool-icon" style="background:#0f172a;color:#fff;border-color:#0f1727;">⚡</div>
+                            <div>
+                                <div class="tech-tool-name">Bolt</div>
+                                <div class="tech-tool-meta">StackBlitz · Fullstack</div>
+                            </div>
+                        </div>
+                        <div class="tech-pct-ring" data-target-pct="85" style="--tool-pct:0;">
+                            <div class="tech-pct-inner">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="tech-tool-row">
+                        <div class="tech-tool-left">
+                            <div class="tech-tool-icon" style="background:#090d16;color:#fff;border-color:#090d16;font-size:13px;">▲</div>
+                            <div>
+                                <div class="tech-tool-name">Vercel v0</div>
+                                <div class="tech-tool-meta">UI · Deploy</div>
+                            </div>
+                        </div>
+                        <div class="tech-pct-ring" data-target-pct="83" style="--tool-pct:0;">
+                            <div class="tech-pct-inner">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="tech-tool-row">
+                        <div class="tech-tool-left">
+                            <div class="tech-tool-icon" style="color:#ec4899;">♥</div>
+                            <div>
+                                <div class="tech-tool-name">Lovable AI</div>
+                                <div class="tech-tool-meta">GPT Engineer · SaaS</div>
+                            </div>
+                        </div>
+                        <div class="tech-pct-ring" data-target-pct="84" style="--tool-pct:0;">
+                            <div class="tech-pct-inner">0%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AUTO-SLIDING 9 REVIEWS AT BOTTOM (NO BUTTONS, ONE APPEARS AND REPLACES PREVIOUS) -->
+            <div class="bottom-single-review-wrap" id="bottomSingleReviewSection">
+                <div class="single-rev-header">
+                    <h3>User Review</h3>
+                    <span class="single-rev-auto-tag">Auto Slide</span>
+                </div>
+                <div class="single-review-box" id="singleReviewBox" aria-live="polite">
+                    <div class="single-rev-top">
+                        <div class="single-rev-user">
+                            <div class="single-rev-avatar" id="singleRevAvatar">SK</div>
+                            <span class="single-rev-name" id="singleRevName">Satyam Kashyap</span>
+                        </div>
+                        <span class="single-rev-stars" id="singleRevStars">★★★★★</span>
+                    </div>
+                    <p class="single-rev-quote" id="singleRevQuote">"SEAOX represents a fresh approach to digital technology. I really appreciate its vision of making useful digital tools accessible to everyone."</p>
+                    <div class="single-rev-foot">
+                        <span id="singleRevCounter">Review 1 of 9</span>
+                        <span>4.4 / 5.0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-contact-foot">
+                <span>📩 Contact:</span>
+                <a href="mailto:seaoxseaox@gmail.com">seaoxseaox@gmail.com</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- ================= 2. TOOLS TAB ================= -->
+    <div id="toolsPage" class="page-section">
+        <div class="slider-container">
+            <div class="slider-track" id="sliderTrack">
+                <a href="https://github.com/rocksatyamkashyap2010-alt/seaox.-in/releases/download/v1.0/TractorBook-1.0.0.1.apk" download class="slide">
+                    <div class="slide-content">
+                        <div class="slide-icon" style="padding:0;background:white;overflow:hidden"><img src="IMG_20260930_225659.png" alt="Tractor Book" style="width:100%;height:100%;object-fit:cover"></div>
+                        <div class="slide-text"><div class="slide-title">Tractor Book</div><div class="slide-sub">Manage tractor work & accounts.</div><div class="download-badge">Downloading: 1102</div></div>
+                    </div>
+                    <div class="slide-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                </a>
+                <a href="https://github.com/rocksatyamkashyap2010-alt/seaox.-in/releases/download/v1.0/TractorBook-1.0.0.1.apk" download class="slide image-slide"><img src="Budhau.png" alt="Tractor Book feature"></a>
+                <a href="https://github.com/rocksatyamkashyap2010-alt/seaox.-in/releases/download/v1.0/TractorBook-1.0.0.1.apk" download class="slide image-slide"><img src="Diesel.png" alt="Diesel feature"></a>
+                <a href="https://github.com/rocksatyamkashyap2010-alt/seaox.-in/releases/download/v1.0/TractorBook-1.0.0.1.apk" download class="slide image-slide"><img src="Impliments.png" alt="Implements feature"></a>
+                <a href="https://github.com/rocksatyamkashyap2010-alt/seaox.-in/releases/download/v1.0/TractorBook-1.0.0.1.apk" download class="slide image-slide"><img src="Live%20calculator.png" alt="Live calculator feature"></a>
+                <a href="https://github.com/rocksatyamkashyap2010-alt/seaox.-in/releases/download/v1.0/TractorBook-1.0.0.1.apk" download class="slide image-slide"><img src="Pushpa.png" alt="Tractor Book feature"></a>
+                <a href="https://github.com/rocksatyamkashyap2010-alt/seaox.-in/releases/download/v1.0/TractorBook-1.0.0.1.apk" download class="slide image-slide"><img src="Recipt.png" alt="Receipt feature"></a>
+                <a href="https://github.com/rocksatyamkashyap2010-alt/seaox.-in/releases/download/v1.0/TractorBook-1.0.0.1.apk" download class="slide image-slide"><img src="Reports.png" alt="Reports feature"></a>
+                <a href="https://github.com/rocksatyamkashyap2010-alt/seaox.-in/releases/download/v1.0/TractorBook-1.0.0.1.apk" download class="slide image-slide"><img src="Website%20(1).png" alt="Website feature"></a>
+            </div>
+            <div class="slider-dots" id="sliderDots"></div>
+        </div>
+
+        <div class="grid">
+            <div class="card hero-card" onclick="window.location.href='calculator.html'">
+                <div class="card-inner hero-inner">
+                    <div class="hero-left">
+                        <div class="hero-icon">
+                            <svg viewBox="0 0 36 36" aria-hidden="true">
+                                <rect x="4" y="5" width="28" height="26" rx="4" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+                                <line x1="11" y1="9" x2="11" y2="27" stroke="#64748b" stroke-width="1.5"/>
+                                <line x1="6" y1="12" x2="30" y2="12" stroke="#475569" stroke-width="1.2"/>
+                                <circle cx="9" cy="12" r="2.2" fill="#f97316"/>
+                                <circle cx="15" cy="12" r="2.2" fill="#f97316"/>
+                                <circle cx="19" cy="12" r="2.2" fill="#f97316"/>
+                                <line x1="6" y1="18" x2="30" y2="18" stroke="#475569" stroke-width="1.2"/>
+                                <circle cx="8" cy="18" r="2.2" fill="#facc15"/>
+                                <circle cx="16" cy="18" r="2.2" fill="#facc15"/>
+                                <circle cx="20" cy="18" r="2.2" fill="#facc15"/>
+                                <line x1="6" y1="24" x2="30" y2="24" stroke="#475569" stroke-width="1.2"/>
+                                <circle cx="14" cy="24" r="2.2" fill="#38bdf8"/>
+                                <circle cx="18" cy="24" r="2.2" fill="#38bdf8"/>
+                                <circle cx="26" cy="24" r="2.2" fill="#38bdf8"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="hero-title">All-in-One Calculator</div>
+                            <div class="hero-sub">Age • Finance • Time • Units • Health</div>
+                        </div>
+                    </div>
+                    <div class="hero-arrow-wrap">
+                        <div class="hero-arrow">→</div>
+                    </div>
+                </div>
+            </div>
+            <a href="pdf-tool.html" class="card"><div class="card-inner"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/><path d="M14 2v6h6" fill="none" stroke="#fff" stroke-width="2"/><path d="M8 13h8M8 17h8M8 9h2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div><div class="card-bottom"><div class="card-title">PDF Maker</div><div class="card-arrow">→</div></div></div></a>
+            <a href="image-compressor.html" class="card"><div class="card-inner"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg></div><div class="card-bottom"><div class="card-title">Photo<br>Compressor</div><div class="card-arrow">→</div></div></div></a>
+            <a href="image-editor.html" class="card"><div class="card-inner"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></div><div class="card-bottom"><div class="card-title">Screenshot<br>Editor</div><div class="card-arrow">→</div></div></div></a>
+            <a href="invoice.html" class="card"><div class="card-inner"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg></div><div class="card-bottom"><div class="card-title">Invoice<br>Generator</div><div class="card-arrow">→</div></div></div></a>
+            <a href="video-editor.html" class="card"><div class="card-inner"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg></div><div class="card-bottom"><div class="card-title">Video Editor</div><div class="card-arrow">→</div></div></div></a>
+            <a href="pdf-protect.html" class="card"><div class="card-inner"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10zm-6-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2  .9 2 2 2z"/></svg></div><div class="card-bottom"><div class="card-title">Protect PDF</div><div class="card-arrow">→</div></div></div></a>
+            <a href="upi-qr.html" class="card"><div class="card-inner"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M3 3h6v6H3V3zm2 2v2h2V5H5zm8-2h6v6h-6V3zm2 2v2h2V5h-2zM3 13h6v6H3v-6zm2 2v2h2v-2H5zm13-2h3v2h-3v-2zm-3 0h2v2h-2v-2zm-3 0h2v2h-2v-2zm6 3h3v2h-3v-2zm-3 0h2v2h-2v-2zm-3 0h2v2h-2v-2zm6 3h3v2h-3v-2zm-3 0h2v2h-2v-2zm-3 0h2v2h-2v-2z"/></svg></div><div class="card-bottom"><div class="card-title">QR Code Maker</div><div class="card-arrow">→</div></div></div></a>
+            <a href="smart-calculator.html" class="card"><div class="card-inner"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 16H7v-2h10v2zm0-4H7v-2h10v2zm0-4H7V9h10v2z"/></svg></div><div class="card-bottom"><div class="card-title">Smart<br>Calculator</div><div class="card-arrow">→</div></div></div></a>
+            <a href="visiting-card.html" class="card"><div class="card-inner"><div class="icon-box">🪪</div><div class="card-bottom"><div class="card-title">Visiting Card<br>Maker</div><div class="card-arrow">→</div></div></div></a>
+            <a href="pdf-translator.html" class="card"><div class="card-inner"><div class="icon-box">🌐</div><div class="card-bottom"><div class="card-title">PDF<br>Translator</div><div class="card-arrow">→</div></div></div></a>
+        </div>
+    </div>
+</div>
+
+<!-- GET IN TOUCH SCREEN (OPENS ON LAPTOP CLICK) -->
+<section id="getInTouchScreen" class="git-screen-overlay" aria-label="Get in Touch">
+    <div class="git-topbar">
+        <button type="button" class="git-back-btn" onclick="closeGetInTouchScreen()">← Back</button>
+        <span class="git-brand-tag">SEAOX</span>
+    </div>
+    <div class="git-scroll-body">
+        <div class="git-container">
+            <div class="git-left-col">
+                <div class="git-pill">✉️ SUPPORT & INQUIRIES</div>
+                <h2 class="git-heading">Get in Touch</h2>
+                <p class="git-subtext">Select Email or WhatsApp below, enter your details, and send your message directly.</p>
+
+                <button type="button" id="selectEmailBox" class="channel-select-card selected-green" onclick="selectSendChannel('email')">
+                    <div class="channel-card-left">
+                        <div class="channel-card-icon">✉️</div>
+                        <div>
+                            <span class="channel-card-label">EMAIL US</span>
+                            <span class="channel-card-value">seaoxseaox@gmail.com</span>
+                        </div>
+                    </div>
+                    <span class="channel-radio-badge" id="emailBadge">Selected</span>
+                </button>
+
+                <button type="button" id="selectWhatsappBox" class="channel-select-card" onclick="selectSendChannel('whatsapp')">
+                    <div class="channel-card-left">
+                        <div class="channel-card-icon">💬</div>
+                        <div>
+                            <span class="channel-card-label">WHATSAPP NUMBER</span>
+                            <span class="channel-card-value">+91 9473991699</span>
+                        </div>
+                    </div>
+                    <span class="channel-radio-badge" id="whatsappBadge">Select</span>
+                </button>
+            </div>
+
+            <form class="git-form-card" id="gitMessageForm" onsubmit="submitGetInTouchMessage(event)">
+                <div class="git-field">
+                    <label for="gitName">YOUR NAME</label>
+                    <input type="text" id="gitName" placeholder="Enter your name" required>
+                </div>
+                <div class="git-field">
+                    <label for="gitEmail">EMAIL ADDRESS</label>
+                    <input type="email" id="gitEmail" placeholder="name@example.com" required>
+                </div>
+                <div class="git-field">
+                    <label for="gitMessage">YOUR MESSAGE</label>
+                    <textarea id="gitMessage" placeholder="Write your message..." required></textarea>
+                </div>
+                <button type="submit" class="git-send-btn" id="gitSubmitBtn">Send Message ✈️ (Email)</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICE PAGE (App / Software / Website) + CONTACT FORM -->
+<section id="servicePage" class="git-screen-overlay" aria-label="SEAOX Service">
+    <div class="git-topbar">
+        <button type="button" class="git-back-btn" onclick="closeServicePage()">← Back</button>
+        <span class="git-brand-tag">SEAOX</span>
+    </div>
+    <div class="git-scroll-body" id="svcScroll">
+        <div class="svc-inner" id="svcContent"></div>
+
+        <div class="svc-inner svc-contact" id="svcContact">
+            <div class="git-container">
+                <div class="git-left-col">
+                    <div class="git-pill">✉️ SUPPORT & INQUIRIES</div>
+                    <h2 class="git-heading">Get in Touch</h2>
+                    <p class="git-subtext">Select Email or WhatsApp below, enter your details, and send your message directly.</p>
+
+                    <button type="button" id="svcEmailBox" class="channel-select-card selected-green" onclick="svcSelectChannel('email')">
+                        <div class="channel-card-left">
+                            <div class="channel-card-icon">✉️</div>
+                            <div>
+                                <span class="channel-card-label">EMAIL US</span>
+                                <span class="channel-card-value">seaoxseaox@gmail.com</span>
+                            </div>
+                        </div>
+                        <span class="channel-radio-badge" id="svcEmailBadge">Selected</span>
+                    </button>
+
+                    <button type="button" id="svcWaBox" class="channel-select-card" onclick="svcSelectChannel('whatsapp')">
+                        <div class="channel-card-left">
+                            <div class="channel-card-icon">💬</div>
+                            <div>
+                                <span class="channel-card-label">WHATSAPP NUMBER</span>
+                                <span class="channel-card-value">+91 9473991699</span>
+                            </div>
+                        </div>
+                        <span class="channel-radio-badge" id="svcWaBadge">Select</span>
+                    </button>
+                </div>
+
+                <form class="git-form-card" id="svcForm" onsubmit="submitServiceMessage(event)">
+                    <div class="git-field">
+                        <label for="svcName">YOUR NAME</label>
+                        <input type="text" id="svcName" placeholder="Enter your name" required>
+                    </div>
+                    <div class="git-field">
+                        <label for="svcEmail">EMAIL ADDRESS</label>
+                        <input type="email" id="svcEmail" placeholder="name@example.com" required>
+                    </div>
+                    <div class="git-field">
+                        <label for="svcMsg">YOUR MESSAGE</label>
+                        <textarea id="svcMsg" placeholder="Write your message..." required></textarea>
+                    </div>
+                    <button type="submit" class="git-send-btn" id="svcSubmitBtn">Send Message ✈️ (Email)</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FULL-SCREEN WHITE REVIEWS VIEW -->
+<section id="reviewsWhiteScreen" class="reviews-white-screen" aria-label="User Reviews">
+    <div class="reviews-screen-topbar">
+        <button type="button" class="reviews-back-btn" onclick="closeReviewsScreen()">← Back</button>
+        <div class="reviews-screen-title-wrap">
+            <h2>User Reviews</h2>
+            <span>● Verified Feedback</span>
+        </div>
+    </div>
+    <div class="reviews-screen-scroll" id="reviewsScrollArea">
+        <div class="reviews-screen-inner">
+            <div class="reviews-summary-card">
+                <div>
+                    <div class="reviews-score-big">4.4 / 5.0</div>
+                    <div class="reviews-score-sub">Trusted by growing users on SEAOX</div>
+                </div>
+                <div class="reviews-rating-pill">
+                    <span class="reviews-rating-stars">★★★★☆</span>
+                    <span class="reviews-rating-note">9 Reviews</span>
+                </div>
+            </div>
+
+            <article class="real-review-item">
+                <div class="real-review-head">
+                    <div class="real-review-user">
+                        <div class="real-review-avatar">SK</div>
+                        <div class="real-review-name-row">
+                            <span class="real-review-name">1. Satyam Kashyap</span>
+                            <span class="real-review-badge">Verified</span>
+                        </div>
+                    </div>
+                    <span class="real-review-stars">★★★★★</span>
+                </div>
+                <p class="real-review-quote">"SEAOX represents a fresh approach to digital technology. I really appreciate its vision of making useful digital tools accessible to everyone."</p>
+            </article>
+
+            <article class="real-review-item">
+                <div class="real-review-head">
+                    <div class="real-review-user">
+                        <div class="real-review-avatar">AP</div>
+                        <div class="real-review-name-row">
+                            <span class="real-review-name">2. Ankesh Pushpendra</span>
+                            <span class="real-review-badge">Verified</span>
+                        </div>
+                    </div>
+                    <span class="real-review-stars">★★★★☆</span>
+                </div>
+                <p class="real-review-quote">"SEAOX offers a clean and simple digital experience. Its focus on innovation and user convenience makes it an interesting platform."</p>
+            </article>
+
+            <article class="real-review-item">
+                <div class="real-review-head">
+                    <div class="real-review-user">
+                        <div class="real-review-avatar">RK</div>
+                        <div class="real-review-name-row">
+                            <span class="real-review-name">3. Risabh Kuswaha</span>
+                            <span class="real-review-badge">Verified</span>
+                        </div>
+                    </div>
+                    <span class="real-review-stars">★★★★★</span>
+                </div>
+                <p class="real-review-quote">"I like the idea behind SEAOX. Having multiple useful digital tools in one place makes everyday tasks easier."</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- INDIVIDUAL HIGHLIGHT FEATURE PROMPT MODAL -->
+<div id="featurePromptModal" class="modal-overlay">
+    <div class="feature-prompt-box" id="featurePromptCard">
+        <button class="close-btn" onclick="closeModalById('featurePromptModal')">×</button>
+        <div class="feature-prompt-icon" id="featurePromptIcon">⚡</div>
+        <h2 id="featurePromptTitle">100% Free Online Tools</h2>
+        <p id="featurePromptText"></p>
+        <button type="button" class="feature-prompt-btn" onclick="closeModalById('featurePromptModal')">Got it</button>
+    </div>
+</div>
+
+<!-- WHY CHOOSE SEAOX MODAL -->
+<div id="whyModal" class="modal-overlay">
+    <div class="about-modal-content">
+        <div class="about-header">
+            <button class="about-exit-btn" onclick="closeModalById('whyModal')">✖</button>
+            <div class="about-header-brand"><img src="favicon.jpg" alt="SEAOX Icon" class="about-logo-img"><img src="1000060185-removebg-preview.png" alt="SEAOX" class="about-logo-text-img"></div>
+            <p>Why Choose SEAOX?</p>
+        </div>
+        <div class="about-scroll-area">
+            <p>At SEAOX, we believe technology should be simple, accessible, and affordable for everyone.</p>
+            <p><strong>Here's why you should choose us:</strong></p>
+            <ul class="why-modal-list">
+                <li>🚀 <strong>Innovative Solutions:</strong> We build modern digital solutions designed to solve real-world problems.</li>
+                <li>💡 <strong>Affordable Services:</strong> We focus on providing cost-effective solutions for individuals, startups, and businesses.</li>
+                <li>🛠️ <strong>Multiple Digital Services:</strong> From free online tools to custom websites, mobile apps, and software development.</li>
+                <li>🎯 <strong>Customer-Focused Approach:</strong> We understand your requirements and work towards delivering solutions that match your goals.</li>
+                <li>🤝 <strong>Commitment to Quality:</strong> We focus on usability, functionality, and continuous improvement.</li>
+                <li>🌐 <strong>One Digital Destination:</strong> Explore useful digital tools and development services in one place.</li>
+            </ul>
+            <div class="highlight-box">Choose SEAOX — Turning Ideas Into Digital Solutions.</div>
+            <div class="why-contact-box" id="whyContactDetails">
+                <div class="why-contact-row">🌐 Website: <a href="https://seaox.in" target="_blank" rel="noopener">https://seaox.in</a></div>
+                <div class="why-contact-row">📩 Email: <a href="mailto:seaoxseaox@gmail.com">seaoxseaox@gmail.com</a></div>
+                <div class="why-contact-row">📱 WhatsApp: <a href="https://wa.me/919473991699" target="_blank" rel="noopener">+91 9473991699</a></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CONTACT MODAL -->
+<div id="contactModal" class="modal-overlay">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeModalById('contactModal')">×</button>
+        <h2>Contact Us</h2>
+        <p>Want to build a website, app, or software? Let's talk!<br><span class="support-link" onclick="openAboutModal(this)">Click Support</span></p>
+        <form id="contactForm" onsubmit="sendToWhatsApp(event)">
+            <label for="cName">Name</label><input type="text" id="cName" placeholder="Enter your name" required>
+            <label for="cType">Development Type</label>
+            <select id="cType" required><option value="" disabled selected>Select what you need</option><option value="Website">🌐 Website</option><option value="Android App">📱 Android App</option><option value="iOS App">🍎 iOS App</option><option value="Software">💻 Software</option><option value="Graphic Design">🎨 Graphic Design</option><option value="Video Editing">🎬 Video Editing</option><option value="Other">✨ Other</option></select>
+            <label for="cIdea">Explain Your Idea</label><textarea id="cIdea" placeholder="Example: I want a website for my shop..." required></textarea>
+            <label for="cNumber">Contact 📞 Number</label><input type="tel" id="cNumber" placeholder="e.g. 9876543210" pattern="[0-9+\\s-]{7,15}" required>
+            <button type="submit" class="send-msg-btn">📩 Send on WhatsApp</button>
+            <button type="button" class="email-msg-btn" onclick="sendToEmail()">✉️ Send via Email</button>
+        </form>
+    </div>
+</div>
+
+<!-- ABOUT MODAL -->
+<div id="aboutModal" class="modal-overlay">
+    <div class="about-modal-content">
+        <div class="about-header">
+            <button class="about-exit-btn" onclick="closeModalById('aboutModal')">✖</button>
+            <div class="about-header-brand"><img src="favicon.jpg" alt="SEAOX Icon" class="about-logo-img"><img src="1000060185-removebg-preview.png" alt="SEAOX" class="about-logo-text-img"></div>
+            <p>Innovation That Makes Life Easier.</p>
+        </div>
+        <div class="about-scroll-area">
+            <h2>🌐 About SEAOX</h2><p>SEAOX is a technology and digital solutions company established in 2026. It creates smart, simple, and useful digital products.</p>
+            <h2>👥 Leadership</h2><p>CEO: Satyam Kashyap<br>Head Chairman: Shivam Kashyap</p>
+            <h2>📍 Locations</h2><p>Lucknow and Amethi, Uttar Pradesh, India.</p>
+            <h2>🚀 What We Do</h2>
+            <h3>📱 Mobile App Development</h3><p>We create useful Android and iOS mobile applications. Custom development is a paid service.</p>
+            <h3>🌍 Website Development</h3><p>We build modern, professional websites. Custom development is a paid service.</p>
+            <h3>💻 Software Development</h3><p>Custom software development is available as a paid service.</p>
+            <h3>🎨 Tools and Design</h3><p>Available online tools and design services are free. Availability and features may vary by service.</p>
+            <h3>🛠️ Website Tools</h3><ul><li>PDF Maker</li><li>Photo Compressor</li><li>Screenshot Editor</li><li>Invoice Generator</li><li>Video Editor</li><li>PDF Protect</li><li>QR Code Maker</li><li>Smart Calculator</li><li>All-in-One Calculator</li><li>Visiting Card Maker</li><li>PDF Translator</li></ul>
+            <h2>📞 Contact</h2><p>Email: seaoxseaox@gmail.com<br>WhatsApp: +91 9473991699<br>Instagram: @seaox.in</p>
+            <div class="highlight-box">SEAOX – Innovation That Makes Life Easier.</div>
+        </div>
+    </div>
+</div>
+
+<!-- SEAOX AI ASSISTANT PANEL -->
+<div class="ai-chat-panel" id="seaoxAI" role="dialog" aria-label="SEAOX Assistant">
+    <div class="ai-chat-header">
+        <img src="favicon.jpg" alt="SEAOX">
+        <div class="ai-chat-heading">SEAOX Assistant<small>Official Website Support</small></div>
+        <button class="ai-chat-close" onclick="toggleSeaoxAI()" aria-label="Close chat">×</button>
+    </div>
+    <div class="ai-chat-messages" id="aiMessages">
+        <div class="ai-message ai-bot">👋 Hello! Welcome to SEAOX.
+I'm your SEAOX AI Assistant. 🤖</div>
+        <div class="ai-quick-wrap">
+            <button class="ai-quick" onclick="askSeaox('Aap kaise ho?')">Aap kaise ho?</button>
+            <button class="ai-quick" onclick="askSeaox('SEAOX kya hai?')">SEAOX kya hai?</button>
+            <button class="ai-quick" onclick="askSeaox('Kya SEAOX ke tools free hain?')">Tools free hain?</button>
+            <button class="ai-quick" onclick="askSeaox('Mujhe website banwani hai')">Website banwani hai</button>
+        </div>
+    </div>
+    <div class="ai-chat-input-area">
+        <div class="ai-input-shell">
+            <textarea id="aiUserInput" rows="1" placeholder="Ask SEAOX anything..." autocomplete="off"></textarea>
+            <button id="aiSendBtn" onclick="sendSeaoxMessage()" aria-label="Send message">↑</button>
+        </div>
+    </div>
+    <div class="ai-support">Support: <a href="https://wa.me/919473991699" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:seaoxseaox@gmail.com">Email</a></div>
+</div>
+
+<script>
+const featurePrompts={
+    free:{
+        icon:'⚡',
+        title:'100% Free Online Tools',
+        text:'SEAOX provides 100% free online tools designed to make everyday digital tasks easier. Access useful tools without expensive subscriptions or unnecessary complications.'
+    },
+    secure:{
+        icon:'🛡️',
+        title:'Fast & Secure Always',
+        text:'Experience smooth and reliable digital tools with a focus on speed, security, and user privacy. We aim to make every interaction simple, efficient, and safe.'
+    },
+    everyone:{
+        icon:'🌍',
+        title:'Made for Everyone',
+        text:'Technology should be accessible to everyone. SEAOX creates simple, user-friendly digital solutions for students, professionals, creators, businesses, and everyday users.'
+    }
+};
+
+/* ================= SCROLL-TRIGGERED PERCENTAGE RING ANIMATION AT BOTTOM ================= */
+function animateSingleRing(ringEl) {
+    if (!ringEl || ringEl.dataset.pctAnimated === '1') return;
+    ringEl.dataset.pctAnimated = '1';
+    const target = Math.max(0, Math.min(100, Number(ringEl.dataset.targetPct || 0)));
+    const labelEl = ringEl.querySelector('.tech-pct-inner');
+    const duration = 900;
+    const startTime = performance.now();
+
+    function frame(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(eased * target);
+        ringEl.style.setProperty('--tool-pct', (eased * target).toFixed(1));
+        if (labelEl) labelEl.textContent = `${current}%`;
+        if (progress < 1) {
+            requestAnimationFrame(frame);
+        } else {
+            ringEl.style.setProperty('--tool-pct', String(target));
+            if (labelEl) labelEl.textContent = `${target}%`;
+        }
+    }
+    requestAnimationFrame(frame);
+}
+
+let toolRingObserver = null;
+function initToolPercentageScrollAnimation() {
+    const rings = document.querySelectorAll('.tech-pct-ring');
+    if (!rings.length) return;
+    if (!('IntersectionObserver' in window)) {
+        rings.forEach(animateSingleRing);
+        return;
+    }
+    if (toolRingObserver) toolRingObserver.disconnect();
+    toolRingObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                animateSingleRing(entry.target);
+                toolRingObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.25 });
+
+    rings.forEach((ring) => {
+        const rect = ring.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
+            animateSingleRing(ring);
+        } else {
+            toolRingObserver.observe(ring);
+        }
+    });
+}
+
+/* ================= AUTO-SLIDING 9 REVIEWS AT BOTTOM (NO BUTTONS) ================= */
+const singleReviewItems = [
+    {
+        avatar: 'SK',
+        name: 'Satyam Kashyap',
+        stars: '★★★★★',
+        quote: '"SEAOX represents a fresh approach to digital technology. I really appreciate its vision of making useful digital tools accessible to everyone."'
+    },
+    {
+        avatar: 'AP',
+        name: 'Ankesh Pushpendra',
+        stars: '★★★★☆',
+        quote: '"SEAOX offers a clean and simple digital experience. Its focus on innovation and user convenience makes it an interesting platform."'
+    },
+    {
+        avatar: 'RK',
+        name: 'Risabh Kuswaha',
+        stars: '★★★★★',
+        quote: '"I like the idea behind SEAOX. Having multiple useful digital tools in one place makes everyday tasks easier."'
+    },
+    {
+        avatar: 'VS',
+        name: 'Vikash Sharma',
+        stars: '★★★★☆',
+        quote: '"Fast loading tools and clean interface. Very helpful for quick daily work without extra steps."'
+    },
+    {
+        avatar: 'PM',
+        name: 'Pooja Mishra',
+        stars: '★★★★★',
+        quote: '"The PDF and image tools work smoothly on mobile and save a lot of time for everyday tasks."'
+    },
+    {
+        avatar: 'AK',
+        name: 'Aman Verma',
+        stars: '★★★★☆',
+        quote: '"Practical digital utilities and helpful project support. Great experience using SEAOX."'
+    },
+    {
+        avatar: 'NS',
+        name: 'Neha Singh',
+        stars: '★★★★★',
+        quote: '"Simple, clear, and reliable platform with useful tools gathered in one convenient place."'
+    },
+    {
+        avatar: 'RG',
+        name: 'Rahul Gupta',
+        stars: '★★★★☆',
+        quote: '"Smooth performance and easy-to-use features for both personal and business requirements."'
+    },
+    {
+        avatar: 'DT',
+        name: 'Deepak Tiwari',
+        stars: '★★★★★',
+        quote: '"Innovative approach with helpful tools and responsive support whenever we need assistance."'
+    }
+];
+
+let activeSingleRevIdx = 0;
+let singleRevSwapTimer = null;
+
+function applySingleReviewContent(idx) {
+    const item = singleReviewItems[idx];
+    if (!item) return;
+    document.getElementById('singleRevAvatar').textContent = item.avatar;
+    document.getElementById('singleRevName').textContent = item.name;
+    document.getElementById('singleRevStars').textContent = item.stars;
+    document.getElementById('singleRevQuote').textContent = item.quote;
+    document.getElementById('singleRevCounter').textContent = `Review ${idx + 1} of ${singleReviewItems.length}`;
+}
+
+function autoSlideSingleReview() {
+    const box = document.getElementById('singleReviewBox');
+    activeSingleRevIdx = (activeSingleRevIdx + 1) % singleReviewItems.length;
+    if (!box) {
+        applySingleReviewContent(activeSingleRevIdx);
+        return;
+    }
+    clearTimeout(singleRevSwapTimer);
+    box.classList.add('swapping');
+    singleRevSwapTimer = setTimeout(() => {
+        applySingleReviewContent(activeSingleRevIdx);
+        box.classList.remove('swapping');
+    }, 220);
+}
+
+applySingleReviewContent(0);
+setInterval(autoSlideSingleReview, 3500);
+
+function handleReviewClickToBottom() {
+    const bottomTarget = document.documentElement.scrollHeight;
+    window.scrollTo({ top: bottomTarget, behavior: 'smooth' });
+}
+
+/* ================= HOME PAGE ENGLISH-ONLY FAQ ================= */
+const englishFaqItems = [
+    { q: 'Are SEAOX tools free to use?', a: 'Yes! Many SEAOX online tools are completely free to use. You can access them without any subscription.' },
+    { q: 'Can I get a website developed by SEAOX?', a: 'Yes! We develop business, portfolio, personal, and professional websites. Website development is a paid service.' },
+    { q: 'Does SEAOX work on mobile devices?', a: 'Yes! You can access the SEAOX website on smartphones, tablets, and computers.' },
+    { q: 'Can SEAOX develop Android applications?', a: 'Yes! We develop Android applications based on your requirements. Contact our team to discuss your project.' },
+    { q: 'Does SEAOX develop iOS applications?', a: 'Yes! We also offer app development services for iPhones and iPads.' },
+    { q: 'Are design services free on SEAOX?', a: 'Yes! Some design services are free. Custom and advanced design requirements may involve additional charges.' },
+    { q: 'Does SEAOX provide software development services?', a: 'Yes! We develop custom software according to your business and personal requirements.' },
+    { q: 'Does SEAOX offer PDF tools?', a: 'Yes! SEAOX provides useful PDF tools, including PDF protection, PDF creation, and PDF translation.' },
+    { q: 'Can I get customer support from SEAOX?', a: 'Yes! You can contact our team by email for questions, assistance, and support.' },
+    { q: 'Can I contact SEAOX for a custom project?', a: 'Yes! You can share your ideas for a website, app, or software. Our team will discuss your requirements.' }
+];
+
+let openFaqIndex = -1;
+let faqScrollObserver = null;
+
+function observeFaqItems() {
+    const cards = document.querySelectorAll('#faqAccordionList .faq-item');
+    if (!('IntersectionObserver' in window)) {
+        cards.forEach(c => c.classList.add('in-view'));
+        return;
+    }
+    if (faqScrollObserver) faqScrollObserver.disconnect();
+    faqScrollObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                faqScrollObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.08 });
+    cards.forEach((card, idx) => {
+        card.style.transitionDelay = `${Math.min(idx * 45, 270)}ms`;
+        faqScrollObserver.observe(card);
+    });
+}
+
+function renderEnglishFaqList() {
+    const listEl = document.getElementById('faqAccordionList');
+    listEl.innerHTML = '';
+    englishFaqItems.forEach((item, index) => {
+        const isOpen = openFaqIndex === index;
+        const card = document.createElement('div');
+        card.className = 'faq-item' + (isOpen ? ' open' : '');
+        card.innerHTML = `
+            <button type="button" class="faq-q-btn" aria-expanded="${isOpen}" onclick="toggleFaqItem(${index})">
+                <span class="faq-q-left">
+                    <span class="faq-q-num">${index + 1}</span>
+                    <span class="faq-q-text">${item.q}</span>
+                </span>
+                <span class="faq-chevron" aria-hidden="true">⌄</span>
+            </button>
+            <div class="faq-a-wrap">
+                <div class="faq-a-inner">
+                    <div class="faq-a-body"><span class="faq-ghost">${item.a}</span><span class="faq-typed" data-full="${item.a}"></span></div>
+                </div>
+            </div>
+        `;
+        listEl.appendChild(card);
+    });
+    observeFaqItems();
+}
+
+let faqTypeTimer=null;
+function typeFaqAnswer(card){
+    clearInterval(faqTypeTimer);
+    const el=card.querySelector('.faq-typed');
+    if(!el) return;
+    const full=el.dataset.full||'';
+    el.textContent='';
+    const total=2000;               // answer types out over 2 seconds
+    const start=performance.now();
+    el.classList.add('typing');
+    let prevLen=0, nextKeyAt=0;
+    faqTypeTimer=setInterval(()=>{
+        const p=Math.min(1,(performance.now()-start)/total);
+        const len=Math.ceil(full.length*p);
+        el.textContent=full.slice(0,len);
+        const nowT=performance.now();
+        if(len>prevLen && nowT>=nextKeyAt){                          // key sound with uneven, human timing
+            SFX.tick(full.charAt(len-1)===' ');
+            nextKeyAt=nowT+55+Math.random()*60;
+        }
+        prevLen=len;
+        if(p>=1){clearInterval(faqTypeTimer);el.classList.remove('typing');}
+    },30);
+}
+function toggleFaqItem(idx) {
+    openFaqIndex = (openFaqIndex === idx) ? -1 : idx;
+    const cards = document.querySelectorAll('#faqAccordionList .faq-item');
+    cards.forEach((card, i) => {
+        const active = i === openFaqIndex;
+        card.classList.toggle('open', active);
+        const btn = card.querySelector('.faq-q-btn');
+        if (btn) btn.setAttribute('aria-expanded', String(active));
+        if (active) typeFaqAnswer(card);
+        else { const t=card.querySelector('.faq-typed'); if(t) t.textContent=''; }
+    });
+    if(openFaqIndex===-1) clearInterval(faqTypeTimer);
+}
+
+renderEnglishFaqList();
+initToolPercentageScrollAnimation();
+
+/* GET IN TOUCH (LAPTOP CLICK) LOGIC */
+let selectedSendChannel = 'email';
+let gitCloseTimer = null;
+
+function selectSendChannel(channel) {
+    selectedSendChannel = channel === 'whatsapp' ? 'whatsapp' : 'email';
+    const emailBox = document.getElementById('selectEmailBox');
+    const waBox = document.getElementById('selectWhatsappBox');
+    const emailBadge = document.getElementById('emailBadge');
+    const waBadge = document.getElementById('whatsappBadge');
+    const submitBtn = document.getElementById('gitSubmitBtn');
+
+    if (selectedSendChannel === 'email') {
+        emailBox.classList.add('selected-green');
+        waBox.classList.remove('selected-green');
+        emailBadge.textContent = 'Selected';
+        waBadge.textContent = 'Select';
+        submitBtn.textContent = 'Send Message ✈️ (Email)';
+    } else {
+        waBox.classList.add('selected-green');
+        emailBox.classList.remove('selected-green');
+        waBadge.textContent = 'Selected';
+        emailBadge.textContent = 'Select';
+        submitBtn.textContent = 'Send Message ✈️ (WhatsApp)';
+    }
+}
+
+function openGetInTouchScreen() {
+    const screen = document.getElementById('getInTouchScreen');
+    if (!screen) return;
+    clearTimeout(gitCloseTimer);
+    selectSendChannel('email');
+    screen.style.display = 'flex';
+    document.body.classList.add('git-screen-open');
+    requestAnimationFrame(() => {
+        screen.classList.add('open');
+    });
+}
+
+function closeGetInTouchScreen() {
+    const screen = document.getElementById('getInTouchScreen');
+    if (!screen) return;
+    screen.classList.remove('open');
+    document.body.classList.remove('git-screen-open');
+    clearTimeout(gitCloseTimer);
+    gitCloseTimer = setTimeout(() => {
+        if (!screen.classList.contains('open')) {
+            screen.style.display = 'none';
+        }
+    }, 240);
+}
+
+function submitGetInTouchMessage(e) {
+    e.preventDefault();
+    const name = document.getElementById('gitName').value.trim();
+    const email = document.getElementById('gitEmail').value.trim();
+    const messageText = document.getElementById('gitMessage').value.trim();
+    if (!name || !email || !messageText) return;
+
+    if (selectedSendChannel === 'whatsapp') {
+        const waText = `*New Message — SEAOX*\n\nName: ${name}\nEmail: ${email}\nMessage: ${messageText}`;
+        window.open(`https://wa.me/919473991699?text=${encodeURIComponent(waText)}`, '_blank', 'noopener');
+    } else {
+        const subject = `Message from ${name} via SEAOX`;
+        const body = `Name: ${name}\nEmail: ${email}\n\nMessage:\n${messageText}`;
+        window.location.href = `mailto:seaoxseaox@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+}
+
+function updateReviewScrollSlide(){
+    const scrollArea=document.getElementById('reviewsScrollArea');
+    if(!scrollArea)return;
+    const scrollTop=scrollArea.scrollTop;
+    const cards=scrollArea.querySelectorAll('.real-review-item');
+    cards.forEach((card)=>{
+        const relativeTop=card.offsetTop-scrollTop;
+        if(relativeTop<-28){
+            card.classList.add('slide-out-right');
+        }else{
+            card.classList.remove('slide-out-right');
+        }
+    });
+}
+
+let reviewsCloseTimer=null;
+function openReviewsScreen(){
+    const screen=document.getElementById('reviewsWhiteScreen');
+    const scrollArea=document.getElementById('reviewsScrollArea');
+    if(!screen)return;
+    clearTimeout(reviewsCloseTimer);
+    if(scrollArea)scrollArea.scrollTop=0;
+    screen.style.display='flex';
+    document.body.classList.add('reviews-screen-open');
+    requestAnimationFrame(()=>{
+        screen.classList.add('open');
+        updateReviewScrollSlide();
+    });
+}
+function closeReviewsScreen(){
+    const screen=document.getElementById('reviewsWhiteScreen');
+    if(!screen)return;
+    screen.classList.remove('open');
+    document.body.classList.remove('reviews-screen-open');
+    clearTimeout(reviewsCloseTimer);
+    reviewsCloseTimer=setTimeout(()=>{
+        if(!screen.classList.contains('open')){
+            screen.style.display='none';
+        }
+    },250);
+}
+
+const reviewsScrollArea=document.getElementById('reviewsScrollArea');
+if(reviewsScrollArea){
+    reviewsScrollArea.addEventListener('scroll',updateReviewScrollSlide,{passive:true});
+}
+
+function setOriginFromElement(modalEl, triggerEl){
+    const box=modalEl.querySelector('.feature-prompt-box, .about-modal-content, .modal-content');
+    if(!box)return;
+    if(!triggerEl){
+        box.style.setProperty('--origin-x','0px');
+        box.style.setProperty('--origin-y','0px');
+        box.style.setProperty('--transform-origin','center center');
+        return;
+    }
+    const rect=triggerEl.getBoundingClientRect();
+    const btnCenterX=rect.left+rect.width/2;
+    const btnCenterY=rect.top+rect.height/2;
+    const viewCenterX=window.innerWidth/2;
+    const viewCenterY=window.innerHeight/2;
+    const offsetX=(btnCenterX-viewCenterX)*0.68;
+    const offsetY=(btnCenterY-viewCenterY)*0.68;
+    box.style.setProperty('--origin-x',`${offsetX.toFixed(1)}px`);
+    box.style.setProperty('--origin-y',`${offsetY.toFixed(1)}px`);
+    box.style.setProperty('--transform-origin',`${btnCenterX.toFixed(1)}px ${btnCenterY.toFixed(1)}px`);
+}
+
+function openAnimatedModal(modalId, triggerEl){
+    const modal=document.getElementById(modalId);
+    if(!modal)return;
+    clearTimeout(modal._closeTimer);
+    modal.classList.remove('is-closing');
+    setOriginFromElement(modal, triggerEl);
+    modal.style.display='flex';
+    void modal.offsetWidth;
+    requestAnimationFrame(()=>{
+        modal.classList.add('is-visible');
+        if(modalId==='whyModal'){
+            const contactEl=document.getElementById('whyContactDetails');
+            if(contactEl){
+                contactEl.style.display='flex';
+                contactEl.style.visibility='visible';
+                contactEl.style.opacity='1';
+            }
+        }
+    });
+}
+
+function closeModalById(modalId){
+    const modal=document.getElementById(modalId);
+    if(!modal || modal.style.display==='none')return;
+    modal.classList.remove('is-visible');
+    modal.classList.add('is-closing');
+    clearTimeout(modal._closeTimer);
+    modal._closeTimer=setTimeout(()=>{
+        modal.classList.remove('is-closing');
+        modal.style.display='none';
+    },250);
+}
+
+function openFeaturePrompt(key, triggerEl){
+    const item=featurePrompts[key];
+    if(!item)return;
+    document.getElementById('featurePromptIcon').textContent=item.icon;
+    document.getElementById('featurePromptTitle').textContent=item.title;
+    document.getElementById('featurePromptText').textContent=item.text;
+    openAnimatedModal('featurePromptModal', triggerEl);
+}
+
+function switchPage(page){
+    closeReviewsScreen();
+    closeGetInTouchScreen();
+    const homePage=document.getElementById('homePage');
+    const toolsPage=document.getElementById('toolsPage');
+    const navHome=document.getElementById('navHomeBtn');
+    const navTools=document.getElementById('navToolsBtn');
+    if(page==='tools'){
+        homePage.classList.remove('active-page');
+        toolsPage.classList.add('active-page');
+        navHome.classList.remove('active-tab');
+        navTools.classList.add('active-tab');
+    }else{
+        toolsPage.classList.remove('active-page');
+        homePage.classList.add('active-page');
+        navTools.classList.remove('active-tab');
+        navHome.classList.add('active-tab');
+        observeFaqItems();
+        initToolPercentageScrollAnimation();
+    }
+    window.scrollTo({top:0,behavior:'smooth'});
+}
+
+const track=document.getElementById('sliderTrack');
+const dotsContainer=document.getElementById('sliderDots');
+const slides=document.querySelectorAll('.slide');
+let currentIndex=0,slideInterval;
+slides.forEach((_,index)=>{const dot=document.createElement('div');dot.className='dot'+(index===0?' active':'');dotsContainer.appendChild(dot)});
+const dots=document.querySelectorAll('.dot');
+function updateSlider(){track.style.transform=`translateX(-${currentIndex*100}%)`;dots.forEach(d=>d.classList.remove('active'));dots[currentIndex].classList.add('active')}
+function nextSlide(){currentIndex=(currentIndex+1)%slides.length;updateSlider()}
+function startAutoSlide(){stopAutoSlide();slideInterval=setInterval(nextSlide,3000)}
+function stopAutoSlide(){clearInterval(slideInterval)}
+startAutoSlide();
+track.addEventListener('mouseenter',stopAutoSlide);
+track.addEventListener('mouseleave',startAutoSlide);
+track.addEventListener('touchstart',stopAutoSlide,{passive:true});
+track.addEventListener('touchend',startAutoSlide,{passive:true});
+
+function openModal(triggerEl){openAnimatedModal('contactModal', triggerEl)}
+function closeModal(){closeModalById('contactModal')}
+
+/* HERO 3D GLASS BUTTONS: open Contact form with the service pre-selected */
+function openServiceModal(serviceType, triggerEl){
+    const sel=document.getElementById('cType');
+    if(sel) sel.value=serviceType;
+    openAnimatedModal('contactModal', triggerEl);
+}
+
+function openAboutModal(triggerEl){
+    closeModalById('contactModal');
+    setTimeout(()=>openAnimatedModal('aboutModal', triggerEl),120);
+}
+function closeAboutModal(){closeModalById('aboutModal')}
+function openWhyModal(triggerEl){openAnimatedModal('whyModal', triggerEl)}
+function closeWhyModal(){closeModalById('whyModal')}
+
+window.addEventListener('click',function(e){
+    if(e.target.classList && e.target.classList.contains('modal-overlay')){
+        closeModalById(e.target.id);
+    }
+});
+
+function sendToWhatsApp(e){
+    e.preventDefault();
+    const name=document.getElementById('cName').value.trim();
+    const type=document.getElementById('cType').value;
+    const idea=document.getElementById('cIdea').value.trim();
+    const number=document.getElementById('cNumber').value.trim();
+    const message=`*🚀 New Enquiry — SEAOX*\n\n👤 Name: ${name}\n💼 Type: ${type}\n💡 Idea: ${idea}\n📞 Contact: ${number}`;
+    window.open(`https://wa.me/919473991699?text=${encodeURIComponent(message)}`,'_blank','noopener');
+    document.getElementById('contactForm').reset();
+    setTimeout(()=>closeModalById('contactModal'),800);
+}
+function sendToEmail(){
+    const name=document.getElementById('cName').value.trim();
+    const type=document.getElementById('cType').value;
+    const idea=document.getElementById('cIdea').value.trim();
+    const number=document.getElementById('cNumber').value.trim();
+    if(!name||!type||!idea||!number){alert('Please fill all details.');return}
+    const subject=`New Enquiry from ${name}`;
+    const body=`🚀 Enquiry\n\nName: ${name}\nType: ${type}\nIdea: ${idea}\nContact: ${number}`;
+    window.location.href=`mailto:seaoxseaox@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    document.getElementById('contactForm').reset();
+    setTimeout(()=>closeModalById('contactModal'),1000);
+}
+
+/* ================= SERVICE PAGES: App / Software / Website ================= */
+function svgWrap(inner,s){
+    return `<svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true">
+    <defs>
+      <linearGradient id="bg${s}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a6bff"/><stop offset="1" stop-color="#0b1a4a"/></linearGradient>
+      <linearGradient id="sc${s}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16265a"/><stop offset="1" stop-color="#070d22"/></linearGradient>
+      <filter id="gl${s}"><feGaussianBlur stdDeviation="9"/></filter>
+    </defs>${inner}</svg>`;
+}
+
+function mockApp(s){
+    const cols=['#38bdf8','#f59e0b','#a855f7','#22c55e','#ec4899','#3b82f6','#f97316','#14b8a6','#eab308'];
+    let g='';
+    cols.forEach((c,i)=>{g+=`<rect x="${82+(i%3)*26}" y="${58+Math.floor(i/3)*26}" width="20" height="20" rx="6" fill="${c}"/>`;});
+    return svgWrap(`
+    <ellipse cx="180" cy="125" rx="150" ry="92" fill="#1f6bff" opacity=".3" filter="url(#gl${s})"/>
+    <g transform="rotate(-7 118 120)">
+      <rect x="66" y="14" width="104" height="206" rx="18" fill="#0a1230" stroke="#8fb4ff" stroke-width="2"/>
+      <rect x="73" y="22" width="90" height="190" rx="12" fill="url(#sc${s})"/>
+      <rect x="104" y="26" width="28" height="6" rx="3" fill="#02040c"/>
+      <rect x="82" y="40" width="54" height="8" rx="4" fill="#38bdf8"/>
+      ${g}
+      <rect x="82" y="148" width="74" height="9" rx="4.5" fill="#fff" opacity=".13"/>
+      <rect x="82" y="164" width="52" height="9" rx="4.5" fill="#fff" opacity=".13"/>
+      <rect x="82" y="186" width="74" height="14" rx="7" fill="#ffd60a"/>
+    </g>
+    <g transform="rotate(6 236 130)">
+      <rect x="186" y="30" width="100" height="196" rx="14" fill="#0a1230" stroke="#a78bfa" stroke-width="2"/>
+      <rect x="193" y="40" width="86" height="176" rx="9" fill="url(#sc${s})"/>
+      <circle cx="236" cy="48" r="3" fill="#02040c"/>
+      <rect x="201" y="58" width="70" height="42" rx="8" fill="url(#bg${s})"/>
+      <polyline points="205,92 218,80 230,86 244,70 266,76" fill="none" stroke="#ffd60a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="201" y="108" width="70" height="14" rx="5" fill="#fff" opacity=".12"/>
+      <rect x="201" y="128" width="70" height="14" rx="5" fill="#fff" opacity=".12"/>
+      <rect x="201" y="148" width="70" height="14" rx="5" fill="#fff" opacity=".12"/>
+      <rect x="201" y="192" width="70" height="16" rx="8" fill="#1f8bff"/>
+    </g>
+    <rect x="262" y="16" width="36" height="36" rx="10" fill="#2f7bff"/>
+    <text x="280" y="42" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="Arial,sans-serif">A</text>
+    <rect x="30" y="58" width="30" height="30" rx="9" fill="#2a6bff" opacity=".9"/>
+    <rect x="300" y="160" width="36" height="36" rx="10" fill="#22c55e"/>
+    <path d="M309 181a9 9 0 0118 0z" fill="#fff"/>
+    <circle cx="314" cy="177" r="1.4" fill="#22c55e"/><circle cx="322" cy="177" r="1.4" fill="#22c55e"/>`,s);
+}
+
+function mockSoft(s){
+    let bars='';
+    [40,62,48,80,58,92,70].forEach((h,i)=>{
+        const bh=h*0.55;
+        bars+=`<rect x="${150+i*14}" y="${152-bh}" width="9" height="${bh}" rx="2" fill="${i%3===0?'#ffd60a':'#38bdf8'}"/>`;
+    });
+    const side=[30,44,58,72].map(y=>`<rect x="37" y="${y}" width="22" height="5" rx="2.5" fill="#7dd3fc" opacity=".6"/>`).join('');
+    const kpi=[74,128,182].map((x,i)=>`<rect x="${x}" y="28" width="48" height="26" rx="5" fill="#fff" opacity=".07"/><rect x="${x+5}" y="33" width="20" height="4" rx="2" fill="${i===1?'#ffd60a':'#38bdf8'}"/><rect x="${x+5}" y="42" width="32" height="6" rx="3" fill="#fff" opacity=".6"/>`).join('');
+    return svgWrap(`
+    <ellipse cx="180" cy="120" rx="160" ry="90" fill="#1f6bff" opacity=".26" filter="url(#gl${s})"/>
+    <rect x="24" y="14" width="236" height="156" rx="10" fill="#0a1230" stroke="#6ea0ff" stroke-width="2"/>
+    <rect x="30" y="20" width="224" height="144" rx="6" fill="url(#sc${s})"/>
+    <rect x="30" y="20" width="36" height="144" rx="6" fill="#fff" opacity=".05"/>
+    ${side}${kpi}
+    <polyline points="74,86 92,76 110,82 130,66 150,72 172,62 196,70 220,58 246,64" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="104" cy="128" r="17" fill="none" stroke="#1b2f66" stroke-width="8"/>
+    <circle cx="104" cy="128" r="17" fill="none" stroke="#ffd60a" stroke-width="8" stroke-dasharray="40 107" transform="rotate(-90 104 128)"/>
+    <circle cx="104" cy="128" r="17" fill="none" stroke="#38bdf8" stroke-width="8" stroke-dasharray="36 107" stroke-dashoffset="-40" transform="rotate(-90 104 128)"/>
+    ${bars}
+    <rect x="130" y="170" width="24" height="14" fill="#1a2650"/>
+    <rect x="110" y="184" width="64" height="6" rx="3" fill="#2a3a78"/>
+    <rect x="246" y="64" width="104" height="86" rx="8" fill="#0a1230" stroke="#a78bfa" stroke-width="2"/>
+    <rect x="252" y="70" width="92" height="74" rx="5" fill="url(#sc${s})"/>
+    <circle cx="272" cy="100" r="12" fill="none" stroke="#1b2f66" stroke-width="6"/>
+    <circle cx="272" cy="100" r="12" fill="none" stroke="#38bdf8" stroke-width="6" stroke-dasharray="46 76" transform="rotate(-90 272 100)"/>
+    <rect x="292" y="88" width="46" height="6" rx="3" fill="#fff" opacity=".5"/>
+    <rect x="292" y="100" width="34" height="6" rx="3" fill="#ffd60a" opacity=".85"/>
+    <rect x="292" y="112" width="40" height="6" rx="3" fill="#fff" opacity=".3"/>
+    <rect x="258" y="124" width="80" height="10" rx="5" fill="#fff" opacity=".1"/>
+    <rect x="296" y="12" width="46" height="44" rx="12" fill="#2f7bff"/>
+    <text x="319" y="40" text-anchor="middle" font-size="17" font-weight="800" fill="#fff" font-family="Arial,sans-serif">&lt;/&gt;</text>`,s);
+}
+
+function mockWeb(s){
+    const cards=[26,82,138].map(x=>`<rect x="${x}" y="90" width="50" height="32" rx="5" fill="#fff" opacity=".08"/><rect x="${x+5}" y="95" width="22" height="4" rx="2" fill="#38bdf8"/><rect x="${x+5}" y="103" width="38" height="3" rx="1.5" fill="#fff" opacity=".4"/>`).join('');
+    return svgWrap(`
+    <ellipse cx="180" cy="125" rx="160" ry="95" fill="#1f6bff" opacity=".26" filter="url(#gl${s})"/>
+    <rect x="14" y="10" width="206" height="124" rx="9" fill="#0a1230" stroke="#6ea0ff" stroke-width="2"/>
+    <rect x="19" y="15" width="196" height="114" rx="5" fill="#0d1838"/>
+    <rect x="19" y="15" width="196" height="12" rx="5" fill="#fff" opacity=".08"/>
+    <circle cx="27" cy="21" r="2" fill="#ef4444"/><circle cx="34" cy="21" r="2" fill="#ffd60a"/><circle cx="41" cy="21" r="2" fill="#22c55e"/>
+    <rect x="26" y="34" width="84" height="9" rx="3" fill="#fff" opacity=".85"/>
+    <rect x="26" y="48" width="64" height="5" rx="2.5" fill="#fff" opacity=".35"/>
+    <rect x="26" y="60" width="38" height="12" rx="6" fill="#ffd60a"/>
+    <rect x="124" y="32" width="84" height="46" rx="6" fill="url(#bg${s})"/>
+    ${cards}
+    <rect x="104" y="134" width="26" height="12" fill="#1a2650"/>
+    <rect x="86" y="146" width="62" height="5" rx="2.5" fill="#2a3a78"/>
+    <rect x="96" y="156" width="116" height="56" rx="6" fill="#0a1230" stroke="#8fb4ff" stroke-width="2"/>
+    <rect x="101" y="161" width="106" height="46" rx="3" fill="url(#sc${s})"/>
+    <rect x="107" y="167" width="46" height="6" rx="3" fill="#fff" opacity=".85"/>
+    <rect x="107" y="178" width="30" height="4" rx="2" fill="#fff" opacity=".35"/>
+    <rect x="107" y="188" width="22" height="8" rx="4" fill="#ffd60a"/>
+    <rect x="160" y="168" width="40" height="28" rx="4" fill="url(#bg${s})"/>
+    <path d="M84 212H224L216 222H92Z" fill="#28365f" stroke="#8fb4ff" stroke-width="1.5"/>
+    <rect x="226" y="40" width="64" height="92" rx="8" fill="#0a1230" stroke="#a78bfa" stroke-width="2"/>
+    <rect x="231" y="46" width="54" height="80" rx="4" fill="url(#sc${s})"/>
+    <rect x="236" y="52" width="44" height="26" rx="4" fill="url(#bg${s})"/>
+    <rect x="236" y="84" width="44" height="8" rx="3" fill="#fff" opacity=".14"/>
+    <rect x="236" y="97" width="44" height="8" rx="3" fill="#fff" opacity=".14"/>
+    <rect x="236" y="110" width="26" height="10" rx="5" fill="#ffd60a"/>
+    <rect x="300" y="70" width="44" height="88" rx="9" fill="#0a1230" stroke="#38bdf8" stroke-width="2"/>
+    <rect x="304" y="77" width="36" height="74" rx="5" fill="url(#sc${s})"/>
+    <rect x="308" y="82" width="28" height="18" rx="3" fill="url(#bg${s})"/>
+    <rect x="308" y="106" width="28" height="6" rx="3" fill="#fff" opacity=".16"/>
+    <rect x="308" y="116" width="28" height="6" rx="3" fill="#fff" opacity=".16"/>
+    <rect x="308" y="130" width="20" height="9" rx="4.5" fill="#ffd60a"/>
+    <circle cx="322" cy="34" r="17" fill="none" stroke="#38bdf8" stroke-width="2.4"/>
+    <ellipse cx="322" cy="34" rx="7" ry="17" fill="none" stroke="#38bdf8" stroke-width="1.6"/>
+    <line x1="305" y1="34" x2="339" y2="34" stroke="#38bdf8" stroke-width="1.6"/>`,s);
+}
+
+const SERVICES={
+    app:{
+        title:'App Development',
+        prefix:'App Development - ',
+        kicker:'APP DEVELOPMENT',
+        h1:'From Idea to <span>Application.</span>',
+        lead:'We design and build Android and iOS applications that are fast, secure and made for real users, from the first sketch to launch day and beyond.',
+        mock:mockApp,
+        chips:['Android','iOS','UI/UX','API'],
+        featTitle:'What We Build',
+        features:[
+            ['📱','Custom Android Apps','Android applications built around your exact requirements.'],
+            ['🍎','iOS Apps','Polished iPhone and iPad apps that follow Apple design standards.'],
+            ['💼','Business Applications','Apps for sales, orders, billing, staff and field work.'],
+            ['🎨','UI/UX Design','Clean, intuitive interfaces designed before development begins.'],
+            ['🔌','API Integration','Connect payments, maps, messaging and your existing systems.'],
+            ['🔐','Secure Architecture','Protected data, safe authentication and a solid backend.'],
+            ['🛠️','App Maintenance','Updates, fixes and improvements after your app is live.']
+        ],
+        processTitle:'Our Development Process',
+        steps:[
+            ['Idea','We understand your goal, your users and your requirements.'],
+            ['Planning','Features, scope, timeline and technology are defined.'],
+            ['UI/UX','Screens and user flows are designed and approved.'],
+            ['Development','The app is built and connected to its backend.'],
+            ['Testing','Checked for bugs, speed and security before release.'],
+            ['Launch','Your app goes live, with support after release.']
+        ],
+        cta:"Let's Build Your App"
+    },
+    software:{
+        title:'Software Development',
+        prefix:'Software Development - ',
+        kicker:'SOFTWARE DEVELOPMENT',
+        h1:'Powerful Software. <span>Smarter Businesses.</span>',
+        lead:'Custom software built around how your business actually works: dependable systems that save time, reduce manual work and grow with you.',
+        mock:mockSoft,
+        chips:['Dashboards','Analytics','Workflows','Cloud'],
+        featTitle:'Solutions We Deliver',
+        features:[
+            ['💻','Custom Business Software','Software designed specifically for your processes.'],
+            ['🏢','ERP Systems','Operations, finance and resources managed in one platform.'],
+            ['🤝','CRM Systems','Track leads, customers and follow-ups in one place.'],
+            ['🏫','School Management Systems','Admissions, attendance, fees and results.'],
+            ['📦','Inventory Management','Stock, suppliers and movement, always up to date.'],
+            ['🧾','Billing Software','Invoices, taxes and payment records made simple.'],
+            ['⚙️','Automation Solutions','Remove repetitive manual work from your daily tasks.'],
+            ['☁️','Cloud-Based Platforms','Secure access to your system from anywhere.'],
+            ['🚀','SaaS Development','Multi-user subscription products built to scale.']
+        ],
+        processTitle:'How We Deliver',
+        steps:[
+            ['Business Analysis','We study your workflow, goals and pain points.'],
+            ['Architecture','A scalable, secure technical foundation is planned.'],
+            ['UI/UX','Dashboards and workflows designed for daily use.'],
+            ['Engineering','Clean, maintainable code and thorough integration.'],
+            ['Security Testing','Data protection and access control are verified.'],
+            ['Deployment','Rolled out smoothly, with support afterwards.']
+        ],
+        cta:'Build Your Software'
+    },
+    web:{
+        title:'Website Development',
+        prefix:'Website Development - ',
+        kicker:'WEBSITE DEVELOPMENT',
+        h1:'Your Business. <span>Your Digital Identity.</span>',
+        lead:'Fast, responsive and search-friendly websites that present your business professionally on every screen, from desktop to mobile.',
+        mock:mockWeb,
+        chips:['Desktop','Laptop','Tablet','Mobile'],
+        featTitle:'Websites We Create',
+        features:[
+            ['🏬','Business Websites','A professional online presence for your company.'],
+            ['🛒','E-commerce Websites','Online stores built to showcase and sell your products.'],
+            ['🖼️','Portfolio Websites','Show your work beautifully and win more clients.'],
+            ['🎯','Landing Pages','Focused pages designed to turn visitors into enquiries.'],
+            ['✏️','Custom Website Design','A unique look that matches your brand.'],
+            ['📲','Responsive Development','Looks and works great on every screen size.'],
+            ['🔍','SEO-Friendly Structure','Clean structure that helps search engines understand you.'],
+            ['⚡','Performance Optimization','Fast loading pages for a smoother experience.']
+        ],
+        processTitle:'Our Development Journey',
+        steps:[
+            ['Discover','We learn about your business, audience and goals.'],
+            ['Design','Layouts and visuals crafted to reflect your brand.'],
+            ['Develop','Responsive pages built with clean, fast code.'],
+            ['Test','Checked on devices and browsers before going live.'],
+            ['Launch','Your website goes live, ready to be found.']
+        ],
+        cta:'Build Your Website'
+    }
+};
+
+let activeSvc='app';
+let svcCloseTimer=null;
+let svcChannel='email';
+
+function renderService(key){
+    const d=SERVICES[key];
+    const feats=d.features.map(f=>`<div class="svc-feat"><i>${f[0]}</i><h4>${f[1]}</h4><p>${f[2]}</p></div>`).join('');
+    const steps=d.steps.map((st,i)=>`<div class="svc-step"><div class="svc-step-num">${i+1}</div><div><h4>${st[0]}</h4><p>${st[1]}</p></div></div>`).join('');
+    const chips=d.chips.map(c=>`<span>${c}</span>`).join('');
+    document.getElementById('svcContent').innerHTML=`
+        <div class="svc-hero">
+            <span class="svc-kicker">${d.kicker}</span>
+            <h1 class="svc-h1">${d.h1}</h1>
+            <p class="svc-lead">${d.lead}</p>
+            <div class="svc-art-frame">${d.mock('p')}</div>
+            <div class="svc-chips">${chips}</div>
+        </div>
+        <h2 class="svc-sec-title">${d.featTitle}</h2>
+        <div class="svc-feat-grid">${feats}</div>
+        <h2 class="svc-sec-title">${d.processTitle}</h2>
+        <div class="svc-steps">${steps}</div>
+        <div class="svc-cta-wrap"><button type="button" class="svc-cta" onclick="scrollToServiceForm()">${d.cta} <span>→</span></button></div>`;
+}
+
+function scrollToServiceForm(){
+    const el=document.getElementById('svcContact');
+    if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function svcSelectChannel(channel){
+    svcChannel = channel==='whatsapp' ? 'whatsapp' : 'email';
+    const eb=document.getElementById('svcEmailBox'),wb=document.getElementById('svcWaBox');
+    const ebd=document.getElementById('svcEmailBadge'),wbd=document.getElementById('svcWaBadge');
+    const btn=document.getElementById('svcSubmitBtn');
+    if(svcChannel==='email'){
+        eb.classList.add('selected-green');wb.classList.remove('selected-green');
+        ebd.textContent='Selected';wbd.textContent='Select';
+        btn.textContent='Send Message ✈️ (Email)';
+    }else{
+        wb.classList.add('selected-green');eb.classList.remove('selected-green');
+        wbd.textContent='Selected';ebd.textContent='Select';
+        btn.textContent='Send Message ✈️ (WhatsApp)';
+    }
+}
+
+function openServicePage(key){
+    const d=SERVICES[key];
+    if(!d) return;
+    activeSvc=key;
+    renderService(key);
+    document.getElementById('svcMsg').value=d.prefix;
+    svcSelectChannel('email');
+    const screen=document.getElementById('servicePage');
+    clearTimeout(svcCloseTimer);
+    document.getElementById('svcScroll').scrollTop=0;
+    screen.style.display='flex';
+    document.body.classList.add('git-screen-open');
+    requestAnimationFrame(()=>{screen.classList.add('open');});
+}
+
+function closeServicePage(){
+    const screen=document.getElementById('servicePage');
+    if(!screen) return;
+    screen.classList.remove('open');
+    document.body.classList.remove('git-screen-open');
+    clearTimeout(svcCloseTimer);
+    svcCloseTimer=setTimeout(()=>{
+        if(!screen.classList.contains('open')) screen.style.display='none';
+    },240);
+}
+
+function submitServiceMessage(e){
+    e.preventDefault();
+    const d=SERVICES[activeSvc];
+    const name=document.getElementById('svcName').value.trim();
+    const email=document.getElementById('svcEmail').value.trim();
+    const msg=document.getElementById('svcMsg').value.trim();
+    if(!name||!email||!msg) return;
+    if(msg.length<=d.prefix.trim().length){
+        alert('Please write your message after "'+d.prefix.trim()+'"');
+        return;
+    }
+    if(svcChannel==='whatsapp'){
+        const waText=`*New Enquiry — SEAOX*\n\nService: ${d.title}\nName: ${name}\nEmail: ${email}\nMessage: ${msg}`;
+        window.open(`https://wa.me/919473991699?text=${encodeURIComponent(waText)}`,'_blank','noopener');
+    }else{
+        const subject=`${d.title} enquiry from ${name}`;
+        const body=`Service: ${d.title}\nName: ${name}\nEmail: ${email}\n\nMessage:\n${msg}`;
+        window.location.href=`mailto:seaoxseaox@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+}
+
+document.getElementById('svcMsg').addEventListener('focus',function(){
+    const d=SERVICES[activeSvc];
+    if(d && this.value===d.prefix){
+        const n=this.value.length;
+        setTimeout(()=>this.setSelectionRange(n,n),0);
+    }
+});
+
+function initServiceArt(){
+    const map={app:mockApp,software:mockSoft,web:mockWeb};
+    document.querySelectorAll('[data-art]').forEach((el,i)=>{
+        const f=map[el.dataset.art];
+        if(f && !el.firstElementChild) el.innerHTML=f('c'+i);
+    });
+}
+initServiceArt();
+
+
+
+/* ================= SOUND EFFECTS (generated in code, no audio files) ================= */
+const SFX=(function(){
+    let ctx=null,noiseBuf=null,muted=false;
+    function ac(){
+        if(muted) return null;
+        try{
+            if(!ctx){const C=window.AudioContext||window.webkitAudioContext; if(!C) return null; ctx=new C();}
+            if(ctx.state==='suspended') ctx.resume();
+            return ctx;
+        }catch(_){return null}
+    }
+    function noise(c){
+        if(!noiseBuf){
+            noiseBuf=c.createBuffer(1,c.sampleRate*0.5,c.sampleRate);
+            const d=noiseBuf.getChannelData(0);
+            for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+        }
+        const n=c.createBufferSource(); n.buffer=noiseBuf; return n;
+    }
+    /* real keyboard key: key-down "thock" + plastic click, then a softer key-up */
+    function keyHit(c,t,space,up){
+        const v=up?0.45:1;
+        const rnd=0.85+Math.random()*0.3;
+        // body of the key: short low thump
+        const o=c.createOscillator(), og=c.createGain();
+        o.type='sine';
+        const f0=(space?95:150+Math.random()*60)*rnd;
+        o.frequency.setValueAtTime(f0*(up?1.35:1.6),t);
+        o.frequency.exponentialRampToValueAtTime(f0,t+0.03);
+        og.gain.setValueAtTime(0.0001,t);
+        og.gain.exponentialRampToValueAtTime((space?0.22:0.16)*v,t+0.003);
+        og.gain.exponentialRampToValueAtTime(0.0001,t+(space?0.075:0.05));
+        o.connect(og); og.connect(c.destination); o.start(t); o.stop(t+0.09);
+        // plastic "clack": band-limited noise
+        const n=noise(c), nf=c.createBiquadFilter(), ng=c.createGain();
+        nf.type='bandpass'; nf.frequency.value=(space?1100:1700+Math.random()*900)*rnd; nf.Q.value=0.9;
+        ng.gain.setValueAtTime(0.0001,t);
+        ng.gain.exponentialRampToValueAtTime(0.2*v,t+0.002);
+        ng.gain.exponentialRampToValueAtTime(0.0001,t+0.022);
+        n.connect(nf); nf.connect(ng); ng.connect(c.destination);
+        n.start(t,Math.random()*0.35); n.stop(t+0.03);
+        // bright contact tick (only on key-down)
+        if(!up){
+            const n2=noise(c), hf=c.createBiquadFilter(), hg=c.createGain();
+            hf.type='highpass'; hf.frequency.value=4200;
+            hg.gain.setValueAtTime(0.06,t); hg.gain.exponentialRampToValueAtTime(0.0001,t+0.008);
+            n2.connect(hf); hf.connect(hg); hg.connect(c.destination);
+            n2.start(t,Math.random()*0.35); n2.stop(t+0.012);
+        }
+    }
+    function tick(space){
+        const c=ac(); if(!c) return;
+        const t=c.currentTime;
+        keyHit(c,t,!!space,false);
+        keyHit(c,t+0.07+Math.random()*0.02,!!space,true);   // key release
+    }
+    /* card picked up: soft paper tap */
+    function pick(){
+        const c=ac(); if(!c) return;
+        const t=c.currentTime;
+        const n=noise(c), g=c.createGain(), f=c.createBiquadFilter();
+        f.type='bandpass'; f.frequency.value=3200; f.Q.value=1.2;
+        g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.05,t+0.004); g.gain.exponentialRampToValueAtTime(0.0001,t+0.05);
+        n.connect(f); f.connect(g); g.connect(c.destination);
+        n.start(t,Math.random()*0.3); n.stop(t+0.06);
+    }
+    /* card flung away: quick card "flick" whoosh */
+    function swipe(dir){
+        const c=ac(); if(!c) return;
+        const t=c.currentTime, dur=0.26;
+        const n=noise(c), f=c.createBiquadFilter(), g=c.createGain(), pan=c.createStereoPanner?c.createStereoPanner():null;
+        f.type='bandpass'; f.Q.value=1.4;
+        f.frequency.setValueAtTime(700,t); f.frequency.exponentialRampToValueAtTime(4200,t+dur);
+        g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.11,t+0.05); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+        n.connect(f); f.connect(g);
+        if(pan){pan.pan.value=(dir||0)*0.7; g.connect(pan); pan.connect(c.destination);} else g.connect(c.destination);
+        n.start(t,Math.random()*0.2); n.stop(t+dur+0.02);
+    }
+    /* card lands on the back of the pile: soft thump + paper slap */
+    function land(){
+        const c=ac(); if(!c) return;
+        const t=c.currentTime;
+        const o=c.createOscillator(), g=c.createGain();
+        o.type='sine'; o.frequency.setValueAtTime(190,t); o.frequency.exponentialRampToValueAtTime(70,t+0.09);
+        g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.12,t+0.005); g.gain.exponentialRampToValueAtTime(0.0001,t+0.11);
+        o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+0.12);
+        const n=noise(c), nf=c.createBiquadFilter(), ng=c.createGain();
+        nf.type='highpass'; nf.frequency.value=2500;
+        ng.gain.setValueAtTime(0.05,t); ng.gain.exponentialRampToValueAtTime(0.0001,t+0.05);
+        n.connect(nf); nf.connect(ng); ng.connect(c.destination); n.start(t,Math.random()*0.3); n.stop(t+0.06);
+    }
+    function isMuted(){return muted}
+    // unlock audio on the first touch/click (browser rule)
+    window.addEventListener('pointerdown',()=>{ac()},{once:true,passive:true});
+    return {tick,pick,swipe,land,isMuted};
+})();
+
+/* ================= TOP CARD DECK: deal in, then swipe ================= */
+const deckData=[
+  {n:'1.',t:'Startup Business',d:'Have a focused budget and lean resources? We help early-stage startups launch faster with practical digital tools, clean web/app solutions, and dependable guidance to turn ideas into real products.'},
+  {n:'2.',t:'Small Business',d:'Small businesses need speed, trust, and everyday convenience without heavy overhead. At SEAOX, we support local shops, traders, and service providers with ready-to-use digital utilities, invoices, QR tools, and custom solutions that save time and strengthen their brand presence.'},
+  {n:'3.',t:'Enterprise Business',d:'We help enterprise-level businesses enhance their business reach and streamline processes with innovative technology.'},
+  {n:'4.',t:'Agency Business',d:'Enhance the offering of your Agency business by leveraging our development expertise and trending technologies.'}
+];
+(function initDeck(){
+    const stack=document.getElementById('cardStack');
+    const dotsEl=document.getElementById('deckDots');
+    if(!stack) return;
+    let order=deckData.map((_,i)=>i);
+    const els=[...stack.querySelectorAll('.deck-card')];
+    if(!els.length) return;
+    const dots=dotsEl.querySelectorAll('i');
+    const rot=[0,-4,3.5,-2.5];
+
+    function place(el,pos,animate){
+        const n=deckData.length;
+        el.style.transition=animate?'transform .45s cubic-bezier(.22,1,.36,1),opacity .35s ease':'none';
+        el.style.zIndex=n-pos;
+        el.style.opacity=pos>3?0:1;
+        el.style.transform=`translate(${pos===0?0:(pos%2?7:-7)*pos*0.6}px,${pos*9}px) scale(${1-pos*0.04}) rotate(${rot[pos]||0}deg)`;
+    }
+    function layout(animate){
+        order.forEach((idx,pos)=>place(els[idx],pos,animate));
+        dots.forEach((d,i)=>d.classList.toggle('on',i===order[0]));
+    }
+
+    /* entrance: cards fly in one after another, alternately from top and bottom, and pile up */
+    els.forEach((el,i)=>{
+        const fromTop=i%2===0;
+        el.style.transition='none';
+        el.style.opacity='0';
+        el.style.zIndex=String(deckData.length-i);
+        el.style.transform=`translateY(${fromTop?-420:420}px) rotate(${fromTop?-24:24}deg) scale(.9)`;
+    });
+    function deal(){
+        void stack.offsetWidth;
+        const reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+        // deal the back card first so the first card lands on top
+        [...order].reverse().forEach((idx,k)=>{
+            setTimeout(()=>{
+                const pos=order.indexOf(idx);
+                els[idx].style.transition='transform .7s cubic-bezier(.22,1,.36,1),opacity .4s ease';
+                els[idx].style.opacity='1';
+                place(els[idx],pos,true);
+                els[idx].style.transition='transform .7s cubic-bezier(.22,1,.36,1),opacity .4s ease';
+            },reduce?0:250+k*260);
+        });
+        dots.forEach((d,i)=>d.classList.toggle('on',i===order[0]));
+    }
+    setTimeout(deal,350);
+
+    /* swipe: drag the top card, fling it away, it goes to the back of the pile */
+    let startX=0,dx=0,drag=false,active=null,moved=false;
+    stack.addEventListener('pointerdown',e=>{
+        const top=els[order[0]];
+        if(!top.contains(e.target)) return;
+        drag=true;moved=false;active=top;startX=e.clientX;dx=0;
+        SFX.pick();
+        top.classList.add('dragging');
+        try{top.setPointerCapture(e.pointerId)}catch(_){}
+    });
+    stack.addEventListener('pointermove',e=>{
+        if(!drag) return;
+        dx=e.clientX-startX; if(Math.abs(dx)>4) moved=true;
+        active.style.transform=`translate(${dx}px,${Math.abs(dx)*0.04}px) rotate(${dx/18}deg)`;
+    });
+    function end(){
+        if(!drag) return;
+        drag=false;
+        const card=active; card.classList.remove('dragging');
+        if(Math.abs(dx)>70){
+            const dir=dx>0?1:-1;
+            SFX.swipe(dir);
+            card.style.transition='transform .32s ease-in,opacity .32s ease-in';
+            card.style.transform=`translate(${dir*window.innerWidth}px,20px) rotate(${dir*28}deg)`;
+            card.style.opacity='0';
+            setTimeout(()=>{
+                order.push(order.shift());
+                layout(true);
+                setTimeout(()=>SFX.land(),160);
+            },260);
+        }else{
+            layout(true);
+        }
+    }
+    stack.addEventListener('pointerup',end);
+    stack.addEventListener('pointercancel',end);
+})();
+/* ================= BILINGUAL FRIENDLY SEAOX AI CHATBOT KNOWLEDGE ================= */
+const seaoxBilingualFAQ=[
+ {
+   keys:['hi','hello','hey','hii','helo','namaste','namaskar','good morning','good evening'],
+   hi:"👋 Hello! Welcome to SEAOX.\nI'm your SEAOX AI Assistant. 🤖",
+   en:"👋 Hello! Welcome to SEAOX.\nI'm your SEAOX AI Assistant. 🤖"
+ },
+ {
+   keys:['lakh','lac','budget','hamara budget','ban jayega','ban payega','kitna lagega','kitne ka','price','pricing','cost','charges','quotation','quote','estimate','paise','rupee','rupees','inr'],
+   hi:'Zaroor! 😊 Custom website, app ya software ka final budget aapke project ke features, design aur complexity par depend karta hai—isliye kisi bhi budget (jaise 10 lakh ya koi bhi amount) par kaam ho sakta hai ya nahi, ye scope dekh kar hi tay hota hai. Apni requirement share kijiye ya WhatsApp (+91 9473991699) / Email (seaoxseaox@gmail.com) par baat kijiye, hamari team proper discussion karegi.',
+   en:'Sure! 😊 Whether a project fits a specific budget (like 10 lakh or any amount) depends on the features, design, complexity, and timeline you need. Share your project details or contact our team on WhatsApp (+91 9473991699) or Email (seaoxseaox@gmail.com) to discuss your requirements.'
+ },
+ {
+   keys:['aap kaise ho','kaise ho','kaise hain','kya haal hai','how are you','how r u','how are u','how do you do'],
+   hi:'Main bilkul badhiya hoon! 😊 Aap kaise hain? SEAOX mein aapka swagat hai.',
+   en:"I'm doing great! 😊 How are you? Welcome to SEAOX. How can I assist you today?"
+ },
+ {
+   keys:['aapki mujhe madad chahiye','madad chahiye','help chahiye','meri help karo','i need help','need your help','can you help me','help me','please help'],
+   hi:'Bilkul! 😊 Bataiye, aapko kis cheez mein madad chahiye? Main aapki poori help karne ki koshish karunga.',
+   en:'Of course! 😊 Tell me what you need help with, and I will do my best to assist you.'
+ },
+ {
+   keys:['aapka naam kya hai','tumhara naam kya hai','naam kya hai','who are you','what is your name','whats your name','your name'],
+   hi:'Mera naam SEAOX AI Assistant hai. Main SEAOX ki taraf se aapki madad ke liye yahan hoon.',
+   en:'My name is SEAOX AI Assistant. I am here on behalf of SEAOX to help you with our tools and services.'
+ },
+ {
+   keys:['seaox kya hai','what is seaox','about seaox','tell me about seaox','seaox ke bare mein','company','website','https seaox in','founded','2026','tagline'],
+   hi:'SEAOX ek technology platform hai jahan aapko free online tools, designing services aur website, app aur software development ki suvidhayein milti hain.',
+   en:'SEAOX is a technology platform where you get free online tools, designing services, and custom website, mobile app, and software development solutions.'
+ },
+ {
+   keys:['kya seaox ki services free hain','kya seaox ke tools free hain','tools free hain','services free hain','are seaox tools free','are seaox services free','free tools','free online tools','is it free','subscription'],
+   hi:'Haan! SEAOX par kai online tools aur design services bilkul free hain—aap bina kisi subscription ke unka use kar sakte hain. Custom website, app aur software development paid services hain.',
+   en:'Yes! Many SEAOX online tools and design services are completely free to use without any subscription. Custom website, app, and software development are paid services.'
+ },
+ {
+   keys:['mujhe website banwani hai','kya seaox par website banwa sakte hain','website banwani hai','website development','website banwana','get a website developed','build a website','make a website','create website','business website','portfolio website'],
+   hi:'Zaroor! 😊 Hum business, portfolio, personal aur professional websites banane ki service dete hain (ye paid service hai). Aap kis tarah ki website banwana chahte hain? Apni requirement bataiye, hamari team aapki madad karegi.',
+   en:'Certainly! 😊 We develop business, portfolio, personal, and professional websites (this is a paid service). What kind of website would you like to build? Share your requirements and our team will assist you.'
+ },
+ {
+   keys:['kya aap mobile par bhi kaam karte hain','kya seaox mobile par kaam karta hai','mobile par kaam','work on mobile','mobile devices','smartphone','tablet'],
+   hi:'Ji haan! SEAOX ki website mobile, tablet aur computer par aasani se use ki ja sakti hai, aur hamari services Android aur iOS users ke liye bhi available hain.',
+   en:'Yes! The SEAOX website works smoothly on smartphones, tablets, and computers, and our services are also available for Android and iOS users.'
+ },
+ {
+   keys:['kya seaox se android app banwa sakte hain','android app','android applications','develop android','app banwana','mobile app development'],
+   hi:'Haan! Hum Android applications develop karte hain. Aap apni requirement share karke project discuss kar sakte hain.',
+   en:'Yes! We develop custom Android applications based on your requirements. Contact our team to discuss your project.'
+ },
+ {
+   keys:['kya seaox ios apps bhi banata hai','ios app','ios applications','iphone app','ipad app','develop ios'],
+   hi:'Haan! iPhone aur iPad ke liye bhi iOS app development ki suvidha available hai.',
+   en:'Yes! We also offer iOS app development services for iPhones and iPads.'
+ },
+ {
+   keys:['mujhe aapse baat karni hai','baat karni hai','talk to you','want to talk','chat with you','can we talk'],
+   hi:'Bilkul! Aap apni baat bina kisi jhijhak ke bata sakte hain. Main sun raha hoon. 😊',
+   en:'Of course! Feel free to share whatever is on your mind without any hesitation. I am listening. 😊'
+ },
+ {
+   keys:['seaox se contact kaise karein','kya seaox se customer support mil sakta hai','kya seaox par custom project banwane ke liye contact kar sakte hain','contact','support','customer support','custom project','email','whatsapp','phone number','number','sampark'],
+   hi:'Aap humein email kar sakte hain: seaoxseaox@gmail.com ya WhatsApp (+91 9473991699) par sampark kar sakte hain. Aap apni problem, query ya website/app/software ka idea share kar sakte hain—hamari team zaroor baat karegi.',
+   en:'You can contact our team via Email at seaoxseaox@gmail.com or on WhatsApp at +91 9473991699 for questions, customer support, or to share your custom website, app, or software project ideas.'
+ },
+ {
+   keys:['thank you','thanks','thankyou','thx','dhanyavad','dhanyavaad','shukriya','bahut shukriya'],
+   hi:"You're most welcome! ❤️ SEAOX par aane ke liye dhanyavaad. Agar aapko dobara kisi madad ki zarurat ho, toh main yahin hoon.",
+   en:"You're most welcome! ❤️ Thank you for visiting SEAOX. If you ever need help again, I'm right here."
+ },
+ {
+   keys:['kya seaox par design banwana free hai','design services','graphic design','logo design','design free','are design services free'],
+   hi:'Haan! SEAOX kuch design services free provide karta hai. Custom aur advanced requirements ke liye charges ho sakte hain.',
+   en:'Yes! Some design services are free on SEAOX. Custom and advanced design requirements may involve additional charges.'
+ },
+ {
+   keys:['kya seaox software develop karta hai','software development','custom software','develop software','provide software'],
+   hi:'Haan! Hum business aur personal requirements ke according custom software development ki service dete hain.',
+   en:'Yes! We develop custom software according to your business and personal requirements.'
+ },
+ {
+   keys:['kya seaox par pdf tools available hain','pdf tools','pdf maker','protect pdf','pdf protection','pdf creation','offer pdf','pdf translator','translate pdf'],
+   hi:'Haan! Aap PDF se jude kai useful online tools ka use kar sakte hain, jaise PDF protection, PDF creation aur PDF Translator (Tools tab par available hain).',
+   en:'Yes! SEAOX provides useful PDF tools, including PDF protection, PDF creation, and PDF Translator, available directly on the Tools tab.'
+ },
+ {
+   keys:['why choose seaox','why seaox','kyu chune','benefits','features'],
+   hi:'SEAOX technology ko sabke liye simple, accessible aur affordable banata hai—yahan free online tools (PDF Maker, PDF Translator, Visiting Card Maker, QR Maker, Calculators) ke saath custom website, app aur software development ek hi jagah milta hai.',
+   en:'At SEAOX, we make technology simple, accessible, and affordable—offering free online tools alongside custom website, mobile app, and software development in one place.'
+ },
+ {
+   keys:['founder','ceo','chairman','owner','malik','kisne banaya','satyam kashyap','shivam kashyap'],
+   hi:'Satyam Kashyap SEAOX ke CEO hain aur Shivam Kashyap Head Chairman hain.',
+   en:'Satyam Kashyap is the CEO of SEAOX, and Shivam Kashyap is the Head Chairman of SEAOX.'
+ },
+ {
+   keys:['location','office','address','lucknow','amethi','uttar pradesh'],
+   hi:'SEAOX Lucknow aur Amethi, Uttar Pradesh, India se operate karta hai.',
+   en:'SEAOX operates from Lucknow and Amethi, Uttar Pradesh, India.'
+ },
+ {
+   keys:['tractor book','tractorbook','apk','download'],
+   hi:'Tractor Book tractor owners ke liye bana app hai jismein hisab-kitab, live calculator, trolley records, diesel expenses aur reports milte hain. Iska APK Tools tab par available hai.',
+   en:'Tractor Book is an app built for tractor owners featuring account management, live calculator, trolley records, expense tracking, and reports. Its APK is available on the Tools tab.'
+ },
+ {
+   keys:['visiting card','card maker','photo compressor','screenshot editor','invoice','video editor','qr code','calculator'],
+   hi:'Tools tab par aapko Visiting Card Maker, PDF Maker, PDF Translator, Photo Compressor, Screenshot Editor, Invoice Generator, Video Editor, Protect PDF, QR Code Maker, Smart Calculator aur All-in-One Calculator sab bilkul free milte hain.',
+   en:'On the Tools tab, you get free access to Visiting Card Maker, PDF Maker, PDF Translator, Photo Compressor, Screenshot Editor, Invoice Generator, Video Editor, Protect PDF, QR Code Maker, Smart Calculator, and All-in-One Calculator.'
+ },
+ {
+   keys:['login','account','no login'],
+   hi:'Nahi, SEAOX ke free online tools use karne ke liye kisi login ya account ki zaroorat nahi hai.',
+   en:'No login or account is required to use the free online tools on SEAOX.'
+ }
+];
+
+function detectUserLanguage(rawText) {
+    if (/[\u0900-\u097F]/.test(rawText)) return 'hi';
+    const lower = rawText.toLowerCase();
+    const hindiMarkers = /\b(aap|kya|kaise|hain|hai|ho|mujhe|madad|chahiye|naam|banwani|banwana|banwa|sakte|karna|karni|karo|baat|se|ko|ka|ki|ke|mein|par|bhi|nahi|haan|ji|bhai|batao|btao|dhanyavad|dhanyavaad|shukriya|tum|apna|apni|hamara|jayega|payega|lakh)\b/;
+    if (hindiMarkers.test(lower)) return 'hi';
+    return 'en';
+}
+
+function syncViewportHeight(){
+    const panel=document.getElementById('seaoxAI');
+    if(!panel)return;
+    if(window.visualViewport){
+        panel.style.height=window.visualViewport.height+'px';
+        panel.style.top=window.visualViewport.offsetTop+'px';
+    }else{
+        panel.style.height=window.innerHeight+'px';
+        panel.style.top='0px';
+    }
+}
+if(window.visualViewport){
+    window.visualViewport.addEventListener('resize',syncViewportHeight);
+    window.visualViewport.addEventListener('scroll',syncViewportHeight);
+}
+window.addEventListener('resize',syncViewportHeight);
+
+function toggleSeaoxAI(){
+    const panel=document.getElementById('seaoxAI');
+    const isOpen=panel.classList.contains('panel-expanded');
+    if(!isOpen){
+        syncViewportHeight();
+        panel.style.display='flex';
+        requestAnimationFrame(()=>{
+            panel.classList.add('panel-expanded');
+            document.body.classList.add('ai-chat-open');
+        });
+        setTimeout(()=>document.getElementById('aiUserInput').focus(),220);
+    }else{
+        panel.classList.remove('panel-expanded');
+        document.body.classList.remove('ai-chat-open');
+        setTimeout(()=>{
+            if(!panel.classList.contains('panel-expanded')){
+                panel.style.display='none';
+            }
+        },220);
+    }
+}
+function addAIMessage(text,type){
+    const messages=document.getElementById('aiMessages');
+    const div=document.createElement('div');
+    div.className='ai-message '+type;
+    div.textContent=text;
+    messages.appendChild(div);
+    messages.scrollTop=messages.scrollHeight;
+}
+function showThinkingBubble(labelText){
+    removeThinkingBubble();
+    const messages=document.getElementById('aiMessages');
+    const wrap=document.createElement('div');
+    wrap.className='ai-thinking';
+    wrap.id='seaoxThinkingBubble';
+    wrap.innerHTML=`<span>${labelText}</span><span class="ai-thinking-dots"><span></span><span></span><span></span></span>`;
+    messages.appendChild(wrap);
+    messages.scrollTop=messages.scrollHeight;
+}
+function removeThinkingBubble(){
+    const existing=document.getElementById('seaoxThinkingBubble');
+    if(existing)existing.remove();
+}
+function normalizeAIText(text){
+    return text.toLocaleLowerCase()
+      .replace(/[’'`]/g,'')
+      .replace(/[^\p{L}\p{N}\s]/gu,' ')
+      .replace(/\s+/g,' ').trim();
+}
+function askSeaox(question){
+    document.getElementById('aiUserInput').value=question;
+    sendSeaoxMessage();
+}
+function sendSeaoxMessage(){
+    const input=document.getElementById('aiUserInput');
+    const question=input.value.trim();
+    if(!question)return;
+    addAIMessage(question,'ai-user');
+    input.value='';
+    input.style.height='auto';
+
+    const lang = detectUserLanguage(question);
+    showThinkingBubble(lang === 'hi' ? 'SEAOX Assistant soch raha hai' : 'Thinking');
+
+    const normalized=normalizeAIText(question);
+    let best=null,bestScore=0;
+    const stopWords=new Set(['bhai','please','plz','the','is','a','an','about','tell','me','batao','btao','mujhe','zara','ye','to','aur','se','mein','main','ka','ki','ke','ko','kya','hai','hain','ho','hamara']);
+    const questionWords=normalized.split(' ').filter(w=>w&&!stopWords.has(w));
+
+    seaoxBilingualFAQ.forEach(item=>{
+        item.keys.forEach(key=>{
+            const k=normalizeAIText(key);
+            const keyWords=k.split(' ').filter(w=>w&&!stopWords.has(w));
+            let score=0;
+            if(normalized===k) score=180+k.length;
+            else if(k.length>2 && normalized.includes(k)) score=110+k.length;
+            else if(keyWords.length && questionWords.length){
+                const hits=keyWords.filter(w=>questionWords.includes(w)).length;
+                const coverage=hits/keyWords.length;
+                if(hits>=1) score=hits*20+coverage*34+(keyWords.length===1?12:0);
+            }
+            if(score>bestScore){bestScore=score;best=item}
+        });
+    });
+
+    if(/^(hi|hello|hey|hii|helo|namaste|namaskar)\b/.test(normalized)){
+        best=seaoxBilingualFAQ[0];
+        bestScore=200;
+    }
+
+    const fallbackHi = 'Main aapki poori help karne ke liye yahan hoon! 😊 SEAOX par free online tools (PDF, Visiting Card, QR, Calculator) ke saath custom website, app aur software development bhi available hai. Zyada jaankari ke liye aap apna sawal pooch sakte hain ya Email: seaoxseaox@gmail.com / WhatsApp: +91 9473991699 par sampark kar sakte hain.';
+    const fallbackEn = "I'm right here to help! 😊 SEAOX offers free online tools (PDF, Visiting Card, QR, Calculators) as well as custom website, mobile app, and software development. Feel free to ask your question or contact us at Email: seaoxseaox@gmail.com or WhatsApp: +91 9473991699.";
+
+    const reply = (best && bestScore >= 20)
+        ? (lang === 'hi' ? best.hi : best.en)
+        : (lang === 'hi' ? fallbackHi : fallbackEn);
+
+    setTimeout(()=>{
+        removeThinkingBubble();
+        addAIMessage(reply,'ai-bot');
+    },750);
+}
+
+const aiInput=document.getElementById('aiUserInput');
+aiInput.addEventListener('keydown',e=>{
+    if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendSeaoxMessage()}
+});
+aiInput.addEventListener('input',()=>{
+    aiInput.style.height='auto';
+    aiInput.style.height=Math.min(aiInput.scrollHeight,110)+'px';
+});
+</script>
+</body>
+</html>
